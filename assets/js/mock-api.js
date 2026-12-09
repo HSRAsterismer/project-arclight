@@ -26,8 +26,8 @@
     var users = readUsers();
     if (!Object.keys(users).length) {
       users['13800000000'] = {
-        id: 1, name: '说明占位', phone: '13800000000', pass: 'demo12345',
-        member: 1, memberUntil: '2027-12-31', verified: 1, company: '短文案占位，展示一行文字',
+        id: 1, name: '占位示例', phone: '13800000000', pass: 'demo12345',
+        member: 1, memberUntil: '2027-12-31', verified: 1, company: '占位示例（占位）',
         avatar: '', seconds: 4260, joined: '2026-09-01', isSub: false
       };
       writeUsers(users);
@@ -77,13 +77,13 @@
 
     if (path === 'register.php') {
       if (body.captcha && lastCaptcha && String(body.captcha).toUpperCase() !== lastCaptcha.code) {
-        return json({ ok: false, msg: '中等长度文案占位，用于展示两行以内的排版效果' }, 400);
+        return json({ ok: false, msg: '占位示例文案（占位示例文案占位示例文）' }, 400);
       }
       var users = readUsers();
-      if (!body.phone || !/^\d{11}$/.test(body.phone)) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
-      if (users[body.phone]) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 409);
+      if (!body.phone || !/^\d{11}$/.test(body.phone)) return json({ ok: false, msg: '占位示 11 占位示例' }, 400);
+      if (users[body.phone]) return json({ ok: false, msg: '占位示例文案占（占位示例）' }, 409);
       var nu = {
-        id: Date.now(), name: String(body.name || '要点占位').slice(0, 20), phone: body.phone,
+        id: Date.now(), name: String(body.name || '占位示例').slice(0, 20), phone: body.phone,
         pass: String(body.pass || ''), member: 0, memberUntil: '', verified: 0, company: '',
         avatar: '', seconds: 0, joined: new Date().toISOString().slice(0, 10)
       };
@@ -96,7 +96,7 @@
     if (path === 'login.php') {
       var us = readUsers();
       var u2 = us[body.phone];
-      if (!u2 || u2.pass !== body.pass) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 401);
+      if (!u2 || u2.pass !== body.pass) return json({ ok: false, msg: '占位示例文案占位' }, 401);
       setSession(u2);
       return json({ ok: true, token: 'demo-token-' + u2.id, user: userPayload(u2) });
     }
@@ -113,7 +113,7 @@
 
     if (path === 'profile.php') {
       var u4 = current();
-      if (!u4) return json({ ok: false, msg: '说明占位' }, 401);
+      if (!u4) return json({ ok: false, msg: '占位示例' }, 401);
       var us4 = readUsers();
       u4.name = String(body.name || u4.name).slice(0, 20);
       if (typeof body.avatar === 'string') u4.avatar = body.avatar;
@@ -125,15 +125,15 @@
 
     if (path === 'password.php') {
       var u5 = current();
-      if (!u5) return json({ ok: false, msg: '短语占位' }, 401);
-      if (u5.pass !== body.old) return json({ ok: false, msg: '说明占位' }, 400);
-      if (String(body.new || '').length < 8) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
+      if (!u5) return json({ ok: false, msg: '占位示例' }, 401);
+      if (u5.pass !== body.old) return json({ ok: false, msg: '占位示例文案' }, 400);
+      if (String(body.new || '').length < 8) return json({ ok: false, msg: '占位示例文 8 占' }, 400);
       var us5 = readUsers();
       u5.pass = body.new;
       us5[u5.phone] = u5;
       writeUsers(us5);
       setSession(u5);
-      return json({ ok: true, msg: '短文案占位，展示一行文字' });
+      return json({ ok: true, msg: '占位示例文（占位示例）' });
     }
 
     if (path === 'progress.php') {
@@ -158,14 +158,14 @@
 
     if (path === 'entitlements.php' || path === 'entitlements') {
       var u7 = current();
-      if (!u7) return json({ ok: false, msg: '要点占位' }, 401);
+      if (!u7) return json({ ok: false, msg: '占位示例' }, 401);
       var member = !!u7.member;
       return json({
         ok: true, member: member, until: u7.memberUntil || '',
         items: [
-          { kind: 'checkup', label: '短文案占位，展示一行文字', unit: '说明占位', dur: '短文案占位，展示一行文字', total: 1, used: 0, left: 1 },
-          { kind: 'qa', label: '短文案占位，展示一行文字', unit: '短语占位', dur: '短文案占位，展示一行文字', total: 4, used: 1, left: 3 },
-          { kind: 'training', label: '短语占位', unit: '说明占位', dur: '短文案占位，展示一行文字', total: 1, used: 0, left: 1 }
+          { kind: 'checkup', label: 'AI 占位示例', unit: '占', dur: '60 占位示例 + 30 占位示例', total: 1, used: 0, left: 1 },
+          { kind: 'qa', label: '占位示例文案占', unit: '占', dur: '90 占位示例', total: 4, used: 1, left: 3 },
+          { kind: 'training', label: '占位示例文案', unit: '占', dur: '90 占位示例', total: 1, used: 0, left: 1 }
         ],
         bookings: []
       });
@@ -176,9 +176,9 @@
     }
 
     if (path === 'slots' || path === 'book' || path === 'book/cancel') {
-      return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
+      return json({ ok: false, msg: '占位示例文案占位示（占位示例文案）' }, 400);
     }
 
-    return json({ ok: false, msg: '短文案占位，展示一行文字' + path }, 404);
+    return json({ ok: false, msg: '占位示例文案占位示例：' + path }, 404);
   };
 })();

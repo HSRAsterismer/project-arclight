@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var DATA = window.PLACEHOLDER || { meta: {}, series: [], benefits: [], services: [] };
+  var DATA = window.PRODUCTX || { meta: {}, series: [], benefits: [], services: [] };
 
   /* 占位注释 */
   var U = {
@@ -54,14 +54,14 @@
   }
 
   /* 占位注释 */
-  var API_BASE = (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) || "/api";
+  var API_BASE = (window.PRODUCTX && window.PRODUCTX.apiBase) || "/api";
   var AState = { user: null, progress: {}, ready: null, online: null, demo: false };
 
   /* 占位注释 */
   var DEMO_KEY = "fe_demo_users";
   function demoHost() {
     /* 占位注释 */
-    if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) return false;
+    if (window.PRODUCTX && window.PRODUCTX.apiBase) return false;
     if (/traesite\.cn$/.test(location.hostname)) return true;
     if (/[?&]demo=1/.test(location.search)) { try { localStorage.setItem("fe_demo_mode", "1"); } catch (e) {} return true; }
     try { return localStorage.getItem("fe_demo_mode") === "1"; } catch (e) { return false; }
@@ -100,7 +100,7 @@
         var j = null;
         try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
         if (!r.ok || !j || j.ok !== true) {
-          var msg = (j && j.msg) || ("短文案占位，展示一行文字" + r.status + "）");
+          var msg = (j && j.msg) || ("占位示例文案（" + r.status + "）");
           var err = new Error(msg);
           err.status = r.status;
           throw err;
@@ -108,7 +108,7 @@
         return j;
       });
     }, function () {
-      var e2 = new Error("短文案占位，展示一行文字");
+      var e2 = new Error("占位示例，占位示例文");
       e2.offline = true;
       throw e2;
     });
@@ -152,7 +152,7 @@
         AState.progress = {};
 
         /* 占位注释 */
-        if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) {
+        if (window.PRODUCTX && window.PRODUCTX.apiBase) {
           AState.online = true;
           AState.user = null;
           return;
@@ -171,7 +171,7 @@
     _state: function () { return AState; },
     online: function () {
       /* 占位注释 */
-      if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) return true;
+      if (window.PRODUCTX && window.PRODUCTX.apiBase) return true;
       return AState.online;
     },
     /* 占位注释 */
@@ -196,7 +196,7 @@
       if (AState.demo) {
         var list = demoUsers();
         if (list.some(function (x) { return x.phone === phone; })) {
-          return Promise.reject(new Error("短文案占位，展示一行文字"));
+          return Promise.reject(new Error("占位示例文案占，占位示例文"));
         }
         var u = { id: Date.now(), name: name, phone: phone, member: true,
                   verified: false, company: "", joined: new Date().toISOString().slice(0, 10) };
@@ -219,7 +219,7 @@
     login: function (phone, pass) {
       if (AState.demo) {
         var u0 = demoUsers().filter(function (x) { return x.phone === phone; })[0];
-        if (!u0) return Promise.reject(new Error("短文案占位，展示一行文字"));
+        if (!u0) return Promise.reject(new Error("占位示例文案占，占位示例"));
         demoSet(u0);
         AState.user = mergeOrg(u0);
         return Promise.resolve({ ok: true });
@@ -256,7 +256,7 @@
 
     certify: function (company, code) {
       var u = AState.user;
-      if (!u) return { ok: false, msg: "短语占位" };
+      if (!u) return { ok: false, msg: "占位示例" };
       u.company = company;
       u.creditCode = code;
       u.verified = true;
@@ -267,12 +267,12 @@
 
     addSub: function (name, phone, dept) {
       var u = AState.user;
-      if (!u) return { ok: false, msg: "要点占位" };
-      if (!u.verified) return { ok: false, msg: "短文案占位，展示一行文字" };
+      if (!u) return { ok: false, msg: "占位示例" };
+      if (!u.verified) return { ok: false, msg: "占位示例文案占位" };
       var seats = (DATA.enterprise && DATA.enterprise.seats) || 10;
       u.subs = u.subs || [];
-      if (u.subs.length >= seats) return { ok: false, msg: "短文案占位，展示一行文字" + seats + "短语占位" };
-      if (u.subs.some(function (s) { return s.phone === phone; })) return { ok: false, msg: "短文案占位，展示一行文字" };
+      if (u.subs.length >= seats) return { ok: false, msg: "占位示例文案占位（" + seats + " 占）" };
+      if (u.subs.some(function (s) { return s.phone === phone; })) return { ok: false, msg: "占位示例文案占位示例文案" };
       u.subs.push({ name: name, phone: phone, dept: dept || "", addedAt: new Date().toISOString().slice(0, 10) });
       saveOrg(u);
       return { ok: true };
@@ -419,7 +419,7 @@
     if (!v) return;
 
     apiCall('/video?lesson=' + encodeURIComponent(lessonId)).then(function (j) {
-      if (!j || !j.url) throw new Error('短语占位');
+      if (!j || !j.url) throw new Error('占位示例文');
       /* 占位注释 */
       var cur = el.querySelector('video');
       if (!cur) return;
@@ -437,11 +437,11 @@
       if (lock) return;
       el.innerHTML =
         '<div class="player__lock">' + ICONS.lock +
-          '<h3 class="h-md" style="margin-top:14px">' + (err && err.status === 401 ? '说明占位' : '短文案占位，展示一行文字') + '</h3>' +
+          '<h3 class="h-md" style="margin-top:14px">' + (err && err.status === 401 ? '占位示例' : '占位示例文案占位') + '</h3>' +
           '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">' +
-            (err && err.status === 401 ? '短文案占位，展示一行文字' : '短文案占位，展示一行文字') +
+            (err && err.status === 401 ? '占位示例文案占位示例文案 3 占位。' : '占位示例文案占，占位示例文。') +
           '</p>' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<a class="btn btn--accent btn--lg" href="login.html">登录 / 注册</a>' +
         '</div>';
     });
   }
@@ -518,8 +518,8 @@
     var ORIGIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
     if (u) {
       a.setAttribute('href', 'member.html');
-      a.setAttribute('aria-label', '说明占位');
-      a.setAttribute('title', u.name || '短语占位');
+      a.setAttribute('aria-label', '占位示例');
+      a.setAttribute('title', u.name || '占位示例');
       a.classList.add('is-in');
       var face = a.querySelector('.nav-login__face');
       if (!face) {
@@ -533,8 +533,8 @@
       }
     } else {
       a.setAttribute('href', 'login.html');
-      a.setAttribute('aria-label', '短文案占位，展示一行文字');
-      a.setAttribute('title', '短文案占位，展示一行文字');
+      a.setAttribute('aria-label', '登录 / 占位示例');
+      a.setAttribute('title', '登录 / 占位示例');
       a.classList.remove('is-in');
       if (!a.querySelector('svg')) a.innerHTML = ORIGIN_SVG;
     }
@@ -549,13 +549,13 @@
     var href = isMember ? 'account.html#rights' : 'arclight.html';
     U.qa('[data-book-cta]').forEach(function (a) {
       a.setAttribute('href', href);
-      if (isMember) a.setAttribute('title', '短文案占位，展示一行文字');
+      if (isMember) a.setAttribute('title', '占位示例文案占PRODUCTA占位');
     });
   }
 
   function navAccount(u) {
     if (!u) {
-      return '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + ICONS.user + '</a>';
+      return '<a class="nav__acct nav__acct--login" href="login.html" aria-label="登录 / 占位示例" title="登录 / 占位示例">' + ICONS.user + '</a>';
     }
 
     var isMember = !!(u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
@@ -565,36 +565,36 @@
     var pct = total ? Math.round(done / total * 100) : 0;
 
     var mins = Math.round((Number(u.seconds) || 0) / 60);
-    var timeText = mins >= 60 ? (Math.floor(mins / 60) + "要点占位" + (mins % 60) + "要点占位") : (mins + "说明占位");
+    var timeText = mins >= 60 ? (Math.floor(mins / 60) + " 占位 " + (mins % 60) + " 占") : (mins + " 占位");
 
     var face = u.avatar
       ? '<img class="nav-me__img" src="' + U.esc(u.avatar) + '" alt="">'
       : '<span class="nav-me__txt">' + U.esc((u.name || "U").slice(0, 1)) + '</span>';
 
     return '<div class="nav-me nav__acct--me" data-me>' +
-      '<a class="nav-me__btn' + (isMember ? " is-member" : "") + '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+      '<a class="nav-me__btn' + (isMember ? " is-member" : "") + '" href="member.html" aria-label="我的" title="占位示例文案">' +
         face +
       '</a>' +
       '<div class="nav-me__panel" role="menu">' +
         '<div class="nav-me__head">' +
           '<span class="nav-me__avatar">' + face + '</span>' +
           '<div class="nav-me__id">' +
-            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '说明占位' : 'PRODUCT-A') + '">V</i>' : '') + '</b>' +
-            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "PRODUCT-A" : "说明占位") + '</span>' +
+            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '占位示例文' : 'PRODUCTA') + '">V</i>' : '') + '</b>' +
+            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "PRODUCTA" : "占位示例") + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="nav-me__data">' +
-          '<div><b>' + done + '/' + total + '中等长度文案占位，用于展示两行以内的排版效果' +
-          '<div><b>' + pct + '中等长度文案占位，用于展示两行以内的排版效果' +
-          '<div><b>' + U.esc(timeText) + '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<div><b>' + done + '/' + total + '</b><span>占位示例</span></div>' +
+          '<div><b>' + pct + '%</b><span>占位示</span></div>' +
+          '<div><b>' + U.esc(timeText) + '</b><span>占位示例</span></div>' +
         '</div>' +
         '<div class="nav-me__links">' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<a role="menuitem" href="member.html">占位示例</a>' +
+          '<a role="menuitem" href="account.html">账户设置</a>' +
+          '<a role="menuitem" href="account.html#org">占位示例</a>' +
+          '<a role="menuitem" href="courses.html">占位示</a>' +
         '</div>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<button class="nav-me__out" type="button" data-logout>退出登录</button>' +
       '</div>' +
     '</div>';
   }
@@ -658,9 +658,9 @@
       '<div class="wrap nav__in">' +
         '<a class="nav__brand" href="index.html">' +
           '<i class="logo-mark" aria-hidden="true"></i>' +
-          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PLACEHOLDER") + '</b></span>' +
+          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PLACEHOLDER PROJ") + '</b></span>' +
         '</a>' +
-        '<span class="nav-slogan">Placeholder <strong>tagline.</strong></span>' +
+        '<span class="nav-slogan">Placeholder <strong>tagline text.</strong></span>' +
         '<nav class="nav__links">' +
           (DATA.nav || []).map(function (n) {
             var drop = (DATA.navDropdowns || {})[n.key];
@@ -695,8 +695,8 @@
         '</nav>' +
         '<div class="nav__right">' +
           navAccount(u) +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<a class="btn btn--accent" href="arclight.html">占位PRODUCTA</a>' +
+          '<button class="nav__toggle" type="button" aria-label="占位示例" aria-expanded="false">' +
             '<span class="nav__toggle-open">' + ICONS.menu + '</span>' +
             '<span class="nav__toggle-close">' + ICONS.close + '</span>' +
           '</button>' +
@@ -714,8 +714,8 @@
         (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
           return '<a class="nav__sheet-link' + (n.key === page ? " is-active" : "") + '" href="' + n.href + '"><i>A' + (i + 1) + '</i>' + U.esc(n.label) + '</a>';
         }).join("") +
-        '<a class="nav__sheet-link" href="' + (u ? "member.html" : "login.html") + '"><i>' + (u ? "08" : "08") + '</i>' + (u ? "短语占位" : "短文案占位，展示一行文字") + '</a>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<a class="nav__sheet-link" href="' + (u ? "member.html" : "login.html") + '"><i>' + (u ? "08" : "08") + '</i>' + (u ? "占位示例" : "登录 / 注册") + '</a>' +
+        '<a class="btn btn--accent btn--block btn--lg" href="arclight.html" style="margin-top:18px">占位PRODUCTA</a>' +
       '</div></div>';
 
     bindNavAccount(host);
@@ -742,9 +742,9 @@
       '<div class="wrap subnav__in">' +
         '<a class="subnav__brand" href="arclight.html">' +
           '<img class="arclight-mark" src="assets/img/arclight-mark.svg?v=20261119e" alt="" aria-hidden="true">' +
-          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "PRODUCT-A") + '</b><span>' + U.esc(m.brand || "PLACEHOLDER") + '</span></div>' +
+          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "PRODUCTA") + '</b><span>' + U.esc(m.brand || "PRODUCTX") + '</span></div>' +
         '</a>' +
-        '<span class="nav-slogan subnav-slogan">Placeholder <strong>tagline.</strong></span>' +
+        '<span class="nav-slogan subnav-slogan">Placeholder <strong>tagline text.</strong></span>' +
         '<span class="subnav__credit">' + U.esc(m.productCredit || "") + '</span>' +
         /* 占位注释 */
         (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
@@ -753,14 +753,14 @@
         '<div class="subnav__right">' +
           '<a class="subnav__back" href="index.html">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg>' +
-            '<span>PLACEHOLDER</span></a>' +
+            '<span>PLACEHOLDER PROJ</span></a>' +
           (Auth.user()
             ? navAccount(Auth.user())
             : '<a class="subnav__acct" href="login.html">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>' +
-                '中等长度文案占位，用于展示两行以内的排版效果') +
-          (Auth.user() ? '' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+                '<span>登录</span></a>') +
+          (Auth.user() ? '' : '<a class="btn btn--accent" href="register.html">占位PRODUCTA</a>') +
         '</div>' +
       '</div>';
 
@@ -774,27 +774,27 @@
     host.className = "foot";
     host.innerHTML =
       '<div class="wrap">' +
-        '<div class="foot__mark">' + U.esc(m.company || "PLACEHOLDER") + '</div>' +
+        '<div class="foot__mark">' + U.esc(m.company || "PLACEHOLDER PROJ") + '</div>' +
         '<div class="foot__grid">' +
-          '短文案占位，展示一行文字' +
+          '<div><h5>占位</h5>' +
             (DATA.nav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
           '</div>' +
-          '<div><h5>PRODUCT-A</h5>' +
+          '<div><h5>PRODUCTA</h5>' +
             (DATA.arclightNav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '<a href="register.html">占位PRODUCTA</a>' +
           '</div>' +
-          '短文案占位，展示一行文字' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
-            '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<div><h5>开始</h5>' +
+            '<a href="product.html">占位示例文</a>' +
+            '<a href="arclight.html">占位PRODUCTA</a>' +
+            '<a href="login.html">登录</a>' +
+            '<a href="register.html">注册</a>' +
+            '<a href="blog.html">NEWS · 占位示例</a>' +
+            '<a href="contact.html">联系我们</a>' +
           '</div>' +
         '</div>' +
         '<div class="foot__bar">' +
           '<span>© ' + new Date().getFullYear() + ' ' + U.esc(m.company || "") + ' · ' + U.esc(m.companyLatin || "") + '</span>' +
-          '<span>' + U.esc(m.company || "PLACEHOLDER") + ' / ' + U.esc(m.slogan || "") + '</span>' +
+          '<span>' + U.esc(m.company || "PLACEHOLDER PROJ") + ' / ' + U.esc(m.slogan || "") + '</span>' +
         '</div>' +
         '<div class="foot__legal">' +
           (DATA.legal && DATA.legal.icp
@@ -803,8 +803,8 @@
           (DATA.legal && DATA.legal.police
             ? '<a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener nofollow">' + U.esc(DATA.legal.police) + '</a>'
             : '') +
-          '中等长度文案占位，用于展示两行以内的排版效果' +
-          '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<a href="privacy.html">占位示例</a>' +
+          '<a href="privacy.html#terms">占位示例</a>' +
         '</div>' +
       '</div>';
   }
@@ -879,7 +879,7 @@ document.addEventListener('click', function (e) {
           '<div class="rowitem__no">' + U.esc(s.no) + '</div></div>' +
           '<h3 class="rowitem__t">' + U.esc(s.t) + '</h3>' +
           '<p class="rowitem__d">' + U.esc(s.d) + '</p>' +
-          '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<div class="rowitem__meta">占位</div>' +
         '</a>';
       }).join("");
     },
@@ -891,7 +891,7 @@ document.addEventListener('click', function (e) {
           '<div><div class="rowitem__no">' + U.esc(f.no) + '</div></div>' +
           '<h3 class="rowitem__t">' + U.esc(f.t) + '</h3>' +
           '<p class="rowitem__d">' + U.esc(f.d) + '</p>' +
-          '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(f.no) + '</div>' +
+          '<div class="rowitem__meta">占位 ' + U.esc(f.no) + '</div>' +
         '</article>';
       }).join("");
     },
@@ -921,7 +921,7 @@ document.addEventListener('click', function (e) {
             '</a>';
           }).join("") +
         '</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果';
+        '<p class="fan__hint">占位示例 · 占位示例</p>';
     },
 
     /* 占位注释 */
@@ -945,7 +945,7 @@ document.addEventListener('click', function (e) {
       el.innerHTML =
         '<article class="story story--lead reveal">' +
           '<div class="story__body">' +
-            '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(lead.tag) + '</span>' +
+            '<span class="story__chap">占位示例 · ' + U.esc(lead.tag) + '</span>' +
             '<h3 class="story__t">' + U.esc(lead.title) + '</h3>' +
             '<div class="story__meta"><span>' + U.md(lead.date) + '</span><span>' + U.esc(lead.source) + '</span></div>' +
             '<p class="story__p story__p--drop">' + U.esc(lead.summary) + '</p>' +
@@ -990,7 +990,7 @@ document.addEventListener('click', function (e) {
             '<p class="prow__d">' + U.esc(p.summary) + '</p>' +
           '</div>' +
           '<div class="prow__cov"><img src="' + U.img(p.prompt || DATA.hero.coverPrompt, "landscape_16_9") + '" alt="" loading="lazy"></div>' +
-          '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<span class="prow__go">占位示 →</span>' +
         '</a>';
       }).join("");
     },
@@ -1055,7 +1055,7 @@ document.addEventListener('click', function (e) {
             '<p class="crow__d">' + U.esc(s.desc) + '</p>' +
             '<div class="crow__tags">' + (s.tags || []).map(function (t) { return '<span class="tag">' + U.esc(t) + '</span>'; }).join("") + '<span class="tag">' + U.esc(s.level) + '</span></div>' +
           '</div>' +
-          '中等长度文案占位，用于展示两行以内的排版效果' + U.md(s.updatedAt) + '</div><div class="crow__cap" style="color:var(--cyan)">' + s.lessons.length + '短文案占位，展示一行文字' +
+          '<div><div class="crow__cap">占位 · ' + U.md(s.updatedAt) + '</div><div class="crow__cap" style="color:var(--cyan)">' + s.lessons.length + ' 占</div></div>' +
           '<div class="crow__arrow">' + ICONS.arrow + '</div>' +
         '</a>';
       }).join("");
@@ -1068,14 +1068,14 @@ document.addEventListener('click', function (e) {
       el.innerHTML = items.map(function (l) {
         return '<a class="lcard" href="courses.html?lesson=' + l.id + '">' +
           '<div class="lcard__cov">' +
-            (l.free ? '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+            (l.free ? '<span class="badge-free lcard__badge">占位示例</span>' : '<span class="tag lcard__badge" style="background:rgba(0,4,7,.7)">占位</span>') +
             '<img src="' + serCover(s) + '" alt="" loading="lazy">' +
             '<span class="lcard__play">' + ICONS.play + '</span>' +
           '</div>' +
           '<div class="lcard__body">' +
             '<div class="lcard__sub">' + U.esc(l.module || s.sub) + '</div>' +
             '<h3 class="lcard__t">' + U.esc(l.title) + '</h3>' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.md(l.updatedAt || s.updatedAt) + '</span><span class="crow__cap">' + U.esc(l.duration) + '</span></div>' +
+            '<div class="lcard__foot"><span class="crow__cap">占位 · ' + U.md(l.updatedAt || s.updatedAt) + '</span><span class="crow__cap">' + U.esc(l.duration) + '</span></div>' +
           '</div>' +
         '</a>';
       }).join("");
@@ -1084,7 +1084,7 @@ document.addEventListener('click', function (e) {
     changelog: function (el) {
       el.className = "card";
       el.innerHTML = '<div class="card__no">Changelog · ' + U.esc(DATA.meta.contentVersion) + '</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '<div class="card__t">占位示例</div>' +
         '<ul class="terms" style="border:0;background:none;padding:0">' +
         (DATA.changelog || []).map(function (c) {
           return '<li><span class="mono acc">' + U.md(c.date) + '</span> · ' + U.esc(c.tag) + ' · ' + U.esc(c.text) + '</li>';
@@ -1120,7 +1120,7 @@ document.addEventListener('click', function (e) {
       var q = DATA.quota || {};
       if (!q.brief) { el.remove(); return; }
       el.className = "quota-brief";
-      el.innerHTML = '短文案占位，展示一行文字' + U.esc(q.brief);
+      el.innerHTML = '<b>占位示例</b>' + U.esc(q.brief);
     },
 
     quota: function (el) {
@@ -1152,13 +1152,13 @@ document.addEventListener('click', function (e) {
     brandLogos: function (el) {
       el.className = "grid g-3";
       el.innerHTML =
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="card" style="display:grid;place-items:center;padding:30px 24px"><img src="assets/img/logo.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
+        '<div class="card" style="display:grid;place-items:center;padding:30px 24px;background:#EAFEFD"><img src="assets/img/logo-dark.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
+        '<div class="card" style="display:flex;align-items:center;justify-content:center;gap:28px;padding:30px 24px"><img src="assets/img/logo-mark.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位" style="height:76px"><img src="assets/img/favicon.svg?v=20261119c" alt="PLACEHOLDER PROJ · favicon" style="height:52px;border-radius:13px"></div>' +
         '<div class="card" style="grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:30px">' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<span style="width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:14px;background:#04141a"><img src="assets/img/arclight-mark.svg?v=20261119e" alt="PRODUCTA · 占位" style="width:96px;height:96px"></span>' +
+          '<div><div class="card__no">PRODUCTA PRODUCTX · 占位</div>' +
+          '<p class="card__d" style="max-width:62ch">PRODUCTA占位示例文：占位示例文案占 + 占位示例文 + 占位示例。占位PRODUCTA占位示例文案占/占位示；占位示例文案占位示例「占位示例」占位。</p></div>' +
         '</div>';
     },
 
@@ -1166,14 +1166,14 @@ document.addEventListener('click', function (e) {
     courseHead: function (el) {
       var s = mainSeries();
       el.innerHTML =
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="crumb"><a href="index.html">首页</a><span>/</span><a href="product.html">产品</a><span>/</span><span class="acc">占位示例</span></div>' +
         '<h1 class="h-xl" style="margin-top:20px">' + U.esc(s.title) + '</h1>' +
         '<p class="lead" style="margin-top:18px">' + U.esc(s.desc) + '</p>' +
         '<div class="crow__tags" style="margin-top:22px">' +
           '<span class="tag tag--key">' + U.esc(s.level) + '</span>' +
           (s.tags || []).map(function (t) { return '<span class="tag">' + U.esc(t) + '</span>'; }).join("") +
         '</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' + s.lessons.length + '短语占位' + U.md(s.updatedAt) + '</p>';
+        '<p class="crow__meta">占 ' + s.lessons.length + ' 占 · 占位 ' + U.md(s.updatedAt) + '</p>';
     },
 
     player: function (el) {
@@ -1192,10 +1192,10 @@ document.addEventListener('click', function (e) {
       if (!cur.video) {
         el.innerHTML =
           '<div class="player__soon">' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '<span class="player__soon-k">占位示例文</span>' +
+            '<h3 class="h-md" style="margin:12px 0 10px">占位示例文案，占位示例文案占位</h3>' +
             '<p class="muted" style="font-size:14.5px;line-height:1.85;max-width:34ch;margin:0 auto">' +
-              '中等长度文案占位，用于展示两行以内的排版效果' + lessonTotal() + '中等长度文案占位，用于展示两行以内的排版效果' +
+              '占位示例文案占位示例文案占位。占位示例文案占位示 ' + lessonTotal() + ' 占位示例文案占位示例，占位示例文案占位。' +
             '</p>' +
           '</div>';
         return;
@@ -1207,24 +1207,24 @@ document.addEventListener('click', function (e) {
         (locked
           ? '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
             '<div class="player__lock">' + ICONS.lock +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + lessonTotal() + '要点占位' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '<h3 class="h-md" style="margin-top:14px">占位示例文PRODUCTA</h3>' +
+              '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">占位示例文案占位示例文案 3 占位；占位PRODUCTA占位示例 ' + lessonTotal() + ' 占。</p>' +
+              '<a class="btn btn--accent btn--lg" href="login.html">登录 / 注册</a>' +
+              '<p style="margin-top:12px"><a class="crumb" href="arclight.html"><span class="acc">占位PRODUCTA占位 →</span></a></p>' +
             '</div>'
           : '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+            '<div class="player__loading">占位示例文案…</div>') +
         (previewSec
           ? '<div class="player__trial">' +
-              '中等长度文案占位，用于展示两行以内的排版效果' + (previewSec / 60) + '短文案占位，展示一行文字' +
-              '短文案占位，展示一行文字' + U.esc(cur.duration || '') + '中等长度文案占位，用于展示两行以内的排版效果' + lessonTotal() + '要点占位' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '<span class="player__trial-k">占位 ' + (previewSec / 60) + ' 占位</span>' +
+              '<p>占位示例 ' + U.esc(cur.duration || '') + '，占位PRODUCTA占位示例文案占位 ' + lessonTotal() + ' 占。</p>' +
+              '<a class="btn btn--accent" href="arclight.html">占位PRODUCTA</a>' +
             '</div>' +
             '<div class="player__mask" hidden>' +
-              '中等长度文案占位，用于展示两行以内的排版效果' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + (lessonTotal() - 1) + '短文案占位，展示一行文字' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '<h3 class="h-md">占位示例</h3>' +
+              '<p class="muted" style="margin:10px 0 18px;font-size:14.5px">占位PRODUCTA，占位示例文案占位示例 ' + (lessonTotal() - 1) + ' 占位示。</p>' +
+              '<a class="btn btn--accent btn--lg" href="arclight.html">占位PRODUCTA · 占位示 占位示 /占</a>' +
+              '<p style="margin-top:12px"><a class="crumb" href="login.html"><span class="acc">占位示例？登录 →</span></a></p>' +
             '</div>'
           : '');
 
@@ -1243,7 +1243,7 @@ document.addEventListener('click', function (e) {
         return '<a class="lesson-item' + (l.id === cur.id ? " is-on" : "") + (prog[l.id] ? " is-done" : "") + '" href="courses.html?lesson=' + l.id + '">' +
           '<span class="lesson-item__i">' + String(i + 1).padStart(2, "0") + '</span>' +
           '<span class="lesson-item__t">' + U.esc(l.title) + '</span>' +
-          '<span class="crow__cap">' + U.esc(l.duration) + (l.free ? '说明占位' : "") + '</span>' +
+          '<span class="crow__cap">' + U.esc(l.duration) + (l.free ? ' · 占位' : "") + '</span>' +
           '<span class="check">' + (prog[l.id] ? ICONS.check : "") + '</span>' +
         '</a>';
       }).join("");
@@ -1281,15 +1281,15 @@ document.addEventListener('click', function (e) {
       var total = (s.lessons || []).length;
       var done = (s.lessons || []).filter(function (l) { return prog[l.id]; }).length;
       var mins = Math.round((Number(u.seconds) || 0) / 60);
-      var timeText = mins >= 60 ? (Math.floor(mins / 60) + '说明占位' + (mins % 60) + '要点占位') : (mins + '说明占位');
+      var timeText = mins >= 60 ? (Math.floor(mins / 60) + ' 占位 ' + (mins % 60) + ' 占') : (mins + ' 占位');
 
-      var daysLeft = 0, expireText = '短语占位';
+      var daysLeft = 0, expireText = '占位示';
       if (u.member && u.memberUntil) {
         var ms = new Date(u.memberUntil + "T00:00:00") - new Date(new Date().toISOString().slice(0, 10) + "T00:00:00");
         daysLeft = Math.max(0, Math.round(ms / 86400000));
-        expireText = daysLeft > 0 ? ('短语占位' + daysLeft + '说明占位') : '说明占位';
+        expireText = daysLeft > 0 ? ('占位 ' + daysLeft + ' 占') : '占位示';
       } else if (u.member) {
-        expireText = '短语占位';
+        expireText = '占位示例';
       }
 
       var last = Auth.lastLessonId ? Auth.lastLessonId() : '';
@@ -1314,7 +1314,7 @@ document.addEventListener('click', function (e) {
 
       el.className = "me-card";
       el.innerHTML =
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + face +
+        '<button class="me-card__avatar" type="button" title="占位示例" aria-label="占位示例">' + face +
           '<span class="me-card__cam">' + ICONS.camera + '</span>' +
         '</button>' +
         '<input type="file" accept="image/*" class="me-avatar-input" hidden>' +
@@ -1322,40 +1322,40 @@ document.addEventListener('click', function (e) {
         '<div class="me-card__body">' +
           '<div class="me-card__line1">' +
             '<h1 class="me-card__name">' +
-              '<span class="me-name-txt">' + U.esc(u.name || '要点占位') + '</span>' +
+              '<span class="me-name-txt">' + U.esc(u.name || '占位示') + '</span>' +
               (isMember
                 ? '<a class="me-vip' + (u.verified ? ' me-vip--org' : '') + '" href="account.html#org" title="' +
-                    (u.verified ? '说明占位' : 'PRODUCT-A') + '">V</a>'
+                    (u.verified ? '占位示例文' : 'PRODUCTA') + '">V</a>'
                 : '') +
-              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + ICONS.pencil + '</button>' +
+              '<button class="me-edit" type="button" title="占位示例" aria-label="占位示例">' + ICONS.pencil + '</button>' +
             '</h1>' +
             (isMember
-              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'PRODUCT-A</a>'
-              : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'PRODUCTA</a>'
+              : '<a class="me-tag" href="account.html">占位示例</a>') +
           '</div>' +
 
-          '<p class="me-card__meta">' + U.esc(phone) + ' · ' + U.md(u.joined) + '短语占位' +
+          '<p class="me-card__meta">' + U.esc(phone) + ' · ' + U.md(u.joined) + ' 占位</p>' +
 
           '<div class="me-card__nums">' +
-            '<span><b>' + done + '</b>/' + total + '短文案占位，展示一行文字' +
-            '<span><b>' + (timeText || '短语占位') + '中等长度文案占位，用于展示两行以内的排版效果' +
-            '<span><b>' + (lastLesson ? ('要点占位' + last.replace('l', '') + '短语占位') : '—') + '中等长度文案占位，用于展示两行以内的排版效果' +
+            '<span><b>' + done + '</b>/' + total + '<i>占位示例</i></span>' +
+            '<span><b>' + (timeText || '0 占位') + '</b><i>占位示例</i></span>' +
+            '<span><b>' + (lastLesson ? ('占 ' + last.replace('l', '') + ' 占') : '—') + '</b><i>占位示例</i></span>' +
           '</div>' +
 
           (next
             ? '<div class="me-card__next">' +
-                '<span class="me-card__next-k">' + (done ? '说明占位' : '短语占位') + '</span>' +
-                '中等长度文案占位，用于展示两行以内的排版效果' + nextIdx + '短语占位' + U.esc(next.title) + '</span>' +
+                '<span class="me-card__next-k">' + (done ? '占位示' : '开始') + '</span>' +
+                '<span class="me-card__next-t">占 ' + nextIdx + ' 占 · ' + U.esc(next.title) + '</span>' +
                 '<span class="me-card__next-d">' + U.esc(next.duration || '') + '</span>' +
                 '<a class="btn btn--accent btn--sm" href="courses.html?lesson=' + next.id + '">' +
-                  ICONS.play + '短文案占位，展示一行文字' +
+                  ICONS.play + '占位示例</a>' +
               '</div>'
             : '') +
         '</div>' +
         '<div class="me-card__side">' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<a class="btn btn--sm" href="account.html">账户设置</a>' +
           '<a class="btn btn--sm' + (u.verified ? '' : ' btn--accent') + '" href="account.html#org">' +
-            (u.verified ? '短文案占位，展示一行文字' : '短语占位') + '</a>' +
+            (u.verified ? '占位示例 · 占位示' : '占位示例') + '</a>' +
         '</div>';
 
       /* 占位注释 */
@@ -1366,13 +1366,13 @@ document.addEventListener('click', function (e) {
         input.addEventListener('change', function () {
           var f = input.files && input.files[0];
           if (!f) return;
-          if (f.size > 8 * 1024 * 1024) { toast('短文案占位，展示一行文字'); return; }
+          if (f.size > 8 * 1024 * 1024) { toast('占位示例文，占位示例文 8MB 占'); return; }
           compressImage(f, 256, function (dataUrl) {
             Auth.updateProfile(u.name, dataUrl).then(function () {
-              toast('说明占位');
+              toast('占位示例文');
               memberHeroRerender();
               if (pageKey() === 'member') { renderSubnav(); }
-            }).catch(function (e) { toast(e.message || '说明占位'); });
+            }).catch(function (e) { toast(e.message || '占位示例'); });
           });
         });
       }
@@ -1393,12 +1393,12 @@ document.addEventListener('click', function (e) {
 
           function save() {
             var v = input2.value.trim();
-            if (!v) { toast('说明占位'); return; }
+            if (!v) { toast('占位示例文案'); return; }
             Auth.updateProfile(v, u.avatar || '').then(function () {
-              toast('短语占位');
+              toast('占位示例文');
               memberHeroRerender();
               if (pageKey() === 'member') { renderSubnav(); }
-            }).catch(function (e) { toast(e.message || '说明占位'); });
+            }).catch(function (e) { toast(e.message || '占位示例'); });
           }
 
           edit.onclick = save;
@@ -1430,7 +1430,7 @@ document.addEventListener('click', function (e) {
           '<span class="me-row__t">' + U.esc(l.title) + '</span>' +
           '<span class="me-row__d">' + U.esc(l.duration || '') + '</span>' +
           '<span class="me-row__s' + (doneNow ? ' is-done' : (playable ? ' is-go' : '')) + '">' +
-            (doneNow ? '要点占位' : (playable ? (l.id === last ? '要点占位' : '短语占位') : '说明占位')) +
+            (doneNow ? '占位示' : (playable ? (l.id === last ? '继续' : '占位示') : '占位')) +
           '</span>' +
         '</a>';
       }).join("");
@@ -1451,17 +1451,17 @@ document.addEventListener('click', function (e) {
       el.className = "me-member";
       el.innerHTML =
         '<div class="me-member__l">' +
-          '<span class="me-member__k">' + (isMember ? "要点占位" : "短语占位") + '</span>' +
-          '<b class="me-member__v">' + (isMember ? (until ? until + "短语占位" : "要点占位") : "短文案占位，展示一行文字") + '</b>' +
+          '<span class="me-member__k">' + (isMember ? "占位示例" : "占位示例") + '</span>' +
+          '<b class="me-member__v">' + (isMember ? (until ? until + " 占位" : "占位示例") : "占位示例文案占 16 占") + '</b>' +
           '<p class="me-member__d">' +
             (isMember
-              ? (daysLeft > 0 ? '' : '短文案占位，展示一行文字')
+              ? (daysLeft > 0 ? '' : '占位示，占位示例文案占位示')
               : '') +
           '</p>' +
         '</div>' +
         '<div class="me-member__r">' +
-          (isMember ? '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。'
-                    : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+          (isMember ? '<a class="btn" href="arclight.html">占位示例文</a>'
+                    : '<a class="btn btn--accent" href="arclight.html">占位PRODUCTA</a>') +
         '</div>';
     },
 
@@ -1470,22 +1470,22 @@ document.addEventListener('click', function (e) {
       var isMember = !!(u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
 
       var items = [
-        ['短文案占位，展示一行文字', isMember ? '说明占位' : '短文案占位，展示一行文字'],
-        ['短文案占位，展示一行文字', isMember ? '要点占位' : '短语占位'],
-        ['短文案占位，展示一行文字', isMember ? '短文案占位，展示一行文字' : '短语占位'],
-        ['短文案占位，展示一行文字', isMember ? '要点占位' : '要点占位'],
-        ['说明占位', isMember ? '说明占位' : '要点占位']
+        ['16 占位示例文', isMember ? '占位示' : '占位 3 占位'],
+        ['12 占位示例文', isMember ? '占位 1 占' : '占位示'],
+        ['4 占位示例文', isMember ? '占位示 1 占' : '占位示'],
+        ['1 占位示例文', isMember ? '1 占' : '占位示'],
+        ['占位示例文案', isMember ? '占位示例文' : '占位示']
       ];
 
       el.className = "me-rights";
       el.innerHTML =
-        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '<div class="me-rights__head">占位示例</div>' +
         '<ul class="me-rights__list">' +
           items.map(function (x) {
             return '<li><span>' + x[0] + '</span><b class="' + (isMember ? 'is-on' : '') + '">' + x[1] + '</b></li>';
           }).join("") +
         '</ul>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        '<p class="me-rights__foot">占位示例文案占 <a href="arclight.html">PRODUCTA占</a>。</p>';
     },
 
     accountPanel: function (el) {
@@ -1496,17 +1496,17 @@ document.addEventListener('click', function (e) {
       el.className = "me-account";
       el.innerHTML =
         '<div class="me-account__row">' +
-          '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(phone) + '</b>' +
+          '<span>占位示例文</span><b>' + U.esc(phone) + '</b>' +
         '</div>' +
         '<div class="me-account__row">' +
-          '短文案占位，展示一行文字' + U.esc(u.name) + '</b>' +
+          '<span>占位</span><b>' + U.esc(u.name) + '</b>' +
         '</div>' +
         '<div class="me-account__row">' +
-          '中等长度文案占位，用于展示两行以内的排版效果' + U.md(u.joined) + '</b>' +
+          '<span>占位示例</span><b>' + U.md(u.joined) + '</b>' +
         '</div>' +
         '<div class="me-account__act">' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<button class="btn" type="button" data-logout>退出登录</button>' +
+          '<a class="btn" href="arclight.html">占位PRODUCTA占位</a>' +
         '</div>';
 
       var out = U.q('[data-logout]', el);
@@ -1544,15 +1544,15 @@ document.addEventListener('click', function (e) {
                   : { 'Content-Type': 'application/json' },
       body: payload ? JSON.stringify(payload) : undefined
     }).then(function (r) {
-      return r.json().catch(function () { return { ok: false, msg: '短语占位' }; });
+      return r.json().catch(function () { return { ok: false, msg: '占位示例' }; });
     });
   }
 
   /* 占位注释 */
   var ENT_HINT = {
-    checkup: '中等长度文案占位，用于展示两行以内的排版效果',
-    qa: '短文案占位，展示一行文字',
-    training: '短文案占位，展示一行文字'
+    checkup: '占位示例文案占位，占位 60 占位 + 占位 30 占位',
+    qa: '占位示例文案占位示例，占位示例文案',
+    training: '占位示例文案占位，占位示例文案占'
   };
 
   function paintEntitlements(el, retried) {
@@ -1561,7 +1561,7 @@ document.addEventListener('click', function (e) {
 
     /* 占位注释 */
     if (!u && !retried) {
-      el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+      el.innerHTML = '<p class="card__d" style="margin:0">占位示例文案占位…</p>';
       Auth.ready().then(function () {
         paintEntitlements(el, true);
       }).catch(function () {
@@ -1571,35 +1571,35 @@ document.addEventListener('click', function (e) {
     }
 
     if (!u) {
-      el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+      el.innerHTML = '<div class="card__t">占位示例文PRODUCTA占位</div>' +
+        '<p class="card__d" style="margin:8px 0 16px">占位示例文案占，占位示例文案占位示例文案占位示例。</p>' +
+        '<a class="btn btn--accent" href="login.html">占位示</a>';
       return;
     }
     if (u.isSub) {
-      el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(u.ownerName || '—') + '短文案占位，展示一行文字';
+      el.innerHTML = '<div class="card__t">占位示例文案占位示例</div>' +
+        '<p class="card__d" style="margin:8px 0 0">占位示例文案「' + U.esc(u.ownerName || '—') + '」占位示例。</p>';
       return;
     }
     if (!u.member) {
       el.innerHTML = '<div class="card__no">Locked</div>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        '<div class="card__t">占位PRODUCTA占位示例</div>' +
+        '<p class="card__d" style="margin:8px 0 16px">占位、占位示例文案占位示例文案占位PRODUCTA占，占位示例文案占位示例。</p>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="arclight.html">占位PRODUCTA</a>' +
+        '<a class="btn" href="contact.html">占位示</a></div>';
       return;
     }
 
-    el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+    el.innerHTML = '<p class="card__d" style="margin:0" id="entLoading">占位示例文案…</p>';
 
     apiAuth('/entitlements', null, 'GET').then(function (r) {
       if (!r.ok) {
-        U.q('#entLoading', el).textContent = r.msg || '短语占位';
+        U.q('#entLoading', el).textContent = r.msg || '占位示例';
         return;
       }
       renderEntitlements(el, r);
     }).catch(function () {
-      var l = U.q('#entLoading', el); if (l) l.textContent = '短文案占位，展示一行文字';
+      var l = U.q('#entLoading', el); if (l) l.textContent = '占位示例，占位示例文';
     });
   }
 
@@ -1617,13 +1617,13 @@ document.addEventListener('click', function (e) {
           '<span class="ent-num">' + it.left + ' / ' + it.total + ' ' + U.esc(it.unit) + '</span></div>' +
         '<div class="ent-bar"><i style="width:' + pct + '%"></i></div>' +
         '<p class="ent-hint">' + U.esc(ENT_HINT[it.kind] || it.dur) + '</p>' +
-        (bk ? '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(bk.slot_at) + '</p>' : '') +
+        (bk ? '<p class="ent-booked">占位示：' + U.esc(bk.slot_at) + '</p>' : '') +
         '<div class="ent-act">' +
           (done
-            ? '中等长度文案占位，用于展示两行以内的排版效果'
+            ? '<span class="ent-used">占位示例文案</span>'
             : '<button class="btn btn--accent btn--sm" data-book="' + it.kind + '">' +
-              (bk ? '短语占位' : '要点占位') + '</button>') +
-          (bk ? '<button class="btn btn--sm" data-cancel="' + bk.id + '短文案占位，展示一行文字' : '') +
+              (bk ? '占位' : '占位') + '</button>') +
+          (bk ? '<button class="btn btn--sm" data-cancel="' + bk.id + '">取消</button>' : '') +
         '</div>' +
       '</div>';
     }).join('');
@@ -1631,8 +1631,8 @@ document.addEventListener('click', function (e) {
     el.className = '';
     el.innerHTML =
       '<div class="card"><div class="card__no">Arclight Rights</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(until || '—') + '</b></p>' +
+        '<div class="card__t">占位示例文案</div>' +
+        '<p class="card__d" style="margin:6px 0 0">占位示例文案 <b>' + U.esc(until || '—') + '</b></p>' +
       '</div>' +
       '<div class="ent-grid" style="margin-top:16px">' + cards + '</div>';
 
@@ -1641,10 +1641,10 @@ document.addEventListener('click', function (e) {
     });
     U.qa('[data-cancel]', el).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (!confirm('短文案占位，展示一行文字')) return;
+        if (!confirm('占位示例文案？占位示例文案占。')) return;
         apiAuth('/book/cancel', { id: Number(btn.dataset.cancel) }).then(function (res) {
-          if (!res.ok) { toast(res.msg || '短语占位'); return; }
-          toast('要点占位');
+          if (!res.ok) { toast(res.msg || '占位示例'); return; }
+          toast('占位示');
           repaint('entitlementsPanel');
         });
       });
@@ -1654,9 +1654,9 @@ document.addEventListener('click', function (e) {
   function openBooking(el, kind, r) {
     var layer = document.createElement('div');
     layer.className = 'bk-layer';
-    layer.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+    layer.innerHTML = '<div class="bk-panel"><div class="bk-head"><b>占位示例</b>' +
+      '<button class="bk-x" type="button" aria-label="关闭">×</button></div>' +
+      '<div class="bk-body"><p class="card__d" style="margin:0">占位示例文案占位…</p></div></div>';
     document.body.appendChild(layer);
 
     function close() { layer.remove(); }
@@ -1665,10 +1665,10 @@ document.addEventListener('click', function (e) {
 
     apiAuth('/slots?kind=' + encodeURIComponent(kind), null, 'GET').then(function (res) {
       var body = U.q('.bk-body', layer);
-      if (!res.ok) { body.innerHTML = '<p class="card__d">' + U.esc(res.msg || '说明占位') + '</p>'; return; }
+      if (!res.ok) { body.innerHTML = '<p class="card__d">' + U.esc(res.msg || '占位示例') + '</p>'; return; }
       var slots = (res.slots || []).filter(function (x) { return !x.full; });
       if (!slots.length) {
-        body.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        body.innerHTML = '<p class="card__d">占位示例文案占位，占位示例文案占位。</p>';
         return;
       }
       var groups = {};
@@ -1682,7 +1682,7 @@ document.addEventListener('click', function (e) {
             '<div class="bk-slots">' + groups[d].map(function (x) {
               var left = x.cap - x.booked;
               return '<button class="bk-slot" data-at="' + x.at + '">' + x.at.slice(11) +
-                '<i>' + (x.cap > 1 ? '说明占位' + left : '说明占位') + '</i></button>';
+                '<i>' + (x.cap > 1 ? '占 ' + left : '占位') + '</i></button>';
             }).join('') + '</div></div>';
         }).join('');
 
@@ -1691,15 +1691,15 @@ document.addEventListener('click', function (e) {
           b.disabled = true;
           apiAuth('/book', { kind: kind, slot: b.dataset.at }).then(function (rr) {
             b.disabled = false;
-            if (!rr.ok) { toast(rr.msg || '要点占位'); return; }
-            toast(rr.msg || '说明占位');
+            if (!rr.ok) { toast(rr.msg || '占位示例'); return; }
+            toast(rr.msg || '占位示');
             close();
             repaint('entitlementsPanel');
           });
         });
       });
     }).catch(function () {
-      U.q('.bk-body', layer).innerHTML = '中等长度文案占位，用于展示两行以内的排版效果';
+      U.q('.bk-body', layer).innerHTML = '<p class="card__d">占位示例，占位示例文</p>';
     });
   }
 
@@ -1709,25 +1709,25 @@ document.addEventListener('click', function (e) {
     el.className = 'card';
     if (!u) {
       /* 占位注释 */
-      el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果';
+      el.innerHTML = '<div class="card__t">占位示例文案…</div>';
       if (!retry || retry < 4) {
         setTimeout(function () { paintPassword(el, (retry || 0) + 1); }, 700);
       } else {
-        el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        el.innerHTML = '<div class="card__t">占位示例文案占位示</div>' +
+          '<p class="card__d" style="margin:8px 0 18px">占位示例文案占位示例。</p>' +
+          '<a class="btn btn--accent" href="login.html">占位示</a>';
       }
       return;
     }
     el.innerHTML =
       '<div class="card__no">Security</div>' +
-      '中等长度文案占位，用于展示两行以内的排版效果' +
-      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+      '<div class="card__t">占位示例文案</div>' +
+      '<p class="card__d" style="margin:8px 0 18px">占位示例文案占位示例文案占，占位示例文案占位。</p>' +
       '<form id="pwdForm" class="form" style="max-width:460px" novalidate>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="field"><label for="p-old">占位示例</label><input id="p-old" name="old" type="password" autocomplete="current-password" placeholder="占位示例文案占"></div>' +
+        '<div class="field"><label for="p-new">占位示</label><input id="p-new" name="new" type="password" autocomplete="new-password" placeholder="占位 8 占"></div>' +
+        '<div class="field"><label for="p-new2">占位示例文</label><input id="p-new2" name="new2" type="password" autocomplete="new-password" placeholder="占位示例文"></div>' +
+        '<button class="btn btn--accent" type="submit">占位示例文</button>' +
       '</form>';
 
     var f = U.q('#pwdForm', el);
@@ -1737,19 +1737,19 @@ document.addEventListener('click', function (e) {
       var o = U.q('[name="old"]', f).value;
       var n1 = U.q('[name="new"]', f).value;
       var n2 = U.q('[name="new2"]', f).value;
-      if (!o) { toast('短文案占位，展示一行文字'); return; }
-      if (n1.length < 8) { toast('短文案占位，展示一行文字'); return; }
-      if (n1 !== n2) { toast('短文案占位，展示一行文字'); return; }
+      if (!o) { toast('占位示例文案占'); return; }
+      if (n1.length < 8) { toast('占位示例文 8 占'); return; }
+      if (n1 !== n2) { toast('占位示例文案占位示例文'); return; }
       var btn = U.q('button', f);
-      btn.disabled = true; btn.textContent = '说明占位';
+      btn.disabled = true; btn.textContent = '占位示…';
       apiAuth('/password', { old: o, new: n1 }).then(function (r) {
-        btn.disabled = false; btn.textContent = '说明占位';
-        if (!r.ok) { toast(r.msg || '说明占位'); return; }
-        toast('要点占位');
+        btn.disabled = false; btn.textContent = '占位示例文';
+        if (!r.ok) { toast(r.msg || '占位示例'); return; }
+        toast('占位示例文');
         f.reset();
       }).catch(function () {
-        btn.disabled = false; btn.textContent = '说明占位';
-        toast('短文案占位，展示一行文字');
+        btn.disabled = false; btn.textContent = '占位示例文';
+        toast('占位示例，占位示例文');
       });
     });
   }
@@ -1765,9 +1765,9 @@ document.addEventListener('click', function (e) {
       el.className = "card";
       el.innerHTML =
         '<div class="card__no">Enterprise</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '短文案占位，展示一行文字' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        '<div class="card__t">占位示例文案占位示例</div>' +
+        '<p class="card__d" style="margin:8px 0 20px">占位PRODUCTA占位示例文案占位，占位示例文案占位 ' + seats + ' 占位示例。</p>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="login.html">占位示例文</a><a class="btn" href="register.html">注册</a></div>';
       return;
     }
 
@@ -1775,9 +1775,9 @@ document.addEventListener('click', function (e) {
     if (u.isSub) {
       el.className = "card";
       el.innerHTML = '<div class="card__no">Team</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(u.ownerName || '—') +
-        '中等长度文案占位，用于展示两行以内的排版效果';
+        '<div class="card__t">占位示例文案占</div>' +
+        '<p class="card__d" style="margin:8px 0 0">占位示例文：' + U.esc(u.ownerName || '—') +
+        '。占位示例文案占位示例文案，占位示例文案占位示例。</p>';
       return;
     }
 
@@ -1786,11 +1786,11 @@ document.addEventListener('click', function (e) {
       el.className = "card";
       el.innerHTML =
         '<div class="card__no">Enterprise · Locked</div>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '中等长度文案占位，用于展示两行以内的排版效果' +
+        '<div class="card__t">占位示例文案占PRODUCTA</div>' +
+        '<p class="card__d" style="margin:8px 0 18px">占位示例文案PRODUCTA占位示例文：占位示PRODUCTA，占位示例文案占位示例文 ' + seats + ' 占位示例，占位示例文案占位示例。</p>' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<a class="btn btn--accent" href="arclight.html">占位PRODUCTA</a>' +
+          '<a class="btn" href="register.html">占位示例</a>' +
         '</div>';
       return;
     }
@@ -1799,17 +1799,17 @@ document.addEventListener('click', function (e) {
     if (!u.verified) {
       el.className = "cert";
       el.innerHTML =
-        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '<div class="cert__t">占位示例</div>' +
         '<p class="lead" style="margin:12px 0 22px;font-size:15px;max-width:64ch">' + U.esc(E.lead || '') + '</p>' +
         '<div class="steps">' + (E.steps || []).map(function (x) {
           return '<div class="step"><span class="step__no">' + U.esc(x.no) + '</span>' +
             '<div class="step__t">' + U.esc(x.t) + '</div><div class="step__d">' + U.esc(x.d) + '</div></div>';
         }).join('') + '</div>' +
         '<form id="certForm" class="form" style="margin-top:24px;max-width:520px" novalidate>' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<div class="field"><label for="c-co">占位示例</label><input id="c-co" name="company" placeholder="占位示例文案占位示例" autocomplete="organization"></div>' +
+          '<div class="field"><label for="c-code">占位示例文案占位</label><input id="c-code" name="code" placeholder="18 占位示例文案占位示" autocomplete="off"></div>' +
           '<p class="form__note">' + U.esc(E.note || '') + '</p>' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '短文案占位，展示一行文字' +
+          '<button class="btn btn--accent btn--lg" type="submit">占位示例 · 占位 ' + seats + ' 占位示</button>' +
         '</form>';
 
       var cf = U.q('#certForm', el);
@@ -1818,19 +1818,19 @@ document.addEventListener('click', function (e) {
           e.preventDefault();
           var co = U.q('[name="company"]', cf).value.trim();
           var code = U.q('[name="code"]', cf).value.trim();
-          if (co.length < 2) { toast('短文案占位，展示一行文字'); return; }
-          if (code.length !== 18) { toast('短文案占位，展示一行文字'); return; }
+          if (co.length < 2) { toast('占位示例文案占'); return; }
+          if (code.length !== 18) { toast('占位示例文案占位示例 18 占'); return; }
           var btn = U.q('button', cf);
-          btn.disabled = true; btn.textContent = '要点占位';
+          btn.disabled = true; btn.textContent = '占位示…';
           apiAuth('/certify', { company: co, code: code }).then(function (r) {
-            btn.disabled = false; btn.textContent = '短语占位';
-            if (!r.ok) { toast(r.msg || '说明占位'); return; }
+            btn.disabled = false; btn.textContent = '占位示例';
+            if (!r.ok) { toast(r.msg || '占位示例'); return; }
             if (r.user) Auth.mergeUser(r.user);
-            toast('短文案占位，展示一行文字');
+            toast('占位示例文案占');
             repaint('orgPanel', 'accountPanel', 'memberHero');
           }).catch(function () {
-            btn.disabled = false; btn.textContent = '要点占位';
-            toast('短文案占位，展示一行文字');
+            btn.disabled = false; btn.textContent = '占位示例';
+            toast('占位示例，占位示例文');
           });
         });
       }
@@ -1840,24 +1840,24 @@ document.addEventListener('click', function (e) {
     /* 占位注释 */
     el.className = "";
     el.innerHTML = '<div class="card"><div class="card__no">Seats</div>' +
-      '中等长度文案占位，用于展示两行以内的排版效果' +
-      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+      '<div class="card__t">占位示例文</div>' +
+      '<p class="card__d" style="margin:8px 0 0" id="teamHint">占位示例…</p></div>';
 
     apiAuth('/team', null, 'GET').then(function (r) {
       if (!r || !r.ok) {
-        var h = U.q('#teamHint', el); if (h) h.textContent = (r && r.msg) || '短语占位';
+        var h = U.q('#teamHint', el); if (h) h.textContent = (r && r.msg) || '占位示例';
         return;
       }
       if (r.canManage === false) {
-        var reason = r.reason === 'member' ? '短文案占位，展示一行文字'
-          : (r.reason === 'verify' ? '短文案占位，展示一行文字' : '短文案占位，展示一行文字');
-        el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        var reason = r.reason === 'member' ? '占位PRODUCTA占位示例文案占位'
+          : (r.reason === 'verify' ? '占位示例文案占位' : '占位示例文案占位示例文');
+        el.innerHTML = '<div class="card"><div class="card__t">占位示例文案占</div>' +
           '<p class="card__d" style="margin:8px 0 0">' + U.esc(reason) + '</p></div>';
         return;
       }
       renderTeam(el, r.subs || [], seats, E);
     }).catch(function () {
-      var h2 = U.q('#teamHint', el); if (h2) h2.textContent = '短文案占位，展示一行文字';
+      var h2 = U.q('#teamHint', el); if (h2) h2.textContent = '占位示例，占位示例文';
     });
   }
 
@@ -1867,32 +1867,32 @@ document.addEventListener('click', function (e) {
     var seatHTML = "";
     for (var i = 0; i < total; i++) {
       var s = subs[i];
-      seatHTML += '<div class="seat' + (s ? ' is-used' : '') + '" title="' + (s ? U.esc(s.name) : '要点占位') + '">' +
+      seatHTML += '<div class="seat' + (s ? ' is-used' : '') + '" title="' + (s ? U.esc(s.name) : '占位示例') + '">' +
         '<span>' + String(i + 1).padStart(2, '0') + '</span></div>';
     }
 
     el.innerHTML =
       '<div class="card">' +
         '<div class="card__no">Team Seats</div>' +
-        '中等长度文案占位，用于展示两行以内的排版效果' + used + ' / ' + total + '</div>' +
+        '<div class="card__t">占位示例文 · 占位 ' + used + ' / ' + total + '</div>' +
         '<div class="seats" style="margin-top:16px">' + seatHTML + '</div>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<p class="mono muted" style="margin-top:14px;font-size:12.5px">占位示例文案占 + 占位示例，占位示例文案占位，占位示例文案占位示。</p>' +
       '</div>' +
       '<div class="grid g-2" style="margin-top:20px">' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="card"><div class="card__no">Invite</div><div class="card__t">占位示例文</div>' +
           '<form id="subForm" class="form" style="margin-top:14px" novalidate>' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '<div class="field"><label for="s-name">占位示例</label><input id="s-name" name="name" placeholder="占位" autocomplete="off"></div>' +
+            '<div class="field"><label for="s-phone">手机号（占位示例）</label><input id="s-phone" name="phone" inputmode="numeric" maxlength="11" placeholder="11 占位示例" autocomplete="off"></div>' +
+            '<div class="field"><label for="s-pass">占位示例</label><input id="s-pass" name="pass" type="text" placeholder="占位 8 占，占位示例文"></div>' +
+            '<button class="btn btn--accent" type="submit">占位示例文</button>' +
           '</form></div>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="card"><div class="card__no">Rights</div><div class="card__t">占位示例文</div>' +
           '<ul class="terms" style="border:none;padding:0;background:none;margin-top:10px">' +
             (E.rights || []).map(function (x) { return '<li>' + U.esc(x) + '</li>'; }).join('') +
           '</ul></div>' +
       '</div>' +
       '<div style="margin-top:26px">' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<div class="eyebrow" style="margin-bottom:14px">占位示例文案占</div>' +
         (subs.length
           ? '<div class="orgs" style="display:flex;flex-direction:column;gap:12px">' + subs.map(function (s) {
               var on = Number(s.status) !== 0;
@@ -1900,16 +1900,16 @@ document.addEventListener('click', function (e) {
               return '<div class="org" data-id="' + s.id + '" style="align-items:center">' +
                 '<div class="org__i">' + U.esc((s.name || 'U').slice(0, 1)) + '</div>' +
                 '<div class="org__t" style="flex:1">' + U.esc(s.name) +
-                  '<small>' + U.esc(mask) + ' · ' + (on ? '要点占位' : '短语占位') + '说明占位' + U.esc(s.created || '—') + '</small>' +
+                  '<small>' + U.esc(mask) + ' · ' + (on ? '占位' : '占位示') + ' · 占位示 ' + U.esc(s.created || '—') + '</small>' +
                 '</div>' +
                 '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-                  '<button class="btn btn--sm" data-act="toggle" data-id="' + s.id + '" data-on="' + (on ? 1 : 0) + '">' + (on ? '说明占位' : '说明占位') + '</button>' +
-                  '<button class="btn btn--sm" data-act="reset" data-id="' + s.id + '短文案占位，展示一行文字' +
-                  '<button class="btn btn--sm" data-act="remove" data-id="' + s.id + '短文案占位，展示一行文字' +
+                  '<button class="btn btn--sm" data-act="toggle" data-id="' + s.id + '" data-on="' + (on ? 1 : 0) + '">' + (on ? '占位' : '占位') + '</button>' +
+                  '<button class="btn btn--sm" data-act="reset" data-id="' + s.id + '">占位示例</button>' +
+                  '<button class="btn btn--sm" data-act="remove" data-id="' + s.id + '">删除</button>' +
                 '</div>' +
               '</div>';
             }).join('') + '</div>'
-          : '中等长度文案占位，用于展示两行以内的排版效果') +
+          : '<p class="empty">占位示例文案。占位示例文案占位示例。</p>') +
       '</div>';
 
     var f = U.q('#subForm', el);
@@ -1919,19 +1919,19 @@ document.addEventListener('click', function (e) {
         var name = U.q('[name="name"]', f).value.trim();
         var phone = U.q('[name="phone"]', f).value.trim();
         var pass = U.q('[name="pass"]', f).value;
-        if (!name) { toast('短文案占位，展示一行文字'); return; }
-        if (!PHONE_RE.test(phone)) { toast('短文案占位，展示一行文字'); return; }
-        if (pass.length < 8) { toast('短文案占位，展示一行文字'); return; }
+        if (!name) { toast('占位示例文案占'); return; }
+        if (!PHONE_RE.test(phone)) { toast('占位示 11 占位示例'); return; }
+        if (pass.length < 8) { toast('占位示例文案 8 占'); return; }
         var btn = U.q('button', f);
-        btn.disabled = true; btn.textContent = '短语占位';
+        btn.disabled = true; btn.textContent = '占位示…';
         apiAuth('/team', { name: name, phone: phone, pass: pass }).then(function (r) {
-          btn.disabled = false; btn.textContent = '要点占位';
-          if (!r.ok) { toast(r.msg || '要点占位'); return; }
-          toast('短语占位');
+          btn.disabled = false; btn.textContent = '占位示例文';
+          if (!r.ok) { toast(r.msg || '占位示例'); return; }
+          toast('占位示例文案');
           repaint('orgPanel');
         }).catch(function () {
-          btn.disabled = false; btn.textContent = '要点占位';
-          toast('短文案占位，展示一行文字');
+          btn.disabled = false; btn.textContent = '占位示例文';
+          toast('占位示例，占位示例文');
         });
       });
     }
@@ -1943,23 +1943,23 @@ document.addEventListener('click', function (e) {
         if (act === 'toggle') {
           var on = Number(b.dataset.on) === 1;
           apiAuth('/team/status', { id: id, status: on ? 0 : 1 }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '说明占位'); return; }
-            toast(on ? '短语占位' : '要点占位');
+            if (!r.ok) { toast(r.msg || '占位示例'); return; }
+            toast(on ? '占位示' : '占位示');
             repaint('orgPanel');
           });
         } else if (act === 'reset') {
-          var np = prompt('短文案占位，展示一行文字');
+          var np = prompt('占位示例文案（占位 8 占）');
           if (!np) return;
-          if (np.length < 8) { toast('短文案占位，展示一行文字'); return; }
+          if (np.length < 8) { toast('占位示例 8 占'); return; }
           apiAuth('/team/reset', { id: id, pass: np }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '说明占位'); return; }
-            toast('要点占位');
+            if (!r.ok) { toast(r.msg || '占位示例'); return; }
+            toast('占位示例文');
           });
         } else if (act === 'remove') {
-          if (!confirm('中等长度文案占位，用于展示两行以内的排版效果')) return;
+          if (!confirm('占位示例文案占位示例文，占位示例文案占位。占位示例？')) return;
           apiAuth('/team/remove', { id: id }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '说明占位'); return; }
-            toast('要点占位');
+            if (!r.ok) { toast(r.msg || '占位示例'); return; }
+            toast('占位示');
             repaint('orgPanel');
           });
         }
@@ -1976,15 +1976,15 @@ document.addEventListener('click', function (e) {
       var name = (U.q('[name="name"]', f).value || "").trim();
       var phone = (U.q('[name="phone"]', f).value || "").trim();
       var need = (U.q('[name="need"]', f).value || "").trim();
-      if (!name) { toast("短语占位"); return; }
-      if (!PHONE_RE.test(phone)) { toast("短文案占位，展示一行文字"); return; }
-      if (!need) { toast("短文案占位，展示一行文字"); return; }
+      if (!name) { toast("占位示例文"); return; }
+      if (!PHONE_RE.test(phone)) { toast("占位示 11 占位示例文案"); return; }
+      if (!need) { toast("占位示例文案占位示"); return; }
       f.outerHTML = '<div class="form-ok">' +
-        '短文案占位，展示一行文字' + U.esc(name) + '</b>' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")) + '中等长度文案占位，用于展示两行以内的排版效果' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '<b>占位示，' + U.esc(name) + '</b>' +
+        '<p class="muted" style="margin-top:10px">占位示例 1 占位示例文案占 ' + U.esc(phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")) + ' 占位示例。占位示例文案占位示例文，占位示例文案占。</p>' +
+        '<p class="mono" style="color:var(--cyan);margin-top:12px;font-size:12.5px">PRODUCTX · 占位示例文案占</p>' +
       '</div>';
-      toast("短文案占位，展示一行文字");
+      toast("占位示例，占位示例文案占位");
     });
   }
 
@@ -2021,7 +2021,7 @@ document.addEventListener('click', function (e) {
     function busy(on) {
       if (!btn) return;
       btn.disabled = on;
-      btn.textContent = on ? "要点占位" : btnTxt;
+      btn.textContent = on ? "占位示…" : btnTxt;
     }
 
     /* 占位注释 */
@@ -2029,7 +2029,7 @@ document.addEventListener('click', function (e) {
       var tip0 = document.createElement("p");
       tip0.id = "demoTip";
       tip0.className = "demo-tip";
-      tip0.textContent = "中等长度文案占位，用于展示两行以内的排版效果";
+      tip0.textContent = "占位示例文案 · 占位示例文案占位示例文案占位示，占位示例文案占位示例";
       f.parentNode.insertBefore(tip0, f);
     }
 
@@ -2037,7 +2037,7 @@ document.addEventListener('click', function (e) {
       e.preventDefault();
 
       if (!Auth.online() && !Auth.demo()) {
-        toast("中等长度文案占位，用于展示两行以内的排版效果");
+        toast("占位示例文案占位示例文案（占位示例文案占）");
         return;
       }
       if (Auth.demo()) {
@@ -2046,10 +2046,10 @@ document.addEventListener('click', function (e) {
       }
 
       var name = val("name"), phone = val("phone"), pass = val("pass"), captcha = val("captcha");
-      if (page === "register" && !name) { toast("短文案占位，展示一行文字"); return; }
-      if (!PHONE_RE.test(phone)) { toast("中等长度文案占位，用于展示两行以内的排版效果"); return; }
-      if (pass.length < 8) { toast("短文案占位，展示一行文字"); return; }
-      if (captcha.length !== 4) { toast("短文案占位，展示一行文字"); return; }
+      if (page === "register" && !name) { toast("占位示例文案占"); return; }
+      if (!PHONE_RE.test(phone)) { toast("占位示 11 占位示例文案（占位示例文PRODUCTA占位）"); return; }
+      if (pass.length < 8) { toast("占位示例 8 占"); return; }
+      if (captcha.length !== 4) { toast("占位示 4 占位示例"); return; }
 
       busy(true);
       var p = page === "register"
@@ -2057,12 +2057,12 @@ document.addEventListener('click', function (e) {
         : Auth.login(phone, pass);
 
       p.then(function () {
-        toast(page === "register" ? "短文案占位，展示一行文字" : "短语占位");
+        toast(page === "register" ? "占位示例，占位示例PRODUCTA" : "占位示例");
         setTimeout(function () { location.href = "member.html"; }, 520);
       }).catch(function (err) {
         busy(false);
         refreshCap();
-        toast((err && err.message) || "短文案占位，展示一行文字");
+        toast((err && err.message) || "占位示例，占位示");
       });
     });
   }
@@ -2079,7 +2079,7 @@ document.addEventListener('click', function (e) {
     v.addEventListener("ended", function () {
       if (!Auth.user()) return;
       Auth.markDone(id);
-      toast("短文案占位，展示一行文字");
+      toast("占位示例文 · 占位示例文");
       repaint("lessonList", "progressBar", "memberLearning", "memberStats");
     });
   }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>示例标识 · 页面占位标题</title>
-<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
+<title>占位示例 · MTHD1 MTHD1 | PLACEHOLDER PROJ</title>
+<meta name="description" content="MTHD1占位示：占位示例文案占位示例文案、占位示例、占位示例。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
 <main>
   <article class="case">
     <div class="wrap" id="caseInner">
-      <p class="case__empty">说明占位</p>
+      <p class="case__empty">占位示例…<</p>
     </div>
   </article>
 </main>
@@ -67,7 +67,7 @@
   if (i < 0) i = 0;
   var c = all[i];
   if (!c) {
-    host.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+    host.innerHTML = '<p class="case__empty">占位示例文案占位，<a href="build.html" style="color:var(--aqua)">占位MTHD1</a></p>';
     return;
   }
 
@@ -76,7 +76,7 @@
   var prev = all[i - 1], next = all[i + 1];
 
   host.innerHTML =
-    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + esc(c.industry) + '</nav>' +
+    '<nav class="case__crumb"><a href="build.html">MTHD1 MTHD1</a> / 占位示 / ' + esc(c.industry) + '</nav>' +
     '<div class="case__head">' +
       '<div>' +
         '<div class="case__no">CASE ' + esc(c.no) + ' · ' + esc(c.industry) + ' · ' + esc(c.topic) + '</div>' +
@@ -88,23 +88,23 @@
         (c.duration ? '<span style="margin-top:8px">' + esc(c.duration) + '</span>' : '') + '</div>' +
     '</div>' +
 
-    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+    '<section class="case__sec"><h2><i>01</i>占位示例文</h2>' +
       (c.background || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</section>' +
 
-    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+    '<section class="case__sec"><h2><i>02</i>占位示例文案</h2>' +
       '<ol class="case__list">' + (c.approach || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></section>' +
 
-    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+    '<section class="case__sec"><h2><i>03</i>占位</h2>' +
       '<ul class="case__list case__list--dot">' + (c.result || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></section>' +
 
     '<div class="case__next">' +
-      (prev ? '<a class="btn" href="case.html?id=' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
-      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-      (next ? '<a class="btn" href="case.html?id=' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+      (prev ? '<a class="btn" href="case.html?id=' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '<a class="btn" href="build.html">← 占位示例文</a>') +
+      '<a class="btn btn--accent" href="contact.html">占位示例文案</a>' +
+      (next ? '<a class="btn" href="case.html?id=' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '<a class="btn" href="build.html">占位示例 →</a>') +
     '</div>';
 
-  document.title = c.title + ' · METHOD-A METHOD-A | PLACEHOLDER';
+  document.title = c.title + ' · MTHD1 MTHD1 | PLACEHOLDER PROJ';
 })();
 </script>
-<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
+<div class="demo-flag" aria-hidden="true">占位示例文 · 占位示例文 · 占位 PLACEHOLDER PROJ<</div></body>
 </html>

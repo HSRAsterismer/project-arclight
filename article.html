@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>示例标识 · 页面占位标题</title>
-<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
+<title>NEWS · 占位 | PLACEHOLDER PROJ</title>
+<meta name="description" content="PLACEHOLDER PROJ NEWS 占位示例：占位示例文 AI 占位示例，占位示例。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261208j">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="PLACEHOLDER">
-<meta property="og:title" content="中等长度文案占位，用于展示两行以内的排版效果">
-<meta property="og:description" content="中等长度文案占位，用于展示两行以内的排版效果">
+<meta property="og:site_name" content="PLACEHOLDER PROJ">
+<meta property="og:title" content="占位示例 · 占位">
+<meta property="og:description" content="AI 占位示例文案占位示。">
 <meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
 <meta property="og:url" content="http://demo.example.com/article.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   <article class="rd">
     <div class="wrap rd__wrap">
       <div id="rdInner" class="rd__inner">
-        <p class="rd__loading">说明占位</p>
+        <p class="rd__loading">占位示例…<</p>
       </div>
     </div>
   </article>
@@ -102,8 +102,8 @@
 
     var coverBlock = item.image
       ? '<figure class="rd__cover"><img src="' + esc(item.image) + '" alt="" decoding="async">' +
-        '短文案占位，展示一行文字' + esc(item.source || '短语占位') + '</figcaption></figure>'
-      : '<div class="cover-fb rd__fallback"><b>' + esc(item.tag || '说明占位') + '</b>' +
+        '<figcaption>占位示例：' + esc(item.source || '占位') + '</figcaption></figure>'
+      : '<div class="cover-fb rd__fallback"><b>' + esc(item.tag || '占位示例') + '</b>' +
         '<span>' + esc(title) + '</span></div>';
 
     /* 占位注释 */
@@ -125,24 +125,24 @@
     var metaBits = [];
     if (item.tag) metaBits.push('<span class="rd__tag">' + esc(item.tag) + '</span>');
     if (item.date) metaBits.push('<span>' + esc(item.date) + '</span>');
-    metaBits.push('短文案占位，展示一行文字');
-    metaBits.push('短文案占位，展示一行文字' + mins + '短文案占位，展示一行文字');
+    metaBits.push('<span>占位示例</span>');
+    metaBits.push('<span>占 ' + mins + ' 占位</span>');
 
     /* 占位注释 */
     var take = '';
 
     var note = (a.type === 'brief')
-      ? '中等长度文案占位，用于展示两行以内的排版效果'
+      ? '<p class="rd__note">占位示例文：占位示例文案占。</p>'
       : '';
 
     var source = item.source
       ? '<footer class="rd__foot">' +
-          '中等长度文案占位，用于展示两行以内的排版效果' +
-          '中等长度文案占位，用于展示两行以内的排版效果' + esc(item.source) + '短文案占位，展示一行文字' +
+          '<p class="rd__foot-k">占位</p>' +
+          '<p class="rd__source">占 <b>' + esc(item.source) + '</b> 占位' +
             (item.date ? ' · ' + esc(item.date) : '') +
-            (item.url ? ' · <a href="' + esc(item.url) + '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' : '') +
+            (item.url ? ' · <a href="' + esc(item.url) + '" target="_blank" rel="noopener nofollow">占位示例</a>' : '') +
           '</p>' +
-          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '<p class="rd__disclaimer">占位示例文案占，占位示例文案占位，占位示例文案占位示例。</p>' +
         '</footer>'
       : '';
 
@@ -159,7 +159,7 @@
       take +
       source;
 
-    document.title = title + ' | PLACEHOLDER NEWS';
+    document.title = title + ' | PLACEHOLDER PROJ NEWS';
   }
 
   fetch('assets/data/news.json', { cache: 'no-store' })
@@ -178,9 +178,9 @@
       if (!hit) {
         document.getElementById('rdInner').innerHTML =
           '<div class="rd__404">' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '<h1 class="rd__t" style="font-size:clamp(24px,3vw,34px)">占位示例文案占</h1>' +
+            '<p class="rd__loading" style="margin-top:14px">占位示例文案，占位示例文案。</p>' +
+            '<p style="margin-top:24px"><a class="btn btn--accent" href="blog.html">占位示例文案</a></p>' +
           '</div>';
         return;
       }
@@ -188,12 +188,12 @@
     })
     .catch(function () {
       document.getElementById('rdInner').innerHTML =
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
-        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
+        '<div class="rd__404"><h1 class="rd__t" style="font-size:clamp(24px,3vw,34px)">占位示例文案</h1>' +
+        '<p class="rd__loading" style="margin-top:14px">占位示例文。</p>' +
+        '<p style="margin-top:24px"><a class="btn btn--accent" href="blog.html">占位示例</a></p></div>';
     });
 })();
 </script>
 <script src="assets/js/track.js?v=20261208j" defer></script>
-<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
+<div class="demo-flag" aria-hidden="true">占位示例文 · 占位示例文 · 占位 PLACEHOLDER PROJ<</div></body>
 </html>

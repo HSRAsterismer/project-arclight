@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>示例标识 · 页面占位标题</title>
-<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
+<title>产品 · 占位示例：占位 | PLACEHOLDER PROJ</title>
+<meta name="description" content="PLACEHOLDER PROJ占位示例：占位。占位示例，占PLACEHOLDER PROJ。占位示例：MTHD1、PRODUCTA、占位示例。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +12,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/style.css?v=20261208j">
 <style>
-  /* =========================================================
-     产品页
-     首屏：本期主题 + 三本「产品书」
-     下方：三条路径详情
-     字体 / 颜色 / 导航位置沿用站点现有体系
-     ========================================================= */
+  /* 占位注释 */
   .folio {
     position: relative; height: 100svh; min-height: 660px;
     display: grid; place-items: center; overflow: hidden; background: var(--bg);
@@ -45,19 +40,19 @@
     background: linear-gradient(90deg, transparent, var(--aqua), transparent); opacity: .7;
   }
 
-  /* 标题跟随 3D 书一起进场；破界用"从中间向两边展开"呼应主题 */
+  /* 占位注释 */
   .folio__k, .folio__slogan {
     opacity: 0; transform: translateY(14px);
     transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
   }
-  /* 破界：字距由极紧展开到正常，视觉上是从中间往两边撑开 */
+  /* 占位注释 */
   .folio__mark {
     letter-spacing: -.34em;
     opacity: 0;
     transition: letter-spacing 1.15s cubic-bezier(.16,.84,.24,1), opacity .45s ease;
     will-change: letter-spacing, opacity;
   }
-  /* 分隔线同步从中心向两边拉开 */
+  /* 占位注释 */
   .folio__rule {
     width: 0; opacity: 0;
     transition: width .95s cubic-bezier(.16,.84,.24,1) .32s, opacity .4s ease .32s;
@@ -84,7 +79,7 @@
   }
   .folio__hint.is-off { opacity: 0; }
 
-  /* 3D 不可用时（或 WebGL 被禁）才显示的入口 */
+  /* 占位注释 */
 
   .folio__fallback { display: none; }
   body.no-3d .folio__fallback {
@@ -98,7 +93,7 @@
   }
   body.no-3d .folio__fallback a:hover { color: var(--aqua); border-bottom-color: var(--aqua); }
 
-  /* 无障碍：给键盘和读屏用的入口，视觉隐藏 */
+  /* 占位注释 */
   .folio__links {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -119,9 +114,9 @@
 </style>
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="PLACEHOLDER">
-<meta property="og:title" content="中等长度文案占位，用于展示两行以内的排版效果">
-<meta property="og:description" content="中等长度文案占位，用于展示两行以内的排版效果">
+<meta property="og:site_name" content="PLACEHOLDER PROJ">
+<meta property="og:title" content="产品 · 占位示例：占位">
+<meta property="og:description" content="PLACEHOLDER PROJ占位示例文案。">
 <meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
 <meta property="og:url" content="http://demo.example.com/product.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,11 +126,11 @@
 <header id="nav"></header>
 
 <main>
-  <section class="folio" id="folio" aria-label="要点占位">
+  <section class="folio" id="folio" aria-label="占位示例">
     <div class="folio__inner">
-      <div class="folio__k">短文案占位，展示一行文字</div>
-      <h1 class="folio__mark">说明占位</h1>
-      <p class="folio__slogan">中等长度文案占位，用于展示两行以内的排版效果</p>
+      <div class="folio__k">占位示例 · ISSUE 01<</div>
+      <h1 class="folio__mark">占位<</h1>
+      <p class="folio__slogan">占位示例，占PLACEHOLDER PROJ。<</p>
       <div class="folio__rule"></div>
     </div>
 
@@ -156,15 +151,15 @@
 
 
     <div class="folio__fallback">
-      <a href="build.html">METHOD-A</a>
-      <a href="arclight.html">PRODUCT-A</a>
-      <a href="courses.html">说明占位</a>
+      <a href="build.html">MTHD1</a>
+      <a href="arclight.html">PRODUCTA</a>
+      <a href="courses.html">占位示例<</a>
     </div>
 
-    <nav class="folio__links" aria-label="要点占位">
-      <a href="build.html">METHOD-A</a>
-      <a href="arclight.html">PRODUCT-A</a>
-      <a href="courses.html">说明占位</a>
+    <nav class="folio__links" aria-label="占位示例">
+      <a href="build.html">MTHD1</a>
+      <a href="arclight.html">PRODUCTA</a>
+      <a href="courses.html">占位示例<</a>
     </nav>
   </section>
 
@@ -203,22 +198,22 @@ for (const src of THREE_SOURCES) {
   try { THREE = await import(src); threeSource = src; break; } catch (e) { /* 占位注释 */ }
 }
 window.__threeSource = threeSource;
-if (!THREE) throw new Error('短文案占位，展示一行文字');
+if (!THREE) throw new Error('three.js 占位示例');
 
 const host = document.getElementById('folioStage');
 const hint = document.getElementById('folioHint');
 
 /* 占位注释 */
 const PRODUCTS = [
-  { no: '01', cn: 'METHOD-A', en: 'METHOD-A', line: '短文案占位，展示一行文字', href: 'build.html', spine: '#0f4a4e', glow: '#30dcd5', cover: 'assets/img/covers/plato.jpg' },
-  { no: '02', cn: 'PRODUCT-A', en: 'PLACEHOLDER', line: '短文案占位，展示一行文字', href: 'arclight.html', spine: '#123f52', glow: '#7fe6ff', cover: 'assets/img/covers/arclight.jpg' },
-  { no: '03', cn: '短语占位', en: 'CURRICULUM', line: '短文案占位，展示一行文字', href: 'courses.html', spine: '#0d3a3d', glow: '#a8f0e8', cover: 'assets/img/covers/curriculum.jpg' }
+  { no: '01', cn: 'MTHD1', en: 'MTHD1', line: '占位，占位示，占位示。', href: 'build.html', spine: '#0f4a4e', glow: '#30dcd5', cover: 'assets/img/covers/plato.jpg' },
+  { no: '02', cn: 'PRODUCTA', en: 'PRODUCTX', line: '占位，AI 占位，占位示例。', href: 'arclight.html', spine: '#123f52', glow: '#7fe6ff', cover: 'assets/img/covers/arclight.jpg' },
+  { no: '03', cn: '占位示例', en: 'CURRICULUM', line: '占位，占位示，占位示例。', href: 'courses.html', spine: '#0d3a3d', glow: '#a8f0e8', cover: 'assets/img/covers/curriculum.jpg' }
 ];
 
 if (host) {
   try { build(host); }
   catch (err) {
-    console.warn('中等长度文案占位，用于展示两行以内的排版效果', err);
+    console.warn('[folio] 3D 占位示例文，占位示例文案占位', err);
     document.body.classList.add('no-3d');
     if (window.__revealFolio) window.__revealFolio();
     if (hint) hint.remove();
@@ -291,7 +286,7 @@ function build(host) {
 
   /* 占位注释 */
   const CW = 640, CH = 960;
-  const drawCover = window.feBookFace || function () { throw new Error('短文案占位，展示一行文字'); };
+  const drawCover = window.feBookFace || function () { throw new Error('book-face.js 占位示'); };
 
   /* 占位注释 */
   const loader = new THREE.TextureLoader();
@@ -451,5 +446,5 @@ function build(host) {
 }
 </script>
 <script src="assets/js/track.js?v=20261208j" defer></script>
-<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
+<div class="demo-flag" aria-hidden="true">占位示例文 · 占位示例文 · 占位 PLACEHOLDER PROJ<</div></body>
 </html>
