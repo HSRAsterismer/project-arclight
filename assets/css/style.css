@@ -819,7 +819,7 @@ body::after {
 }
 /* 占位注释 */
 .subnav__brand img { height: 44px; width: 44px; object-fit: contain; }
-.subnav__brand img.arclight-mark { height: 30px; width: 30px; object-fit: contain; }
+.subnav__brand img.brand-mark { height: 30px; width: 30px; object-fit: contain; }
 .subnav__brand-t { display: flex; flex-direction: column; line-height: 1.14; }
 .subnav__credit {
   flex: none; padding-right: 16px; margin-right: 10px; border-right: 1px solid var(--line-soft);

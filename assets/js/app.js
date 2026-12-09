@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var DATA = window.ARCLIGHT || { meta: {}, series: [], benefits: [], services: [] };
+  var DATA = window.PRODUCX || { meta: {}, series: [], benefits: [], services: [] };
 
   /* 占位注释 */
   var U = {
@@ -54,14 +54,14 @@
   }
 
   /* 占位注释 */
-  var API_BASE = (window.ARCLIGHT && window.ARCLIGHT.apiBase) || "/api";
+  var API_BASE = (window.PRODUCX && window.PRODUCX.apiBase) || "/api";
   var AState = { user: null, progress: {}, ready: null, online: null, demo: false };
 
   /* 占位注释 */
   var DEMO_KEY = "fe_demo_users";
   function demoHost() {
     /* 占位注释 */
-    if (window.ARCLIGHT && window.ARCLIGHT.apiBase) return false;
+    if (window.PRODUCX && window.PRODUCX.apiBase) return false;
     if (/traesite\.cn$/.test(location.hostname)) return true;
     if (/[?&]demo=1/.test(location.search)) { try { localStorage.setItem("fe_demo_mode", "1"); } catch (e) {} return true; }
     try { return localStorage.getItem("fe_demo_mode") === "1"; } catch (e) { return false; }
@@ -152,7 +152,7 @@
         AState.progress = {};
 
         /* 占位注释 */
-        if (window.ARCLIGHT && window.ARCLIGHT.apiBase) {
+        if (window.PRODUCX && window.PRODUCX.apiBase) {
           AState.online = true;
           AState.user = null;
           return;
@@ -171,7 +171,7 @@
     _state: function () { return AState; },
     online: function () {
       /* 占位注释 */
-      if (window.ARCLIGHT && window.ARCLIGHT.apiBase) return true;
+      if (window.PRODUCX && window.PRODUCX.apiBase) return true;
       return AState.online;
     },
     /* 占位注释 */
@@ -502,7 +502,7 @@
   }
 
   /* 占位注释 */
-  var ARC_PAGES = ["arclight", "courses", "member", "account"];
+  var ARC_PAGES = ["p-a", "courses", "member", "account"];
   function pageKey() { return (document.body.dataset.page || "").split("-")[0]; }
   function activeMain(page) {
     if (ARC_PAGES.indexOf(page) >= 0 || page === "login" || page === "register" || page === "product" || page === "build") return "product";
@@ -546,10 +546,10 @@
   function bindBookCta() {
     var u = Auth.user();
     var isMember = !!(u && u.member);
-    var href = isMember ? 'account.html#rights' : 'arclight.html';
+    var href = isMember ? 'account.html#rights' : 'p-a.html';
     U.qa('[data-book-cta]').forEach(function (a) {
       a.setAttribute('href', href);
-      if (isMember) a.setAttribute('title', '占位示例文案占ARC CORE占位');
+      if (isMember) a.setAttribute('title', '占位示例文案占PRODUCTA占位');
     });
   }
 
@@ -579,8 +579,8 @@
         '<div class="nav-me__head">' +
           '<span class="nav-me__avatar">' + face + '</span>' +
           '<div class="nav-me__id">' +
-            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '占位示例文' : 'ARC CORE') + '">V</i>' : '') + '</b>' +
-            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "ARC CORE" : "占位示例") + '</span>' +
+            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '占位示例文' : 'PRODUCTA') + '">V</i>' : '') + '</b>' +
+            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "PRODUCTA" : "占位示例") + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="nav-me__data">' +
@@ -658,9 +658,9 @@
       '<div class="wrap nav__in">' +
         '<a class="nav__brand" href="index.html">' +
           '<i class="logo-mark" aria-hidden="true"></i>' +
-          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PROJECT ARCLIGHT") + '</b></span>' +
+          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PLACEHOLDER PROJ") + '</b></span>' +
         '</a>' +
-        '<span class="nav-slogan">Make every decision <strong>stand.</strong></span>' +
+        '<span class="nav-slogan">Placeholder <strong>tagline text.</strong></span>' +
         '<nav class="nav__links">' +
           (DATA.nav || []).map(function (n) {
             var drop = (DATA.navDropdowns || {})[n.key];
@@ -695,7 +695,7 @@
         '</nav>' +
         '<div class="nav__right">' +
           navAccount(u) +
-          '<a class="btn btn--accent" href="arclight.html">占位ARC CORE</a>' +
+          '<a class="btn btn--accent" href="p-a.html">占位PRODUCTA</a>' +
           '<button class="nav__toggle" type="button" aria-label="占位示例" aria-expanded="false">' +
             '<span class="nav__toggle-open">' + ICONS.menu + '</span>' +
             '<span class="nav__toggle-close">' + ICONS.close + '</span>' +
@@ -711,11 +711,11 @@
             return '<a class="nav__sheet-link nav__sheet-link--sub" href="' + it.href + '"><i>' + String(i + 1).padStart(2, "0") + "." + (j + 1) + '</i>' + U.esc(it.t) + '</a>';
           }).join("");
         }).join("") +
-        (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
+        (DATA.aNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
           return '<a class="nav__sheet-link' + (n.key === page ? " is-active" : "") + '" href="' + n.href + '"><i>A' + (i + 1) + '</i>' + U.esc(n.label) + '</a>';
         }).join("") +
         '<a class="nav__sheet-link" href="' + (u ? "member.html" : "login.html") + '"><i>' + (u ? "08" : "08") + '</i>' + (u ? "占位示例" : "占位 / 占位") + '</a>' +
-        '<a class="btn btn--accent btn--block btn--lg" href="arclight.html" style="margin-top:18px">占位ARC CORE</a>' +
+        '<a class="btn btn--accent btn--block btn--lg" href="p-a.html" style="margin-top:18px">占位PRODUCTA</a>' +
       '</div></div>';
 
     bindNavAccount(host);
@@ -740,27 +740,27 @@
     host.className = "subnav";
     host.innerHTML =
       '<div class="wrap subnav__in">' +
-        '<a class="subnav__brand" href="arclight.html">' +
-          '<img class="arclight-mark" src="assets/img/brand-mark.svg?v=20261119e" alt="" aria-hidden="true">' +
-          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "ARC CORE") + '</b><span>' + U.esc(m.brand || "ARCLIGHT") + '</span></div>' +
+        '<a class="subnav__brand" href="p-a.html">' +
+          '<img class="brand-mark" src="assets/img/brand-mark.svg?v=20261119e" alt="" aria-hidden="true">' +
+          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "PRODUCTA") + '</b><span>' + U.esc(m.brand || "PRODUCX") + '</span></div>' +
         '</a>' +
-        '<span class="nav-slogan subnav-slogan">Make every decision <strong>stand.</strong></span>' +
+        '<span class="nav-slogan subnav-slogan">Placeholder <strong>tagline text.</strong></span>' +
         '<span class="subnav__credit">' + U.esc(m.productCredit || "") + '</span>' +
         /* 占位注释 */
-        (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
+        (DATA.aNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
           return '<a class="subnav__link' + (n.key === page ? " is-active" : "") + '" href="' + n.href + '"><i>A' + String(i + 1).padStart(2, "0") + '</i>' + U.esc(n.label) + '</a>';
         }).join("") +
         '<div class="subnav__right">' +
           '<a class="subnav__back" href="index.html">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg>' +
-            '<span>PROJECT ARCLIGHT</span></a>' +
+            '<span>PLACEHOLDER PROJ</span></a>' +
           (Auth.user()
             ? navAccount(Auth.user())
             : '<a class="subnav__acct" href="login.html">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>' +
                 '<span>占位</span></a>') +
-          (Auth.user() ? '' : '<a class="btn btn--accent" href="register.html">占位ARC CORE</a>') +
+          (Auth.user() ? '' : '<a class="btn btn--accent" href="register.html">占位PRODUCTA</a>') +
         '</div>' +
       '</div>';
 
@@ -774,18 +774,18 @@
     host.className = "foot";
     host.innerHTML =
       '<div class="wrap">' +
-        '<div class="foot__mark">' + U.esc(m.company || "PROJECT ARCLIGHT") + '</div>' +
+        '<div class="foot__mark">' + U.esc(m.company || "PLACEHOLDER PROJ") + '</div>' +
         '<div class="foot__grid">' +
           '<div><h5>占位</h5>' +
             (DATA.nav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
           '</div>' +
-          '<div><h5>ARC CORE</h5>' +
-            (DATA.arclightNav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
-            '<a href="register.html">占位ARC CORE</a>' +
+          '<div><h5>PRODUCTA</h5>' +
+            (DATA.aNav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
+            '<a href="register.html">占位PRODUCTA</a>' +
           '</div>' +
           '<div><h5>占位</h5>' +
             '<a href="product.html">占位示例文</a>' +
-            '<a href="arclight.html">占位ARC CORE</a>' +
+            '<a href="p-a.html">占位PRODUCTA</a>' +
             '<a href="login.html">占位</a>' +
             '<a href="register.html">占位</a>' +
             '<a href="blog.html">NEWS · 占位示例</a>' +
@@ -794,7 +794,7 @@
         '</div>' +
         '<div class="foot__bar">' +
           '<span>© ' + new Date().getFullYear() + ' ' + U.esc(m.company || "") + ' · ' + U.esc(m.companyLatin || "") + '</span>' +
-          '<span>' + U.esc(m.company || "PROJECT ARCLIGHT") + ' / ' + U.esc(m.slogan || "") + '</span>' +
+          '<span>' + U.esc(m.company || "PLACEHOLDER PROJ") + ' / ' + U.esc(m.slogan || "") + '</span>' +
         '</div>' +
         '<div class="foot__legal">' +
           (DATA.legal && DATA.legal.icp
@@ -1152,13 +1152,13 @@ document.addEventListener('click', function (e) {
     brandLogos: function (el) {
       el.className = "grid g-3";
       el.innerHTML =
-        '<div class="card" style="display:grid;place-items:center;padding:30px 24px"><img src="assets/img/logo.svg?v=20261119c" alt="PROJECT ARCLIGHT · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
-        '<div class="card" style="display:grid;place-items:center;padding:30px 24px;background:#EAFEFD"><img src="assets/img/logo-dark.svg?v=20261119c" alt="PROJECT ARCLIGHT · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
-        '<div class="card" style="display:flex;align-items:center;justify-content:center;gap:28px;padding:30px 24px"><img src="assets/img/logo-mark.svg?v=20261119c" alt="PROJECT ARCLIGHT · 占位" style="height:76px"><img src="assets/img/favicon.svg?v=20261119c" alt="PROJECT ARCLIGHT · favicon" style="height:52px;border-radius:13px"></div>' +
+        '<div class="card" style="display:grid;place-items:center;padding:30px 24px"><img src="assets/img/logo.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
+        '<div class="card" style="display:grid;place-items:center;padding:30px 24px;background:#EAFEFD"><img src="assets/img/logo-dark.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位（占位示）" style="width:100%;max-width:320px"></div>' +
+        '<div class="card" style="display:flex;align-items:center;justify-content:center;gap:28px;padding:30px 24px"><img src="assets/img/logo-mark.svg?v=20261119c" alt="PLACEHOLDER PROJ · 占位" style="height:76px"><img src="assets/img/favicon.svg?v=20261119c" alt="PLACEHOLDER PROJ · favicon" style="height:52px;border-radius:13px"></div>' +
         '<div class="card" style="grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:30px">' +
-          '<span style="width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:14px;background:#04141a"><img src="assets/img/brand-mark.svg?v=20261119e" alt="ARC CORE · 占位" style="width:96px;height:96px"></span>' +
-          '<div><div class="card__no">ARC CORE ARCLIGHT · 占位</div>' +
-          '<p class="card__d" style="max-width:62ch">ARC CORE占位示例文：占位示例文案占 + 占位示例文 + 占位示例。占位ARC CORE占位示例文案占/占位示；占位示例文案占位示例「占位示例」占位。</p></div>' +
+          '<span style="width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:14px;background:#04141a"><img src="assets/img/brand-mark.svg?v=20261119e" alt="PRODUCTA · 占位" style="width:96px;height:96px"></span>' +
+          '<div><div class="card__no">PRODUCTA PRODUCX · 占位</div>' +
+          '<p class="card__d" style="max-width:62ch">PRODUCTA占位示例文：占位示例文案占 + 占位示例文 + 占位示例。占位PRODUCTA占位示例文案占/占位示；占位示例文案占位示例「占位示例」占位。</p></div>' +
         '</div>';
     },
 
@@ -1207,23 +1207,23 @@ document.addEventListener('click', function (e) {
         (locked
           ? '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
             '<div class="player__lock">' + ICONS.lock +
-              '<h3 class="h-md" style="margin-top:14px">占位示例文ARC CORE</h3>' +
-              '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">占位示例文案占位示例文案 3 占位；占位ARC CORE占位示例 ' + lessonTotal() + ' 占。</p>' +
+              '<h3 class="h-md" style="margin-top:14px">占位示例文PRODUCTA</h3>' +
+              '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">占位示例文案占位示例文案 3 占位；占位PRODUCTA占位示例 ' + lessonTotal() + ' 占。</p>' +
               '<a class="btn btn--accent btn--lg" href="login.html">占位 / 占位</a>' +
-              '<p style="margin-top:12px"><a class="crumb" href="arclight.html"><span class="acc">占位ARC CORE占位 →</span></a></p>' +
+              '<p style="margin-top:12px"><a class="crumb" href="p-a.html"><span class="acc">占位PRODUCTA占位 →</span></a></p>' +
             '</div>'
           : '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
             '<div class="player__loading">占位示例文案…</div>') +
         (previewSec
           ? '<div class="player__trial">' +
               '<span class="player__trial-k">占位 ' + (previewSec / 60) + ' 占位</span>' +
-              '<p>占位示例 ' + U.esc(cur.duration || '') + '，占位ARC CORE占位示例文案占位 ' + lessonTotal() + ' 占。</p>' +
-              '<a class="btn btn--accent" href="arclight.html">占位ARC CORE</a>' +
+              '<p>占位示例 ' + U.esc(cur.duration || '') + '，占位PRODUCTA占位示例文案占位 ' + lessonTotal() + ' 占。</p>' +
+              '<a class="btn btn--accent" href="p-a.html">占位PRODUCTA</a>' +
             '</div>' +
             '<div class="player__mask" hidden>' +
               '<h3 class="h-md">占位示例</h3>' +
-              '<p class="muted" style="margin:10px 0 18px;font-size:14.5px">占位ARC CORE，占位示例文案占位示例 ' + (lessonTotal() - 1) + ' 占位示。</p>' +
-              '<a class="btn btn--accent btn--lg" href="arclight.html">占位ARC CORE · 占位示 占位示 /占</a>' +
+              '<p class="muted" style="margin:10px 0 18px;font-size:14.5px">占位PRODUCTA，占位示例文案占位示例 ' + (lessonTotal() - 1) + ' 占位示。</p>' +
+              '<a class="btn btn--accent btn--lg" href="p-a.html">占位PRODUCTA · 占位示 占位示 /占</a>' +
               '<p style="margin-top:12px"><a class="crumb" href="login.html"><span class="acc">占位示例？占位 →</span></a></p>' +
             '</div>'
           : '');
@@ -1325,12 +1325,12 @@ document.addEventListener('click', function (e) {
               '<span class="me-name-txt">' + U.esc(u.name || '占位示') + '</span>' +
               (isMember
                 ? '<a class="me-vip' + (u.verified ? ' me-vip--org' : '') + '" href="account.html#org" title="' +
-                    (u.verified ? '占位示例文' : 'ARC CORE') + '">V</a>'
+                    (u.verified ? '占位示例文' : 'PRODUCTA') + '">V</a>'
                 : '') +
               '<button class="me-edit" type="button" title="占位示例" aria-label="占位示例">' + ICONS.pencil + '</button>' +
             '</h1>' +
             (isMember
-              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'ARC CORE</a>'
+              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'PRODUCTA</a>'
               : '<a class="me-tag" href="account.html">占位示例</a>') +
           '</div>' +
 
@@ -1460,8 +1460,8 @@ document.addEventListener('click', function (e) {
           '</p>' +
         '</div>' +
         '<div class="me-member__r">' +
-          (isMember ? '<a class="btn" href="arclight.html">占位示例文</a>'
-                    : '<a class="btn btn--accent" href="arclight.html">占位ARC CORE</a>') +
+          (isMember ? '<a class="btn" href="p-a.html">占位示例文</a>'
+                    : '<a class="btn btn--accent" href="p-a.html">占位PRODUCTA</a>') +
         '</div>';
     },
 
@@ -1485,7 +1485,7 @@ document.addEventListener('click', function (e) {
             return '<li><span>' + x[0] + '</span><b class="' + (isMember ? 'is-on' : '') + '">' + x[1] + '</b></li>';
           }).join("") +
         '</ul>' +
-        '<p class="me-rights__foot">占位示例文案占 <a href="arclight.html">ARC CORE占</a>。</p>';
+        '<p class="me-rights__foot">占位示例文案占 <a href="p-a.html">PRODUCTA占</a>。</p>';
     },
 
     accountPanel: function (el) {
@@ -1506,7 +1506,7 @@ document.addEventListener('click', function (e) {
         '</div>' +
         '<div class="me-account__act">' +
           '<button class="btn" type="button" data-logout>占位示例</button>' +
-          '<a class="btn" href="arclight.html">占位ARC CORE占位</a>' +
+          '<a class="btn" href="p-a.html">占位PRODUCTA占位</a>' +
         '</div>';
 
       var out = U.q('[data-logout]', el);
@@ -1571,7 +1571,7 @@ document.addEventListener('click', function (e) {
     }
 
     if (!u) {
-      el.innerHTML = '<div class="card__t">占位示例文ARC CORE占位</div>' +
+      el.innerHTML = '<div class="card__t">占位示例文PRODUCTA占位</div>' +
         '<p class="card__d" style="margin:8px 0 16px">占位示例文案占，占位示例文案占位示例文案占位示例。</p>' +
         '<a class="btn btn--accent" href="login.html">占位示</a>';
       return;
@@ -1583,9 +1583,9 @@ document.addEventListener('click', function (e) {
     }
     if (!u.member) {
       el.innerHTML = '<div class="card__no">Locked</div>' +
-        '<div class="card__t">占位ARC CORE占位示例</div>' +
-        '<p class="card__d" style="margin:8px 0 16px">占位、占位示例文案占位示例文案占位ARC CORE占，占位示例文案占位示例。</p>' +
-        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="arclight.html">占位ARC CORE</a>' +
+        '<div class="card__t">占位PRODUCTA占位示例</div>' +
+        '<p class="card__d" style="margin:8px 0 16px">占位、占位示例文案占位示例文案占位PRODUCTA占，占位示例文案占位示例。</p>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="p-a.html">占位PRODUCTA</a>' +
         '<a class="btn" href="contact.html">占位示</a></div>';
       return;
     }
@@ -1630,7 +1630,7 @@ document.addEventListener('click', function (e) {
 
     el.className = '';
     el.innerHTML =
-      '<div class="card"><div class="card__no">Arclight Rights</div>' +
+      '<div class="card"><div class="card__no">Rights Panel</div>' +
         '<div class="card__t">占位示例文案</div>' +
         '<p class="card__d" style="margin:6px 0 0">占位示例文案 <b>' + U.esc(until || '—') + '</b></p>' +
       '</div>' +
@@ -1766,7 +1766,7 @@ document.addEventListener('click', function (e) {
       el.innerHTML =
         '<div class="card__no">Enterprise</div>' +
         '<div class="card__t">占位示例文案占位示例</div>' +
-        '<p class="card__d" style="margin:8px 0 20px">占位ARC CORE占位示例文案占位，占位示例文案占位 ' + seats + ' 占位示例。</p>' +
+        '<p class="card__d" style="margin:8px 0 20px">占位PRODUCTA占位示例文案占位，占位示例文案占位 ' + seats + ' 占位示例。</p>' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="login.html">占位示例文</a><a class="btn" href="register.html">占位</a></div>';
       return;
     }
@@ -1786,10 +1786,10 @@ document.addEventListener('click', function (e) {
       el.className = "card";
       el.innerHTML =
         '<div class="card__no">Enterprise · Locked</div>' +
-        '<div class="card__t">占位示例文案占ARC CORE</div>' +
-        '<p class="card__d" style="margin:8px 0 18px">占位示例文案ARC CORE占位示例文：占位示ARC CORE，占位示例文案占位示例文 ' + seats + ' 占位示例，占位示例文案占位示例。</p>' +
+        '<div class="card__t">占位示例文案占PRODUCTA</div>' +
+        '<p class="card__d" style="margin:8px 0 18px">占位示例文案PRODUCTA占位示例文：占位示PRODUCTA，占位示例文案占位示例文 ' + seats + ' 占位示例，占位示例文案占位示例。</p>' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-          '<a class="btn btn--accent" href="arclight.html">占位ARC CORE</a>' +
+          '<a class="btn btn--accent" href="p-a.html">占位PRODUCTA</a>' +
           '<a class="btn" href="register.html">占位示例</a>' +
         '</div>';
       return;
@@ -1849,7 +1849,7 @@ document.addEventListener('click', function (e) {
         return;
       }
       if (r.canManage === false) {
-        var reason = r.reason === 'member' ? '占位ARC CORE占位示例文案占位'
+        var reason = r.reason === 'member' ? '占位PRODUCTA占位示例文案占位'
           : (r.reason === 'verify' ? '占位示例文案占位' : '占位示例文案占位示例文');
         el.innerHTML = '<div class="card"><div class="card__t">占位示例文案占</div>' +
           '<p class="card__d" style="margin:8px 0 0">' + U.esc(reason) + '</p></div>';
@@ -1982,7 +1982,7 @@ document.addEventListener('click', function (e) {
       f.outerHTML = '<div class="form-ok">' +
         '<b>占位示，' + U.esc(name) + '</b>' +
         '<p class="muted" style="margin-top:10px">占位示例 1 占位示例文案占 ' + U.esc(phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")) + ' 占位示例。占位示例文案占位示例文，占位示例文案占。</p>' +
-        '<p class="mono" style="color:var(--cyan);margin-top:12px;font-size:12.5px">ARCLIGHT · 占位示例文案占</p>' +
+        '<p class="mono" style="color:var(--cyan);margin-top:12px;font-size:12.5px">PRODUCX · 占位示例文案占</p>' +
       '</div>';
       toast("占位示例，占位示例文案占位");
     });
@@ -2047,7 +2047,7 @@ document.addEventListener('click', function (e) {
 
       var name = val("name"), phone = val("phone"), pass = val("pass"), captcha = val("captcha");
       if (page === "register" && !name) { toast("占位示例文案占"); return; }
-      if (!PHONE_RE.test(phone)) { toast("占位示 11 占位示例文案（占位示例文ARC CORE占位）"); return; }
+      if (!PHONE_RE.test(phone)) { toast("占位示 11 占位示例文案（占位示例文PRODUCTA占位）"); return; }
       if (pass.length < 8) { toast("占位示例 8 占"); return; }
       if (captcha.length !== 4) { toast("占位示 4 占位示例"); return; }
 
@@ -2057,7 +2057,7 @@ document.addEventListener('click', function (e) {
         : Auth.login(phone, pass);
 
       p.then(function () {
-        toast(page === "register" ? "占位示例，占位示例ARC CORE" : "占位示例");
+        toast(page === "register" ? "占位示例，占位示例PRODUCTA" : "占位示例");
         setTimeout(function () { location.href = "member.html"; }, 520);
       }).catch(function (err) {
         busy(false);

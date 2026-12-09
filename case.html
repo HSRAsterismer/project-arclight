@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>占位示例 · PLATO PLATO | PROJECT ARCLIGHT</title>
-<meta name="description" content="PLATO占位示：占位示例文案占位示例文案、占位示例、占位示例。">
+<title>占位示例 · MTHD1 MTHD1 | PLACEHOLDER PROJ</title>
+<meta name="description" content="MTHD1占位示：占位示例文案占位示例文案、占位示例、占位示例。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
   if (i < 0) i = 0;
   var c = all[i];
   if (!c) {
-    host.innerHTML = '<p class="case__empty">占位示例文案占位，<a href="build.html" style="color:var(--aqua)">占位PLATO</a></p>';
+    host.innerHTML = '<p class="case__empty">占位示例文案占位，<a href="build.html" style="color:var(--aqua)">占位MTHD1</a></p>';
     return;
   }
 
@@ -76,7 +76,7 @@
   var prev = all[i - 1], next = all[i + 1];
 
   host.innerHTML =
-    '<nav class="case__crumb"><a href="build.html">PLATO PLATO</a> / 占位示 / ' + esc(c.industry) + '</nav>' +
+    '<nav class="case__crumb"><a href="build.html">MTHD1 MTHD1</a> / 占位示 / ' + esc(c.industry) + '</nav>' +
     '<div class="case__head">' +
       '<div>' +
         '<div class="case__no">CASE ' + esc(c.no) + ' · ' + esc(c.industry) + ' · ' + esc(c.topic) + '</div>' +
@@ -103,8 +103,8 @@
       (next ? '<a class="btn" href="case.html?id=' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '<a class="btn" href="build.html">占位示例 →</a>') +
     '</div>';
 
-  document.title = c.title + ' · PLATO PLATO | PROJECT ARCLIGHT';
+  document.title = c.title + ' · MTHD1 MTHD1 | PLACEHOLDER PROJ';
 })();
 </script>
-<div class="demo-flag" aria-hidden="true">占位示例文 · 占位示例文 · 占位 PROJECT ARCLIGHT</div></body>
+<div class="demo-flag" aria-hidden="true">占位示例文 · 占位示例文 · 占位 PLACEHOLDER PROJ</div></body>
 </html>

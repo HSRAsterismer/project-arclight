@@ -7,7 +7,7 @@
     if (/HeadlessChrome|PhantomJS|Electron\/|bot\b|crawler|spider/i.test(navigator.userAgent || '')) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
-    var base = (window.ARCLIGHT && window.ARCLIGHT.apiBase) || '/api';
+    var base = (window.PRODUCX && window.PRODUCX.apiBase) || '/api';
     var url = String(base).replace(/\/+$/, '') + '/track';
 
     var vid = '';
