@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>产品 · 本期主题：破界 | PROJECT ARCLIGHT</title>
-<meta name="description" content="PROJECT ARCLIGHT本期主题：破界。打破边界，让PROJECT ARCLIGHT。三条路径：PLATO、ARC CORE、课程系列。">
+<title>示例标识 · 页面占位标题</title>
+<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,9 +119,9 @@
 </style>
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="PROJECT ARCLIGHT">
-<meta property="og:title" content="产品 · 本期主题：破界">
-<meta property="og:description" content="PROJECT ARCLIGHT的产品与服务。">
+<meta property="og:site_name" content="PLACEHOLDER">
+<meta property="og:title" content="中等长度文案占位，用于展示两行以内的排版效果">
+<meta property="og:description" content="中等长度文案占位，用于展示两行以内的排版效果">
 <meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
 <meta property="og:url" content="http://demo.example.com/product.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,11 +131,11 @@
 <header id="nav"></header>
 
 <main>
-  <section class="folio" id="folio" aria-label="本期主题">
+  <section class="folio" id="folio" aria-label="要点占位">
     <div class="folio__inner">
-      <div class="folio__k">本期主题 · ISSUE 01</div>
-      <h1 class="folio__mark">破界</h1>
-      <p class="folio__slogan">打破边界，让PROJECT ARCLIGHT。</p>
+      <div class="folio__k">短文案占位，展示一行文字</div>
+      <h1 class="folio__mark">说明占位</h1>
+      <p class="folio__slogan">中等长度文案占位，用于展示两行以内的排版效果</p>
       <div class="folio__rule"></div>
     </div>
 
@@ -147,7 +147,7 @@
     if (inner.classList.contains("is-in")) return;
     inner.classList.add("is-in");
   };
-  /* 兜底：3D 迟迟不来也不能让首屏一直空着 */
+  /* 占位注释 */
   setTimeout(window.__revealFolio, 2200);
 })();
 </script>
@@ -156,15 +156,15 @@
 
 
     <div class="folio__fallback">
-      <a href="build.html">PLATO</a>
-      <a href="arclight.html">ARC CORE</a>
-      <a href="courses.html">课程系列</a>
+      <a href="build.html">METHOD-A</a>
+      <a href="arclight.html">PRODUCT-A</a>
+      <a href="courses.html">说明占位</a>
     </div>
 
-    <nav class="folio__links" aria-label="产品入口">
-      <a href="build.html">PLATO</a>
-      <a href="arclight.html">ARC CORE</a>
-      <a href="courses.html">课程系列</a>
+    <nav class="folio__links" aria-label="要点占位">
+      <a href="build.html">METHOD-A</a>
+      <a href="arclight.html">PRODUCT-A</a>
+      <a href="courses.html">说明占位</a>
     </nav>
   </section>
 
@@ -179,7 +179,7 @@
 <script src="assets/js/app.js?v=20261208j"></script>
 
 <script>
-/* 长任务采集：用于量化首屏卡顿（测试读取 window.__longTasks） */
+/* 占位注释 */
 window.__longTasks = [];
 try {
   new PerformanceObserver(function (l) {
@@ -192,8 +192,7 @@ try {
 <link rel="preload" as="image" href="assets/img/pattern.jpg">
 
 <script type="module">
-/* 实测：jsdelivr 的 135KB 在国内要 3.5s（TLS + 路由），本地 671KB 约 1s。
-   CDN 反而更慢，改为本地压缩版优先，完整版兜底。 */
+/* 占位注释 */
 const THREE_SOURCES = [
   './assets/vendor/three.slim.js',
   './assets/vendor/three.module.min.js'
@@ -201,25 +200,25 @@ const THREE_SOURCES = [
 let THREE = null;
 let threeSource = '';
 for (const src of THREE_SOURCES) {
-  try { THREE = await import(src); threeSource = src; break; } catch (e) { /* 试下一个 */ }
+  try { THREE = await import(src); threeSource = src; break; } catch (e) { /* 占位注释 */ }
 }
 window.__threeSource = threeSource;
-if (!THREE) throw new Error('three.js 加载失败');
+if (!THREE) throw new Error('短文案占位，展示一行文字');
 
 const host = document.getElementById('folioStage');
 const hint = document.getElementById('folioHint');
 
-/* 三本书 = 三个产品 */
+/* 占位注释 */
 const PRODUCTS = [
-  { no: '01', cn: 'PLATO', en: 'PLATO', line: '进场，搭起来，交出去。', href: 'build.html', spine: '#0f4a4e', glow: '#30dcd5', cover: 'assets/img/covers/plato.jpg' },
-  { no: '02', cn: 'ARC CORE', en: 'ARCLIGHT', line: '一年，AI 赋能，协同共进。', href: 'arclight.html', spine: '#123f52', glow: '#7fe6ff', cover: 'assets/img/covers/arclight.jpg' },
-  { no: '03', cn: '课程系列', en: 'CURRICULUM', line: '听懂，做一遍，留给团队。', href: 'courses.html', spine: '#0d3a3d', glow: '#a8f0e8', cover: 'assets/img/covers/curriculum.jpg' }
+  { no: '01', cn: 'METHOD-A', en: 'METHOD-A', line: '短文案占位，展示一行文字', href: 'build.html', spine: '#0f4a4e', glow: '#30dcd5', cover: 'assets/img/covers/plato.jpg' },
+  { no: '02', cn: 'PRODUCT-A', en: 'PLACEHOLDER', line: '短文案占位，展示一行文字', href: 'arclight.html', spine: '#123f52', glow: '#7fe6ff', cover: 'assets/img/covers/arclight.jpg' },
+  { no: '03', cn: '短语占位', en: 'CURRICULUM', line: '短文案占位，展示一行文字', href: 'courses.html', spine: '#0d3a3d', glow: '#a8f0e8', cover: 'assets/img/covers/curriculum.jpg' }
 ];
 
 if (host) {
   try { build(host); }
   catch (err) {
-    console.warn('[folio] 3D 初始化失败，保留文字与链接层', err);
+    console.warn('中等长度文案占位，用于展示两行以内的排版效果', err);
     document.body.classList.add('no-3d');
     if (window.__revealFolio) window.__revealFolio();
     if (hint) hint.remove();
@@ -229,7 +228,7 @@ if (host) {
 function build(host) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------- 渲染器 ---------------- */
+  /* 占位注释 */
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -244,7 +243,7 @@ function build(host) {
   const rim = new THREE.DirectionalLight(0x30dcd5, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
-  /* 程序化环境贴图：替代 RoomEnvironment，省掉一个模块依赖 */
+  /* 占位注释 */
   function makeEnv(renderer) {
     const s = new THREE.Scene();
     const plane = (color, x, y, z, size) => {
@@ -270,7 +269,7 @@ function build(host) {
   camera.position.set(3.6, 2.15, 7.4);
   camera.lookAt(-1.4, -0.35, -0.6);
 
-  /* ---------------- 纸张 ---------------- */
+  /* 占位注释 */
   function paper(vertical) {
     const c = document.createElement('canvas');
     c.width = c.height = 256;
@@ -290,11 +289,11 @@ function build(host) {
   }
   const pageH = paper(false), pageV = paper(true);
 
-  /* ---------------- 封面：一张底图 + 文字设计 ---------------- */
+  /* 占位注释 */
   const CW = 640, CH = 960;
-  const drawCover = window.feBookFace || function () { throw new Error('book-face.js 未加载'); };
+  const drawCover = window.feBookFace || function () { throw new Error('短文案占位，展示一行文字'); };
 
-  /* ---------------- 场景内容 ---------------- */
+  /* 占位注释 */
   const loader = new THREE.TextureLoader();
   const geo = new THREE.BoxGeometry(0.85, 1.28, 0.2);
   const books = [];
@@ -313,7 +312,7 @@ function build(host) {
   function build() {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(() => {
       PRODUCTS.forEach((p, i) => {
-        /* 封面：优先用设计稿封面图，加载失败再退回动态封面 */
+        /* 占位注释 */
         let face;
         if (p.cover) {
           const ph = document.createElement('canvas');
@@ -355,14 +354,14 @@ function build(host) {
       });
       start();
 
-      /* 书本开始升起的同一刻，标题跟着进场 */
+      /* 占位注释 */
       setTimeout(function () { if (window.__revealFolio) window.__revealFolio(); }, 120);
 
-      /* 占位书封不在这里撤：等 3D 书真正升到可见位置再交接，避免中间空场 */
+      /* 占位注释 */
     });
   }
 
-  /* ---------------- 尺寸 ---------------- */
+  /* 占位注释 */
   function resize() {
     const w = host.clientWidth || window.innerWidth;
     const h = host.clientHeight || window.innerHeight;
@@ -374,7 +373,7 @@ function build(host) {
   resize();
   window.addEventListener('resize', resize);
 
-  /* ---------------- 指针 / 点击 ---------------- */
+  /* 占位注释 */
   let hovered = -1;
 
   function setNDC(e) {
@@ -403,7 +402,7 @@ function build(host) {
     if (i >= 0) window.location.href = books[i].mesh.userData.href;
   });
 
-  /* ---------------- 循环 ---------------- */
+  /* 占位注释 */
   const K = 70, C = 12.5, SUBS = 4;
   const clock = new THREE.Clock();
   let startT = null;
@@ -416,7 +415,7 @@ function build(host) {
     const t = (now - startT) / 1000;
 
     for (const bk of books) {
-      /* 悬停的书抬起，其余保持轻微呼吸 */
+      /* 占位注释 */
       let target = hovered === bk.i ? 0.5 : 0;
       if (hovered >= 0 && hovered !== bk.i) target = -0.05;
 
@@ -452,5 +451,5 @@ function build(host) {
 }
 </script>
 <script src="assets/js/track.js?v=20261208j" defer></script>
-<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
 </html>

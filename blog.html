@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本周涌现 · EMERGENCE WEEKLY | PROJECT ARCLIGHT</title>
-<meta name="description" content="每周一更：这一周真正发生的 AI 大事、潮流资讯与前沿项目。只记发生了什么，以及它改变了什么。">
+<title>示例标识 · 页面占位标题</title>
+<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,9 +131,9 @@
 </style>
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="PROJECT ARCLIGHT">
-<meta property="og:title" content="本周涌现 · EMERGENCE WEEKLY">
-<meta property="og:description" content="每周一更：这一周真正发生的 AI 大事、潮流资讯与前沿项目。只记发生了什么。">
+<meta property="og:site_name" content="PLACEHOLDER">
+<meta property="og:title" content="中等长度文案占位，用于展示两行以内的排版效果">
+<meta property="og:description" content="中等长度文案占位，用于展示两行以内的排版效果">
 <meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
 <meta property="og:url" content="http://demo.example.com/blog.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -146,25 +146,25 @@
   <div class="mg-wrap">
 
     <div class="mast">
-      <span><b>PROJECT ARCLIGHT</b> ARCLIGHT</span>
-      <span>NEWS <i>/</i> 本周涌现</span>
+      <span><b>PLACEHOLDER</b> PLACEHOLDER</span>
+      <span>NEWS <i>/</i>要点占位</span>
       <span id="issue-no">NO.47 <i>/</i> 2026.11.19</span>
     </div>
 
     <div class="masthead">
-      <h1 class="masthead__t">本周<em>涌现</em></h1>
+      <h1 class="masthead__t">短语占位<em>要点占位</em></h1>
       <div class="masthead__row">
-        <p class="masthead__deck">每周一更。这一周真正发生的事：大事件、潮流资讯、前沿项目。我们只记发生了什么，以及它改变了谁的判断——不做预测，不做转发。</p>
+        <p class="masthead__deck">此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。</p>
         <div class="masthead__meta">
-          <span id="meta-week">第 47 周</span><span id="meta-range">2026.11.16 — 11.22</span>
-          <span id="meta-updated">更新至 2026-11-19</span><span>来源随条目标注</span>
+          <span id="meta-week">短语占位</span><span id="meta-range">2026.11.16 — 11.22</span>
+          <span id="meta-updated">短文案占位，展示一行文字</span><span>短文案占位，展示一行文字</span>
         </div>
       </div>
     </div>
 
     <!-- 01 大事件 -->
     <div class="rubric">
-      <h2><small>01</small>大事件</h2>
+      <h2><small>01</small>短语占位</h2>
       <span>THE WEEK</span>
     </div>
     <article class="lead" id="lead"></article>
@@ -172,24 +172,24 @@
 
     <!-- 02 潮流资讯 -->
     <div class="rubric">
-      <h2><small>02</small>潮流资讯</h2>
+      <h2><small>02</small>要点占位</h2>
       <span>TRENDING</span>
     </div>
     <div class="flow" id="flow"></div>
 
     <!-- 03 前沿项目 -->
     <div class="rubric">
-      <h2><small>03</small>前沿项目</h2>
+      <h2><small>03</small>要点占位</h2>
       <span>PROJECTS</span>
     </div>
     <div class="proj" id="proj"></div>
 
     <div class="colophon">
-      <h2>这些事，会改变<br>你的经营判断吗？</h2>
-      <p>我们每周花时间读它，是因为它迟早会出现在企业的流程里。如果你想知道它落进你的业务要多少钱，先做一次诊断。</p>
+      <h2>短文案占位，展示一行文字<br>短文案占位，展示一行文字</h2>
+      <p>此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。</p>
       <div class="acts">
-        <a class="btn btn--accent btn--lg" href="arclight.html" data-book-cta>预约一次进场</a>
-        <a class="btn btn--lg" href="arclight.html">了解ARC CORE</a>
+        <a class="btn btn--accent btn--lg" href="arclight.html" data-book-cta>短语占位</a>
+        <a class="btn btn--lg" href="arclight.html">短文案占位，展示一行文字</a>
       </div>
     </div>
 
@@ -203,14 +203,14 @@
 <script src="assets/js/app.js?v=20261208j"></script>
 <script>
 (async function () {
-  /* 数据源：优先读 news.json（自动抓取器写入），失败则退回 site.js 里的静态数据 */
+  /* 占位注释 */
   var B = null;
   try {
     var res = await fetch('assets/data/news.json', { cache: 'no-store' });
     if (res.ok) B = await res.json();
-  } catch (e) { /* file:// 或 404 时走兜底 */ }
+  } catch (e) { /* 占位注释 */ }
   if (!B) {
-    var ROOT = window.ARCLIGHT || window.DATA || {};
+    var ROOT = window.PLACEHOLDER || window.DATA || {};
     B = ROOT.blog || {};
   }
   var events = B.events || [], trending = B.trending || [], projects = B.projects || [];
@@ -222,22 +222,22 @@
     });
   }
   function img(p) { return window.feCover ? window.feCover(API + encodeURIComponent(p || "dark tech visual, near black, cyan glow, minimal, grain, no text")) : API + encodeURIComponent(p || "dark tech visual, near black, cyan glow, minimal, grain, no text"); }
-  /* 有原文链接就外链，没有就纯文本 */
+  /* 占位注释 */
   function linked(url, text) {
     if (!url) return esc(text);
     return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>';
   }
 
-  /* 期号与周次 */
+  /* 占位注释 */
   if (B.week) {
     var w = B.week;
     document.getElementById('issue-no').innerHTML = 'NO.' + (w.no || '') + ' <i>/</i> ' + (w.updated || '').replace(/-/g, '.');
-    document.getElementById('meta-week').textContent = '第 ' + (w.no || '') + ' 周';
+    document.getElementById('meta-week').textContent = '短语占位' + (w.no || '') + '要点占位';
     document.getElementById('meta-range').textContent = w.range || '';
-    document.getElementById('meta-updated').textContent = '更新至 ' + (w.updated || '');
+    document.getElementById('meta-updated').textContent = '要点占位' + (w.updated || '');
   }
 
-  /* 文章在新标签页打开：用户看完直接关掉，不需要"返回"这个动作 */
+  /* 占位注释 */
   var href = function (o) { return 'article.html?id=' + encodeURIComponent(o.id); };
   var EX = ' target="_blank" rel="noopener"';
 
@@ -248,16 +248,16 @@
     return '<span class="src">' + parts.join(' · ') + '</span>';
   }
 
-  /* 有原图用原图，没有就排版封面（不用 AI 图） */
+  /* 占位注释 */
   function cover(o, cls) {
     if (o.image) {
       return '<figure class="' + (cls || '') + '"><img src="' + esc(o.image) + '" alt="" loading="lazy" decoding="async">' +
         '</figure>';
     }
-    return '<div class="cover-fb"><b>' + esc(o.tag || '本周涌现') + '</b><span>' + esc(o.article.title) + '</span></div>';
+    return '<div class="cover-fb"><b>' + esc(o.tag || '要点占位') + '</b><span>' + esc(o.article.title) + '</span></div>';
   }
 
-  /* 头条：左文右图，与原版一致 */
+  /* 占位注释 */
   var lead = events[0];
   if (lead) {
     document.getElementById('lead').innerHTML =
@@ -272,7 +272,7 @@
       '</a>';
   }
 
-  /* 其余大事件 */
+  /* 占位注释 */
   document.getElementById('ev3').innerHTML = events.slice(1).map(function (e) {
     return '<a class="ev3__row" href="' + href(e) + '"' + EX + '>' +
       '<span class="ev3__k">' + esc(e.tag) + ' · ' + esc(e.date.slice(5)) + '</span>' +
@@ -282,7 +282,7 @@
     '</a>';
   }).join('');
 
-  /* 潮流资讯 */
+  /* 占位注释 */
   document.getElementById('flow').innerHTML = trending.map(function (t) {
     return '<a class="flow__row" href="' + href(t) + '"' + EX + '>' +
       '<div class="flow__meta"><b>' + esc(t.tag) + '</b>' + esc(t.date.slice(5).replace('-', '.')) + '</div>' +
@@ -294,7 +294,7 @@
     '</a>';
   }).join('');
 
-  /* 前沿项目 */
+  /* 占位注释 */
   document.getElementById('proj').innerHTML = projects.map(function (p) {
     return '<a class="proj__c" href="' + href(p) + '"' + EX + '>' +
       '<span class="proj__k">' + esc(p.tag) + '</span>' +
@@ -307,5 +307,5 @@
 })();
 </script>
 <script src="assets/js/track.js?v=20261208j" defer></script>
-<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
 </html>

@@ -1,29 +1,24 @@
-/* =========================================================================
-   PROJECT ARCLIGHT — 设计系统 v2 / "BREAK BOUNDARIES"
-   品牌色系（取自课程封面）：#000407 · #002C30 · #02C0BF · #015C61
-                            #0460A6 · #028C7B · #30DCD5 · #45484A
-   近黑底 + 青蓝/松石光带；巨幅全大写拉丁 + 混排字重 + 编号索引
-   ========================================================================= */
+/* 占位注释 */
 
 :root {
-  /* —— 品牌色 —— */
-  --void:  #000407;   /* 页面主背景 · 近黑 */
+  /* 占位注释 */
+  --void:  #000407;   /* 占位注释 */
   --void2: #02080E;
-  --abyss: #002C30;   /* 深松石 */
-  --deep:  #015C61;   /* 松石 */
-  --teal:  #028C7B;   /* 青绿 */
-  --cyan:  #02C0BF;   /* 主色 · 青 */
-  --aqua:  #30DCD5;   /* 高亮 · 亮青 */
-  --blue:  #0460A6;   /* 蓝 */
-  --slate: #45484A;   /* 中性灰 */
+  --abyss: #002C30;   /* 占位注释 */
+  --deep:  #015C61;   /* 占位注释 */
+  --teal:  #028C7B;   /* 占位注释 */
+  --cyan:  #02C0BF;   /* 占位注释 */
+  --aqua:  #30DCD5;   /* 占位注释 */
+  --blue:  #0460A6;   /* 占位注释 */
+  --slate: #45484A;   /* 占位注释 */
 
-  /* —— 文本 —— */
+  /* 占位注释 */
   --text:  #E3F4F4;
   --text-2:#9CB3B5;
   --muted: #667D7E;
   --dim:   #7C9295;
 
-  /* —— 线条 / 表面 —— */
+  /* 占位注释 */
   --line:      rgba(48, 220, 213, 0.22);
   --line-soft: rgba(48, 220, 213, 0.11);
   --line-2:    rgba(48, 220, 213, 0.30);
@@ -31,11 +26,11 @@
   --surface-2: rgba(48, 220, 213, 0.055);
   --glow:      rgba(48, 220, 213, 0.15);
 
-  /* —— 渐变 —— */
+  /* 占位注释 */
   --g-brand: linear-gradient(96deg, #30DCD5 0%, #02C0BF 46%, #0460A6 100%);
   --g-mark:  linear-gradient(160deg, #B62BD6 0%, #6A4CF0 34%, #02C0BF 68%, #30DCD5 100%);
 
-  /* —— 字体（对齐 index.html 封面：Poppins + Noto Sans SC 双字体） —— */
+  /* 占位注释 */
   --font-mega:    'Poppins', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-display: 'Poppins', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-sans:    'Poppins', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
@@ -68,7 +63,7 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
 }
-/* 光带氛围：青蓝/松石流动性光晕 */
+/* 占位注释 */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -78,7 +73,7 @@ body::before {
     radial-gradient(1040px 760px at 46% 114%, rgba(2, 140, 123, .14), transparent 68%),
     var(--void);
 }
-/* 颗粒 + 极细竖线网格 */
+/* 占位注释 */
 body::after {
   content: "";
   position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
@@ -93,7 +88,7 @@ body::after {
 .section--tight { padding: clamp(52px, 6.4vw, 96px) 0; }
 .section--line { border-top: 1px solid var(--line-soft); }
 
-/* 编号侧栏（参考站的小节索引） */
+/* 占位注释 */
 .rail { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
 .rail__side { position: sticky; top: calc(var(--nav-h) + 30px); display: flex; flex-direction: column; gap: 12px; }
 .rail__no {
@@ -103,7 +98,7 @@ body::after {
 .rail__label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--aqua); }
 .rail__note { font-size: 13px; color: var(--muted); max-width: 22ch; line-height: 1.7; }
 
-/* ---------------------------------------------------------------- 排版 */
+/* 占位注释 */
 .eyebrow {
   font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .3em; text-transform: uppercase;
   color: var(--aqua); display: inline-flex; align-items: center; gap: 12px;
@@ -121,7 +116,7 @@ body::after {
 .acc { color: var(--aqua); }
 .rule { height: 1px; background: var(--line-soft); border: 0; }
 
-/* 巨幅拉丁（BREAK / BOUNDARIES） */
+/* 占位注释 */
 .latin { display: flex; flex-direction: column; line-height: .84; }
 .latin .l-sm {
   font-family: var(--font-mega); font-size: clamp(13px, 1.5vw, 19px);
@@ -133,17 +128,17 @@ body::after {
   background: linear-gradient(180deg, #FFFFFF 18%, #9FEDEA 74%, #30DCD5 104%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* 逐字母拉开（参考站的字距游戏） */
+/* 占位注释 */
 .track { display: inline-flex; }
 .track span { display: inline-block; }
 
-/* 青色斜条（封面上角装饰） */
+/* 占位注释 */
 .bars { display: inline-flex; gap: 4px; }
 .bars i { width: 4px; height: 14px; background: var(--aqua); border-radius: 1px; transform: skewX(-22deg); display: block; }
 .bars i:nth-child(2) { opacity: .62; }
 .bars i:nth-child(3) { opacity: .32; }
 
-/* ---------------------------------------------------------------- 导航 */
+/* 占位注释 */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 80;
   border-bottom: 1px solid transparent;
@@ -172,7 +167,7 @@ body::after {
 }
 .nav__right { display: flex; align-items: center; gap: 10px; }
 
-/* 「产品」悬停菜单：先看到两条产品线，再选择进入 */
+/* 占位注释 */
 .nav__group { position: relative; }
 .nav__link--has { display: inline-flex; align-items: center; gap: 6px; }
 .nav__caret { width: 11px; height: 11px; transition: transform .3s var(--ease); }
@@ -248,7 +243,7 @@ body::after {
 .nav__sheet-link--sub { padding-left: 40px; opacity: .86; }
 .nav__sheet-link--sub i { color: var(--dim); }
 
-/* 下拉（课程系列） */
+/* 占位注释 */
 .drop { position: relative; }
 .drop__panel {
   position: absolute; top: calc(100% - 2px); left: 50%; transform: translate(-50%, 8px);
@@ -269,10 +264,8 @@ body::after {
 .drop__item b { display: block; font-size: 14.5px; font-weight: 600; }
 .drop__item span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--cyan); }
 
-/* ---------------------------------------------------------------- 按钮 */
-/* 几何与玻璃本体对齐 React Bits <SpecularButton />：
-   无边框 · 单层 tint 底色 · 半径 18 · 1px 级边缘镜面高光由 specular.js 绘制。
-   提示词里的 tint / lineColor 换成本站品牌青（--aqua / --cyan）。 */
+/* 占位注释 */
+/* 占位注释 */
 .btn {
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
@@ -302,12 +295,12 @@ body::after {
 .btn--lg { padding: 18px 38px; font-size: 1.125rem; }
 .btn svg { width: 17px; height: 17px; flex: none; }
 
-/* 文字箭头链接 */
+/* 占位注释 */
 .tlink { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; color: var(--aqua); }
 .tlink svg { width: 16px; height: 16px; transition: transform .26s var(--ease); }
 .tlink:hover svg { transform: translateX(5px); }
 
-/* 薄荷 chip（封面上那颗） */
+/* 占位注释 */
 .chip-mint {
   display: inline-flex; align-items: center; gap: 12px; padding: 9px 18px 9px 12px;
   border: 1px solid rgba(48, 220, 213, .34); border-radius: 2px;
@@ -351,7 +344,7 @@ body::after {
 .scroll-cue i { display: block; width: 1px; height: 26px; background: linear-gradient(180deg, var(--aqua), transparent); animation: cue 1.9s var(--ease) infinite; }
 @keyframes cue { 0% { opacity: 0; transform: scaleY(.3); } 50% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(.3); } }
 
-/* ---------------------------------------------------------------- 走马灯 */
+/* 占位注释 */
 .marquee { border-block: 1px solid var(--line-soft); overflow: hidden; padding: 20px 0; background: rgba(0, 6, 10, .6); }
 .marquee__row { display: flex; gap: 56px; width: max-content; animation: slide 42s linear infinite; }
 .marquee__row span {
@@ -364,9 +357,7 @@ body::after {
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee__row, .scroll-cue i { animation: none; } }
 
-/* ------------------------------------------------------- HERO · 全屏视频
-   结构沿用「dark hero」模板：视频层 + 暗罩 + 双装饰光斑 + 居中内容（前置小标题 /
-   巨型渐变标题 / 副标题 / 双 CTA）；配色与字体沿用本站令牌。 */
+/* 占位注释 */
 .hero {
   position: relative; width: 100%; min-height: 100svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -413,7 +404,7 @@ body::after {
 @keyframes heroPop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes heroShow { from { opacity: 0; } to { opacity: .7; } }
 
-/* 主 CTA：白色圆角矩形 + 品牌渐变圆角箭头 */
+/* 占位注释 */
 .hero-pill {
   display: inline-flex; align-items: center; gap: 16px;
   padding: 8px 8px 8px 24px; border-radius: 14px;
@@ -430,7 +421,7 @@ body::after {
 .hero-pill:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 255, 255, .3); }
 @media (hover: hover) { .hero-pill:hover .hero-pill__arw { background: linear-gradient(96deg, #43E6DF, #06CFCE 46%, #0A72C0); } }
 
-/* 次 CTA：文字链 + 箭头 */
+/* 占位注释 */
 .hero-link {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-radius: 10px;
@@ -449,7 +440,7 @@ body::after {
   .hero__glow { display: none; }
 }
 
-/* ---------------------------------------------------------------- 大数字统计 */
+/* 占位注释 */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .statx { padding: clamp(26px, 3.4vw, 46px) clamp(16px, 2vw, 30px); border-left: 1px solid var(--line-soft); position: relative; }
 .statx:first-child { border-left: none; }
@@ -462,7 +453,7 @@ body::after {
 .statx span { display: block; margin-top: 12px; color: var(--text-2); font-size: 14px; max-width: 24ch; }
 .statx i { position: absolute; top: clamp(26px, 3.4vw, 46px); right: clamp(16px, 2vw, 30px); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; color: var(--dim); font-style: normal; }
 
-/* ---------------------------------------------------------------- 支柱 */
+/* 占位注释 */
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
 .pillar { padding: clamp(24px, 3vw, 40px) clamp(18px, 2.2vw, 34px) 0 0; border-left: 1px solid var(--line-soft); }
 .pillar:first-child { border-left: none; padding-left: 0; }
@@ -471,7 +462,7 @@ body::after {
 .pillar__d { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--aqua); }
 .pillar p { color: var(--text-2); margin-top: 16px; max-width: 32ch; font-size: 15px; }
 
-/* ---------------------------------------------------------------- 编辑式长条行 */
+/* 占位注释 */
 .rowlist { border-top: 1px solid var(--line); }
 .rowitem {
   display: grid; grid-template-columns: 78px minmax(0, 1.15fr) minmax(0, 1.5fr) 130px;
@@ -494,7 +485,7 @@ body::after {
 .rowitem__icon { width: 34px; height: 34px; color: var(--aqua); margin-bottom: 14px; }
 .rowitem__icon svg { width: 100%; height: 100%; }
 
-/* ---------------------------------------------------------------- 卡片 */
+/* 占位注释 */
 .card {
   position: relative; border: 1px solid var(--line-soft); border-radius: 3px;
   background: var(--surface); padding: clamp(22px, 2.6vw, 34px);
@@ -513,7 +504,7 @@ body::after {
 .g-4 { grid-template-columns: repeat(4, 1fr); }
 .course-grid { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(300px, 1fr); gap: clamp(20px, 2.6vw, 34px); align-items: start; }
 
-/* ---------------------------------------------------------------- 权益 */
+/* 占位注释 */
 .bene { border-top: 1px solid var(--line); }
 .bene__row {
   display: grid; grid-template-columns: 138px minmax(0, 1.25fr) minmax(0, 1.7fr) 118px;
@@ -532,7 +523,7 @@ body::after {
 .bene__form { justify-self: end; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); border: 1px solid var(--line); padding: 5px 11px; }
 .bene__row--hl::before { opacity: 1; }
 
-/* ---------------------------------------------------------------- 边界 / 清单 */
+/* 占位注释 */
 .bounds { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .bounds--4 { grid-template-columns: repeat(4, 1fr); }
 .bound { padding: clamp(22px, 2.6vw, 34px) clamp(18px, 2.2vw, 32px) clamp(22px, 2.6vw, 34px) 0; border-left: 1px solid var(--line-soft); }
@@ -566,7 +557,7 @@ body::after {
 .fitem[open] .fitem__x::after { transform: rotate(0deg); }
 .fitem__a { padding: 0 34px 28px 76px; color: var(--text-2); font-size: 15px; max-width: 72ch; }
 
-/* ---------------------------------------------------------------- 课程 */
+/* 占位注释 */
 .crows { border-top: 1px solid var(--line); }
 .crow {
   display: grid; grid-template-columns: 62px 190px minmax(0, 1.5fr) minmax(0, 1fr) 40px;
@@ -595,7 +586,7 @@ body::after {
 .progress { height: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--g-brand); }
 
-/* 筛选 */
+/* 占位注释 */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   padding: 8px 16px; border: 1px solid var(--line-soft); font-family: var(--font-mono);
@@ -605,7 +596,7 @@ body::after {
 .chip:hover { color: var(--text); border-color: var(--aqua); }
 .chip.is-on { background: var(--g-brand); border-color: transparent; color: #00191C; font-weight: 600; }
 
-/* 课时卡（近期上新） */
+/* 占位注释 */
 .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
 .lcard { border: 1px solid var(--line-soft); background: var(--surface); display: flex; flex-direction: column; transition: border-color .3s var(--ease); }
 .lcard:hover { border-color: var(--line); }
@@ -621,7 +612,7 @@ body::after {
 .lcard__t { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -.015em; }
 .lcard__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
 
-/* ---------------------------------------------------------------- 播放页 */
+/* 占位注释 */
 .player { position: relative; border: 1px solid var(--line-soft); background: #000; aspect-ratio: 16 / 9; min-height: 260px; overflow: hidden; }
 .player video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .player__lock {
@@ -646,7 +637,7 @@ body::after {
 .crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .crumb a:hover { color: var(--aqua); }
 
-/* ---------------------------------------------------------------- 认证 */
+/* 占位注释 */
 .auth { min-height: 100svh; display: grid; place-items: center; padding: calc(var(--nav-h) + 40px) 20px 60px; }
 .auth__card { width: 100%; max-width: 452px; border: 1px solid var(--line-soft); padding: clamp(26px, 3vw, 42px); background: rgba(0, 6, 10, .84); backdrop-filter: blur(12px); }
 .auth__logo { display: inline-flex; margin-bottom: 28px; }
@@ -670,7 +661,7 @@ body::after {
 .seg button { flex: 1; padding: 10px; font-size: 14px; color: var(--text-2); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); }
 .seg button.is-on { background: var(--g-brand); color: #00191C; font-weight: 600; }
 
-/* ---------------------------------------------------------------- 个人中心 */
+/* 占位注释 */
 .acct-hero {
   border: 1px solid var(--line-soft); padding: clamp(24px, 3vw, 38px);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
@@ -688,7 +679,7 @@ body::after {
 }
 .member-badge svg { width: 14px; height: 14px; }
 
-/* ---------------------------------------------------------------- 品牌页 */
+/* 占位注释 */
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; }
 .swatch { border: 1px solid var(--line-soft); }
 .swatch__c { height: 92px; }
@@ -700,7 +691,7 @@ body::after {
 .logo-tile--brand { background: linear-gradient(120deg, #30DCD5, #02C0BF 50%, #0460A6); }
 .logo-tile--light { background: #EAF7F7; }
 
-/* ---------------------------------------------------------------- 页脚 */
+/* 占位注释 */
 .foot { border-top: 1px solid var(--line-soft); padding: clamp(48px, 6vw, 78px) 0 34px; margin-top: 40px; position: relative; }
 .foot__mark { font-family: var(--font-mega); font-size: clamp(46px, 12vw, 172px); line-height: .8; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(48, 220, 213, .26); margin-bottom: clamp(30px, 4vw, 56px); }
 .foot__grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 32px; }
@@ -718,7 +709,7 @@ body::after {
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------------------------------------------------------------- 滚动揭示 */
+/* 占位注释 */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 .reveal--mask { clip-path: inset(0 0 104% 0); transform: none; transition: clip-path 1s var(--ease), opacity .6s var(--ease); }
@@ -740,7 +731,7 @@ body::after {
   .nav__brand-t { gap: 0; }
 }
 
-/* ---------------------------------------------------------------- 页面头 */
+/* 占位注释 */
 .phead { padding: calc(var(--nav-h) + clamp(52px, 8vh, 104px)) 0 clamp(32px, 4.6vw, 60px); position: relative; }
 .phead__meta {
   display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 28px;
@@ -750,7 +741,7 @@ body::after {
 .phead__meta span::before { content: ""; width: 5px; height: 5px; background: var(--cyan); display: inline-block; }
 .phead__t { margin-top: 22px; }
 
-/* 联系页首屏：左问题 / 右常见问题 */
+/* 占位注释 */
 .phead__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .92fr);
@@ -763,7 +754,7 @@ body::after {
   .phead__grid { grid-template-columns: 1fr; gap: 34px; }
 }
 
-/* ---------------------------------------------------------------- 响应式 */
+/* 占位注释 */
 @media (max-width: 1080px) {
   .rail { grid-template-columns: 1fr; gap: 22px; }
   .rail__side { position: static; flex-direction: row; align-items: baseline; gap: 16px; flex-wrap: wrap; }
@@ -811,12 +802,9 @@ body::after {
   .fitem__a { padding-left: 54px; padding-right: 10px; }
 }
 
-/* =========================================================================
-   v3 新增：ARC CORE二级导航 / 精品案例 / BLOG / 品牌故事 / 联系我们 / 企业认证
-   （仅新增组件，不改动上方色板与既有令牌）
-   ========================================================================= */
+/* 占位注释 */
 
-/* ---------------------------------------- ARC CORE子站 · 二级导航 */
+/* 占位注释 */
 .subnav {
   position: sticky; top: var(--nav-h); z-index: 70; margin-top: var(--nav-h);
   background: rgba(0, 4, 7, .88);
@@ -829,7 +817,7 @@ body::after {
   display: inline-flex; align-items: center; gap: 9px; flex: none;
   padding-right: 16px; margin-right: 10px; border-right: 1px solid var(--line-soft);
 }
-/* logo 保持 1:1 方图构图（含图形上下留白），故按正方形展示 */
+/* 占位注释 */
 .subnav__brand img { height: 44px; width: 44px; object-fit: contain; }
 .subnav__brand img.arclight-mark { height: 30px; width: 30px; object-fit: contain; }
 .subnav__brand-t { display: flex; flex-direction: column; line-height: 1.14; }
@@ -845,7 +833,7 @@ body::after {
 .subnav__back:hover { color: var(--text); }
 .subnav__back svg { width: 14px; height: 14px; }
 
-/* 账号入口：线性图标 + 文字，比纯文字更明确，但不加圆环（与主站一致） */
+/* 占位注释 */
 .subnav__acct {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   padding: 6px 2px; margin: 0 2px 0 4px;
@@ -870,13 +858,13 @@ body::after {
 .subnav__link.is-active { color: var(--aqua); }
 .subnav__link.is-active::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1.5px; background: var(--aqua); }
 .subnav__right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; padding-left: 14px; }
-/* ARC CORE子站 = 独立网站：只保留ARC CORE自己的顶栏，不再叠加主站导航 */
+/* 占位注释 */
 body.is-arc .nav { display: none; }
 body.is-arc .subnav { top: 0; margin-top: 0; }
 body.is-arc .subnav__in { height: 72px; }
 .is-arc .phead { padding-top: clamp(34px, 5.2vh, 64px); }
 
-/* ---------------------------------------- 精品案例 */
+/* 占位注释 */
 .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.2vw, 28px); }
 .case {
   border: 1px solid var(--line-soft); background: var(--surface); display: flex; flex-direction: column;
@@ -937,7 +925,7 @@ body.is-arc .subnav__in { height: 72px; }
 .pcard__d { color: var(--text-2); font-size: 14px; }
 .pcard__go { margin-top: auto; padding-top: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--cyan); }
 
-/* ---------------------------------------- 品牌故事 · 时间线 */
+/* 占位注释 */
 .timeline { border-top: 1px solid var(--line); }
 .tl { display: grid; grid-template-columns: 138px 22px minmax(0, 1fr); }
 .tl__date { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; color: var(--aqua); padding: 24px 0 0; }
@@ -950,7 +938,7 @@ body.is-arc .subnav__in { height: 72px; }
 .tl__t { font-family: var(--font-display); font-weight: 800; font-size: clamp(18px, 2vw, 24px); letter-spacing: -.02em; }
 .tl__d { color: var(--text-2); font-size: 14.5px; margin-top: 10px; max-width: 64ch; }
 
-/* ---------------------------------------- 联系我们 */
+/* 占位注释 */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(22px, 3vw, 48px); align-items: start; }
 .cchan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .cchan__row {
@@ -982,7 +970,7 @@ body.is-arc .subnav__in { height: 72px; }
 .form-ok { border: 1px solid var(--aqua); background: rgba(48, 220, 213, .07); padding: 20px 22px; font-size: 14.5px; }
 .form-ok b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 6px; }
 
-/* ---------------------------------------- 步骤 / 席位 / 企业认证 */
+/* 占位注释 */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
 .step { padding: clamp(20px, 2.4vw, 32px) clamp(16px, 2vw, 28px) clamp(20px, 2.4vw, 32px) 0; border-left: 1px solid var(--line-soft); }
 .step:first-child { border-left: none; padding-left: 0; }
@@ -999,7 +987,7 @@ body.is-arc .subnav__in { height: 72px; }
 .cert { border: 1px solid var(--line); background: linear-gradient(112deg, rgba(48, 220, 213, .1), transparent 62%); padding: clamp(22px, 2.8vw, 36px); }
 .cert__t { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
 
-/* ---------------------------------------- 会员中心 */
+/* 占位注释 */
 .msub { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line-soft); }
 .msub__c { padding: clamp(18px, 2.2vw, 28px); border-left: 1px solid var(--line-soft); }
 .msub__c:first-child { border-left: none; }
@@ -1039,12 +1027,12 @@ body.is-arc .subnav__in { height: 72px; }
   .org__d { grid-column: 2; }
   .org__p { grid-column: 2; }
   .tl { grid-template-columns: 110px 22px minmax(0, 1fr); }
-  /* ARC CORE顶栏是ARC CORE站唯一导航：窄屏隐藏次要信息，但保留进入会员中心的按钮 */
+  /* 占位注释 */
   .subnav__credit { display: none; }
   .subnav__back span { display: none; }
   .subnav__link { font-size: 12.5px; padding: 9px 10px; }
   .subnav__link i { display: none; }
-  /* 链接可横向滚动，CTA 固定在右侧始终可见 */
+  /* 占位注释 */
   .subnav__right {
     position: sticky; right: 0;
     background: linear-gradient(90deg, rgba(2, 7, 11, 0), rgba(2, 7, 11, .94) 26%);
@@ -1056,7 +1044,7 @@ body.is-arc .subnav__in { height: 72px; }
   .subnav__brand span { display: none; }
   .subnav__brand b { font-size: 12px; }
   .subnav__link { padding: 9px 8px; font-size: 12px; }
-  /* 只留当前页 + CTA，避免链接溢出后被 CTA 压住半截 */
+  /* 占位注释 */
   .subnav__link:not(.is-active) { display: none; }
   .subnav__right { background: none; padding-left: 0; }
 }
@@ -1077,11 +1065,9 @@ body.is-arc .subnav__in { height: 72px; }
   .cchan__row .btn { grid-column: 2; justify-self: start; }
 }
 
-/* =========================================================================
-   v4 · 滚动动效增强 / 产品线引导卡 / 扇形案例 / BLOG 杂志 / ARC CORE全屏 intro
-   ========================================================================= */
+/* 占位注释 */
 
-/* ---------------------------------------------------------------- 滚动动效 */
+/* 占位注释 */
 .reveal { transition-duration: .95s; }
 .reveal--up { transform: translateY(40px); }
 .reveal--zoom { transform: scale(.955); }
@@ -1098,7 +1084,7 @@ body.is-arc .subnav__in { height: 72px; }
 .stagger.is-in > *:nth-child(11) { transition-delay: .64s; }
 .stagger.is-in > *:nth-child(12) { transition-delay: .7s; }
 
-/* ------------------------------------------------- 首页 · 两条产品线引导卡 */
+/* 占位注释 */
 .plines { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .pline {
   position: relative; padding: clamp(26px, 3.2vw, 46px); min-height: clamp(230px, 24vw, 300px);
@@ -1121,7 +1107,7 @@ body.is-arc .subnav__in { height: 72px; }
 .pline__go svg { width: 16px; height: 16px; transition: transform .34s var(--ease); }
 .pline:hover .pline__go svg { transform: translateX(7px); }
 
-/* ------------------------------------------------------------ 扇形案例卡片 */
+/* 占位注释 */
 .fan {
   --fanc: clamp(146px, 11.8vw, 198px);
   --fanh: calc(var(--fanc) * 1.5);
@@ -1182,7 +1168,7 @@ body.is-arc .subnav__in { height: 72px; }
   opacity: 0; transform: translateY(6px);
   transition: opacity .42s var(--ease), transform .42s var(--ease);
 }
-/* 中间卡片常驻信息，其余卡片悬停才展开，避免叠放时文字互相切断 */
+/* 占位注释 */
 .fan__card.is-center .fan__meta, .fan__card:hover .fan__meta, .fan__card:focus-visible .fan__meta {
   opacity: 1; transform: none;
 }
@@ -1192,13 +1178,10 @@ body.is-arc .subnav__in { height: 72px; }
 .fan__ml { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .fan__hint { margin-top: 20px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
 
-/* ------------------------------------------------ BLOG 杂志化（长文单栏）
-   布局模式参考 design.md：单栏长文 / 行宽 ≤75 字符 / 首字下沉 / 章节号 /
-   图钉住（sticky）文滚过 / 索引式长条 / 视差层（仅 transform）。
-   视觉风格沿用本站近黑 + 青蓝，不引入暖纸与砖红。 */
+/* 占位注释 */
 .magwrap { width: 100%; max-width: 1000px; }
 
-/* 章节号：全大写 + 字距 + 上方短线 */
+/* 占位注释 */
 .story__chap {
   display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--font-mono); font-size: 11px; font-weight: 600;
@@ -1206,18 +1189,18 @@ body.is-arc .subnav__in { height: 72px; }
 }
 .story__chap::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
 
-/* 正文段落：行宽 ≤75 字符、行高放大 */
+/* 占位注释 */
 .story__p { color: var(--text-2); font-size: 16px; line-height: 1.78; max-width: 68ch; }
 .story__p + .story__p { margin-top: 18px; }
 
-/* 首字下沉（每长文块一次） */
+/* 占位注释 */
 .story__p--drop::first-letter {
   float: left; font-family: var(--font-display); font-weight: 900;
   font-size: 3.4em; line-height: .8; color: var(--aqua);
   margin: .08em 10px 0 0;
 }
 
-/* —— 头条：图钉住、文滚过 —— */
+/* 占位注释 */
 .story--lead {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
   gap: clamp(26px, 4vw, 62px); align-items: start;
@@ -1251,7 +1234,7 @@ body.is-arc .subnav__in { height: 72px; }
   text-transform: uppercase; color: var(--muted);
 }
 
-/* —— 其余条目：单栏长文，条目之间 96px 间距 —— */
+/* 占位注释 */
 .stories { margin-top: clamp(46px, 6vw, 100px); }
 .story--item + .story--item {
   margin-top: clamp(46px, 6vw, 96px); padding-top: clamp(46px, 6vw, 96px);
@@ -1284,7 +1267,7 @@ body.is-arc .subnav__in { height: 72px; }
 }
 .story--item:hover .story__fig img { opacity: .95; }
 
-/* —— 项目：索引式长条 —— */
+/* 占位注释 */
 .plist { margin-top: clamp(26px, 3.4vw, 44px); border-top: 1px solid var(--line); }
 .prow {
   display: grid; grid-template-columns: auto minmax(0, 1fr) 168px auto;
@@ -1317,7 +1300,7 @@ body.is-arc .subnav__in { height: 72px; }
   .prow__go { margin-top: 2px; }
 }
 
-/* ------------------------------------------------ ARC CORE全屏 intro */
+/* 占位注释 */
 body.arc-locked { overflow: hidden; }
 .arc-intro { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: #000407; overflow: hidden; transition: opacity .7s var(--ease), visibility .7s, transform .7s var(--ease), filter .7s var(--ease); }
 .arc-intro::before {
@@ -1368,7 +1351,7 @@ body.arc-locked { overflow: hidden; }
 .arc-intro__skip { position: absolute; right: clamp(18px, 3vw, 40px); bottom: clamp(18px, 3vw, 32px); z-index: 3; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
 .arc-intro__skip:hover { color: var(--aqua); }
 
-/* ------------------------------------------------ v4 响应式 */
+/* 占位注释 */
 @media (max-width: 1080px) {
   .mag__grid, .magrow { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1377,7 +1360,7 @@ body.arc-locked { overflow: hidden; }
   .fan__card { position: static; width: auto; height: auto; aspect-ratio: 3 / 4.2; border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .5); transform: none !important; }
   .fan__card:hover { transform: translateY(-7px) !important; z-index: 5; }
   .fan__card:hover img { transform: none; }
-  /* 网格布局下不再叠放，信息常显 */
+  /* 占位注释 */
   .fan__card .fan__meta { opacity: 1; transform: none; }
   .fan__hint { display: none; }
 }
@@ -1398,10 +1381,7 @@ body.arc-locked { overflow: hidden; }
   .prism-cue i { animation: none !important; }
 }
 
-/* =========================================================================
-   ARC CORE hero · 3D 玻璃棱镜
-   白光从右侧射入玻璃棱镜 → 色散成彩虹向左展开，鼠标操控入射角与入射点
-   ========================================================================= */
+/* 占位注释 */
 .prism-hero {
   position: relative;
   min-height: calc(100svh - 72px);
@@ -1414,7 +1394,7 @@ body.arc-locked { overflow: hidden; }
 .prism-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; touch-action: pan-y; }
 .prism-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #fx { mix-blend-mode: screen; }
-/* 文案区薄雾：彩虹从棱镜向左展开时会扫过文字，这里压一层径向暗角保证可读 */
+/* 占位注释 */
 .prism-hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(60% 56% at 22% 45%,
@@ -1498,7 +1478,7 @@ body.arc-locked { overflow: hidden; }
 .prism-cue i { width: 1px; height: 26px; background: linear-gradient(180deg, var(--aqua), transparent); animation: prismCue 1.9s var(--ease) infinite; }
 @keyframes prismCue { 0%, 100% { opacity: .25; transform: scaleY(.6); } 50% { opacity: 1; transform: scaleY(1); } }
 
-/* 载入 */
+/* 占位注释 */
 .prism-rise { opacity: 0; transform: translateY(12px); animation: prismRise .9s cubic-bezier(.2,.7,.2,1) forwards; }
 .prism-copy > :nth-child(2) { animation-delay: .08s; }
 .prism-copy > :nth-child(3) { animation-delay: .16s; }
@@ -1510,15 +1490,14 @@ body.arc-locked { overflow: hidden; }
 .prism-stage { opacity: 0; animation: prismFade 1.6s .2s ease forwards; }
 @keyframes prismFade { to { opacity: 1; } }
 
-/* ---------------------------------------------------------------- 开屏动画 */
+/* 占位注释 */
 .splash {
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center;
   background: #000407;
   transition: opacity .7s var(--ease), visibility .7s;
 }
-/* ---------- 开屏动画 · 视频版（原片压缩 + 静态封面） ----------
-   保留 mix-blend-mode:screen，让视频里的近黑底与页面背景自然融合 */
+/* 占位注释 */
 .splash__video {
   width: min(80vmin, 760px);
   height: auto;
@@ -1531,10 +1510,10 @@ body.arc-locked { overflow: hidden; }
   transition: transform 1.3s cubic-bezier(.16, .8, .24, 1);
 }
 .splash.is-playing .splash__video { transform: scale(1); }
-/* 开屏期间整层可点：点任意位置（含空白处）都跳过 */
+/* 占位注释 */
 .splash { cursor: pointer; }
 .splash.is-playing { pointer-events: auto; }
-.splash__skip { pointer-events: none; }   /* 文字只是提示，点击交给整层处理 */
+.splash__skip { pointer-events: none; }   /* 占位注释 */
 .splash__skip {
   position: absolute; right: clamp(20px, 4vw, 40px); bottom: clamp(18px, 4vh, 36px);
   font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em;
@@ -1551,7 +1530,7 @@ html.no-splash .splash { display: none; }
   .prism-copy {
     justify-content: flex-start;
     padding-top: clamp(24px, 5vh, 44px);
-    /* 为下方的棱镜预留空间 */
+    /* 占位注释 */
     padding-bottom: calc(min(72vw, 40svh, 400px) * 1.04 + 18px);
   }
   .prism-lede { font-size: clamp(19px, 5.2vw, 27px); }
@@ -1560,7 +1539,7 @@ html.no-splash .splash { display: none; }
   .prism-cue { display: none; }
 }
 
-/* 会员权益 · 试跑额度一句话摘要 */
+/* 占位注释 */
 .quota-brief {
   margin-top: 20px; padding: 15px 20px;
   border: 1px solid var(--line); background: var(--surface);
@@ -1568,19 +1547,15 @@ html.no-splash .splash { display: none; }
 }
 .quota-brief b { color: var(--aqua); font-weight: 600; margin-right: 8px; }
 
-/* =========================================================================
-   封面设计语言层 —— 对齐 index.html 封面
-   近黑平铺底 · Poppins + Noto Sans SC · 1.5px 细青线 · 矩形微圆角描边控件 · 空心编号
-   位于文件末尾，用于收拢上方 v2/v3/v4 的玻璃、光晕与渐变规格
-   ========================================================================= */
+/* 占位注释 */
 
-/* —— 底色：去掉流动光晕与竖线网格，回到封面的平铺近黑 —— */
+/* 占位注释 */
 body::before { background: var(--void); }
 body::after  { display: none; }
 .arc-intro { background: var(--void); background-image: none; }
 .arc-intro::before, .arc-intro::after { display: none; }
 
-/* —— 控件：与首页封面完全一致的矩形按钮（1.5px 青描边 · 半透明深底 · hover 反白填充） —— */
+/* 占位注释 */
 .btn {
   height: 48px; padding: 0 22px;
   border: 1.5px solid rgba(48, 220, 213, .85);
@@ -1598,13 +1573,13 @@ body::after  { display: none; }
 .btn--lg { height: 60px; padding: 0 32px; font-size: 16px; }
 .btn svg { width: 16px; height: 16px; }
 
-/* 统一为首页扁平按钮：关闭 specular.js 的边缘高光（机制保留，不再产生视觉差异） */
+/* 占位注释 */
 .spec__light { display: none !important; }
 
-/* —— 标题：封面的 900 字重中文巨幅 —— */
+/* 占位注释 */
 .h-xl, .h-lg, .h-md, .h-sm { font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em; }
 
-/* —— 渐变文字 → 封面式纯色 —— */
+/* 占位注释 */
 .grad, .arc-intro__cn {
   background: none; -webkit-background-clip: border-box; background-clip: border-box;
   color: var(--aqua); -webkit-text-fill-color: var(--aqua); text-fill-color: var(--aqua);
@@ -1614,7 +1589,7 @@ body::after  { display: none; }
   color: #EDFFFD; -webkit-text-fill-color: #EDFFFD;
 }
 
-/* —— 空心编号：统一成封面的 1.5px 青描边 —— */
+/* 占位注释 */
 .rail__no, .rowitem__no, .foot__mark { -webkit-text-stroke: 1.5px rgba(48, 220, 213, .9); }
 .foot__mark {
   background: none; -webkit-background-clip: border-box; background-clip: border-box;
@@ -1622,7 +1597,7 @@ body::after  { display: none; }
   font-family: var(--font-display); font-weight: 900;
 }
 
-/* —— 导航：透明顶栏 + 滚动后近黑平铺，1.5px 细青线 —— */
+/* 占位注释 */
 .nav { background: transparent; border-bottom: 1.5px solid transparent; backdrop-filter: none; }
 .nav.is-stuck {
   background: rgba(0, 4, 7, .95);
@@ -1633,7 +1608,7 @@ body::after  { display: none; }
   border: 1px solid var(--line); border-radius: 8px;
   background: #050D10; box-shadow: none; backdrop-filter: none;
 }
-/* PROJECT ARCLIGHT · 标记（涌现 Emergence）：自组织的节点向上汇聚、生长成峰 */
+/* 占位注释 */
 .logo-mark {
   display: block; flex: none; width: 22px; height: 22px;
   background: url(../img/logo-mark.svg?v=20261119c) center / contain no-repeat;
@@ -1642,7 +1617,7 @@ body::after  { display: none; }
 .foot__brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 20px; font-weight: 700; color: #fff; }
 .foot__brand .logo-mark { width: 20px; height: 20px; }
 
-/* —— 卡片 / 面板：平铺 + 微圆角，去掉厚阴影与玻璃 —— */
+/* 占位注释 */
 .card, .lcard, .case, .cert, .quota-brief, .pcard, .org, .term, .fan__card {
   border-radius: 8px;
   border-color: var(--line);
@@ -1656,7 +1631,7 @@ body::after  { display: none; }
 .auth__logo .logo-mark { width: 20px; height: 20px; }
 .lesson-item.is-on { box-shadow: inset 2px 0 0 var(--aqua); }
 
-/* —— ARC CORE hero：底色对齐封面，保留棱镜色散 —— */
+/* 占位注释 */
 .prism-hero { background: var(--void); }
 .prism-hero::before {
   background: radial-gradient(60% 56% at 22% 45%,
@@ -1665,11 +1640,9 @@ body::after  { display: none; }
 .prism-cue { letter-spacing: .28em; }
 .prism-tab[aria-selected="true"]::after { background: var(--aqua); }
 
-/* =========================================================================
-   内页封面 & ARC CORE子站顶栏 —— 与 index.html 封面同语言（纯平 · 微圆角 · 细青线）
-   ========================================================================= */
+/* 占位注释 */
 
-/* 内页封面：整屏 Hero，接住首页的封面观感 */
+/* 占位注释 */
 .phead--cover {
   display: flex; align-items: center;
   min-height: clamp(560px, 82vh, 880px);
@@ -1680,16 +1653,14 @@ body::after  { display: none; }
 body.is-arc .phead--cover { padding-top: clamp(28px, 5vh, 60px); }
 .phead--cover .phead__t { font-size: clamp(38px, 7vw, 104px); }
 
-/* ARC CORE子站顶栏：去掉玻璃拟态，改为纯平近黑 + 细青线 */
+/* 占位注释 */
 .subnav {
   background: var(--void);
   backdrop-filter: none; -webkit-backdrop-filter: none;
   border-bottom-color: var(--line-soft);
 }
 
-/* =========================================================================
-   页面切换 · 青色幕布擦除（首页 ⇄ 内页 ⇄ 内页 统一）
-   ========================================================================= */
+/* 占位注释 */
 .page-wipe {
   position: fixed; inset: 0; z-index: 100000; pointer-events: none; will-change: transform;
   background: linear-gradient(100deg, #0460A6 0%, #02C0BF 44%, #30DCD5 100%);
@@ -1697,21 +1668,14 @@ body.is-arc .phead--cover { padding-top: clamp(28px, 5vh, 60px); }
   transform: translateX(-101%);
 }
 
-/* =========================================================================
-   统一层 · 把内页对齐首页的「舞台感」
-   -------------------------------------------------------------------------
-   差异来源（原来两套语言）：
-     · 首页：留白 clamp(20px,6.95vw,120px)、内容最宽 1320、圆角 8、卡片底色 rgba(0,44,48,.28)
-     · 内页：留白 clamp(20px,4.4vw,56px)、内容 1320 内含留白（实际 1208）、圆角 3、带 168px 侧栏
-   这里只对齐，不改结构。ARC CORE子站（body.is-arc）整体不参与，保持原样。
-   ========================================================================= */
+/* 占位注释 */
 
 body:not(.is-arc) .wrap {
   max-width: 1560px;
   padding-inline: clamp(20px, 6.95vw, 120px);
 }
 
-/* ① 布局模式：取消 168px 侧栏，编号与说明收到标题上方，做成一行小索引 */
+/* 占位注释 */
 body:not(.is-arc) .rail { display: block; }
 body:not(.is-arc) .rail__main { display: block; }
 body:not(.is-arc) .rail__side {
@@ -1734,7 +1698,7 @@ body:not(.is-arc) .rail__no {
 body:not(.is-arc) .rail__label { font-size: 11.5px; letter-spacing: .26em; }
 body:not(.is-arc) .rail__note { max-width: none; font-size: 12.5px; line-height: 1.6; }
 
-/* ② 排版：对齐首页的巨幅标题 + 更松的行距 */
+/* 占位注释 */
 body:not(.is-arc) .h-xl {
   font-size: clamp(34px, 5.6vw, 76px);
   line-height: 1.04;
@@ -1754,7 +1718,7 @@ body:not(.is-arc) .lead {
   color: var(--dim);
 }
 
-/* ③ 卡片：8px 圆角 + 首页那层松石底色 */
+/* 占位注释 */
 body:not(.is-arc) .card {
   border-radius: 8px;
   border-color: rgba(48, 220, 213, .22);
@@ -1774,18 +1738,18 @@ body:not(.is-arc) .card__t {
 }
 body:not(.is-arc) .card__d { font-size: 14px; line-height: 1.8; font-weight: 300; color: var(--dim); }
 
-/* ④ 节奏：更长的节间距，接近首页每屏的呼吸 */
+/* 占位注释 */
 body:not(.is-arc) .section { padding: clamp(84px, 11vw, 164px) 0; }
 body:not(.is-arc) .section--tight { padding: clamp(56px, 7vw, 104px) 0; }
 body:not(.is-arc) .phead { padding: calc(var(--nav-h) + clamp(64px, 11vh, 132px)) 0 clamp(38px, 5vw, 72px); }
 
-/* ⑤ 按钮与列表项统一到 8px 圆角 */
+/* 占位注释 */
 body:not(.is-arc) .btn { border-radius: 8px; height: 48px; }
 body:not(.is-arc) .rowitem,
 body:not(.is-arc) .terms,
 body:not(.is-arc) .bound { border-radius: 8px; }
 
-/* ⑥ 账号入口：线性图标，不描边不加底色（与首页一致） */
+/* 占位注释 */
 .nav__acct {
   display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; border: 0; border-radius: 0; background: none;
@@ -1798,12 +1762,9 @@ body:not(.is-arc) .bound { border-radius: 8px; }
   .nav__acct svg { width: 18px; height: 18px; }
 }
 
-/* =========================================================================
-   手机适配层（≤820px / ≤640px）
-   —— 只在窄屏生效，桌面端完全不受影响
-   ========================================================================= */
+/* 占位注释 */
 @media (max-width: 820px) {
-  /* 主站导航：给足点击高度，否则 17px 高的文字链在手机上点不中 */
+  /* 占位注释 */
   .nav__in { height: 64px; gap: 14px; }
   .nav__links { gap: 0; flex: none; }
   .nav__link { padding: 12px 7px; font-size: 13px; white-space: nowrap; flex: none; }
@@ -1813,7 +1774,7 @@ body:not(.is-arc) .bound { border-radius: 8px; }
   .nav__acct { width: 34px; height: 34px; padding: 7px 0; }
   .nav__brand { padding: 8px 0; }
 
-  /* ARC CORE子站顶栏 */
+  /* 占位注释 */
   .subnav__in { height: 64px; }
   .subnav__link { padding: 12px 10px; font-size: 13px; }
   .subnav__back { padding: 11px 4px; font-size: 11px; }
@@ -1822,7 +1783,7 @@ body:not(.is-arc) .bound { border-radius: 8px; }
   .subnav__acct svg { width: 18px; height: 18px; }
   .prism-tab { padding: 11px 15px; }
 
-  /* 10px 的等宽小标签在手机上偏小，统一抬到 11px */
+  /* 占位注释 */
   .tile__k, .proj__k, .card__no, .eyebrow, .bcard__i, .bcap,
   .phead2__meta, .crow__tags, .mast, .src, .index__k { font-size: 11px; }
   .is-arc small { font-size: 11px; }
@@ -1833,17 +1794,17 @@ body:not(.is-arc) .bound { border-radius: 8px; }
 }
 
 @media (max-width: 640px) {
-  /* 分节留白收紧，避免一屏只放得下一段 */
+  /* 占位注释 */
   .section { padding-top: clamp(56px, 11vw, 84px); padding-bottom: clamp(56px, 11vw, 84px); }
   .section--tight { padding-top: clamp(48px, 9vw, 72px); padding-bottom: clamp(48px, 9vw, 72px); }
 
-  /* 按钮通栏更好点 */
+  /* 占位注释 */
   .acts .btn, .cta-row .btn { flex: 1 1 auto; justify-content: center; }
 
-  /* 表格/代码类内容可横向滚动，不撑破页面 */
+  /* 占位注释 */
   .rowlist, .plist { word-break: break-word; }
 
-  /* 表单控件字号 ≥16px 可避免 iOS 自动放大 */
+  /* 占位注释 */
   input, select, textarea { font-size: 16px; }
 }
 
@@ -1852,11 +1813,11 @@ body:not(.is-arc) .bound { border-radius: 8px; }
   .nav__brand-t b { font-size: 12.5px; }
   .subnav__link { padding: 12px 7px; font-size: 12px; }
 }
-/* 行内链接的点击高度（注册页「直接登录」、登录页跳转等） */
+/* 占位注释 */
 .switch, .switch a { display: inline-block; padding: 8px 0; }
 
 
-/* 联系页：底部一行入口 */
+/* 占位注释 */
 .contact-links {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 26px;
   margin-top: clamp(30px, 3.6vw, 46px);
@@ -1869,7 +1830,7 @@ body:not(.is-arc) .bound { border-radius: 8px; }
 }
 
 
-/* 联系页首屏：半天怎么用 */
+/* 占位注释 */
 .phead__steps {
   margin-top: clamp(30px, 3.8vw, 46px);
   border-top: 1px solid var(--line-soft);
@@ -1896,7 +1857,7 @@ body:not(.is-arc) .bound { border-radius: 8px; }
 }
 
 
-/* NEWS：本站编译文章与判断块 */
+/* 占位注释 */
 .lead__p { color: var(--muted); font-size: 15px; line-height: 1.86; margin: 12px 0 0; }
 .ev3__p { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 8px 0 0; }
 .take {
@@ -1913,7 +1874,7 @@ body:not(.is-arc) .bound { border-radius: 8px; }
 .src a:hover { color: var(--aqua); }
 
 
-/* ============ NEWS 阅读页（公众号式） ============ */
+/* 占位注释 */
 .rd { padding: calc(var(--nav-h) + clamp(36px, 5vw, 66px)) 0 clamp(60px, 8vw, 110px); }
 body .rd .rd__wrap { max-width: 760px; margin-inline: auto; }
 .rd__inner { margin-top: clamp(16px, 2.2vw, 26px); }
@@ -1969,7 +1930,7 @@ body .rd .rd__wrap { max-width: 760px; margin-inline: auto; }
 .rd__loading { color: var(--dim); font-size: 14px; }
 
 
-/* NEWS 头条：链接本身作为两栏容器，恢复原来的左右版式 */
+/* 占位注释 */
 .lead__link {
   display: grid; grid-template-columns: 1.05fr .95fr;
   gap: clamp(22px, 3.4vw, 54px); align-items: end;
@@ -1977,7 +1938,7 @@ body .rd .rd__wrap { max-width: 760px; margin-inline: auto; }
 }
 .lead__link:hover .lead__t { color: var(--aqua); }
 
-/* 无可用配图时的排版封面（不使用 AI 图） */
+/* 占位注释 */
 .cover-fb {
   position: relative; overflow: hidden; border-radius: 2px;
   border: 1px solid rgba(48,220,213,.2);
@@ -2012,17 +1973,12 @@ body .rd .rd__wrap { max-width: 760px; margin-inline: auto; }
 .rd__fallback span { -webkit-line-clamp: 2; font-size: clamp(18px, 2.2vw, 30px); }
 
 
-/* ============================================================
-   NEWS 阅读页 v2 · 公众号 / 少数派体例
-   - 单栏 680px，正文 17px / 行高 1.95
-   - 小标题带左侧色条，引用块带竖线
-   - 图注居中、文末来源分区
-   ============================================================ */
+/* 占位注释 */
 body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
 
 .rd { padding: calc(var(--nav-h) + clamp(30px, 4.4vw, 56px)) 0 clamp(70px, 9vw, 120px); }
 
-/* 头部 */
+/* 占位注释 */
 .rd__head { margin-top: clamp(18px, 2.4vw, 28px); }
 .rd__meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
@@ -2045,7 +2001,7 @@ body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
   padding-left: 14px; border-left: 2px solid rgba(48,220,213,.45);
 }
 
-/* 封面 */
+/* 占位注释 */
 .rd__cover { margin: clamp(24px, 3.2vw, 36px) 0 0; }
 .rd__cover img { display: block; width: 100%; height: auto; border-radius: 10px; background: #04191b; }
 .rd__cover figcaption, .rd__fig figcaption {
@@ -2054,7 +2010,7 @@ body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
 }
 .rd__fallback { margin: clamp(24px, 3.2vw, 36px) 0 0; aspect-ratio: 16 / 9; border-radius: 10px; }
 
-/* 正文 */
+/* 占位注释 */
 .rd__body { margin-top: clamp(28px, 3.4vw, 44px); }
 .rd__p {
   margin: 0 0 1.45em; font-size: clamp(16px, 1.3vw, 17.5px);
@@ -2098,7 +2054,7 @@ body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
   font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--dim);
 }
 
-/* 我们的判断 */
+/* 占位注释 */
 .rd__judge {
   margin: clamp(34px, 4.4vw, 52px) 0 0;
   padding: clamp(20px, 2.6vw, 28px) clamp(18px, 2.4vw, 26px);
@@ -2113,7 +2069,7 @@ body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
   margin: 0; font-size: clamp(16px, 1.35vw, 17.5px); line-height: 1.95; color: var(--text);
 }
 
-/* 文末来源 */
+/* 占位注释 */
 .rd__foot { margin: clamp(36px, 4.6vw, 56px) 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
 .rd__foot-k {
   margin: 0 0 8px; font-family: var(--font-mono); font-size: 10.5px;
@@ -2134,12 +2090,10 @@ body .rd .rd__wrap { max-width: 680px; margin-inline: auto; }
 }
 
 
-/* ============================================================
-   NEWS 阅读页 v3 · 放大一档，强化层级
-   ============================================================ */
+/* 占位注释 */
 body .rd .rd__wrap { max-width: 780px; }
 
-/* 顶部返回：做成可见的胶囊按钮，而不是一行小字 */
+/* 占位注释 */
 .rd__back {
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 18px 0 14px;
@@ -2162,7 +2116,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 .rd__back--end { margin-top: 0; }
 
-/* 标题：更大更重 */
+/* 占位注释 */
 .rd__t {
   margin: 22px 0 0;
   font-size: clamp(34px, 4.4vw, 56px);
@@ -2172,7 +2126,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .rd__meta { font-size: 12.5px; gap: 12px; }
 .rd__tag { font-size: 12px; padding: 4px 12px; }
 
-/* 导语与正文整体放大 */
+/* 占位注释 */
 .rd__lead {
   margin: 22px 0 0; padding-left: 16px;
   font-size: clamp(17px, 1.45vw, 19px); line-height: 1.9;
@@ -2186,7 +2140,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .rd__quote { font-size: clamp(16.5px, 1.38vw, 18.5px); }
 .rd__ul li { font-size: clamp(17px, 1.42vw, 19px); }
 
-/* 判断块、来源区同步放大 */
+/* 占位注释 */
 .rd__judge-h { font-size: 12px; }
 .rd__judge p { font-size: clamp(17px, 1.42vw, 19px); line-height: 1.92; }
 .rd__foot-k { font-size: 11.5px; }
@@ -2202,7 +2156,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 返回：低调的痕迹，不做按钮（文章在新标签页打开，返回只是备用路径） */
+/* 占位注释 */
 .rd__back {
   display: inline-flex; align-items: center; gap: 6px;
   height: auto; padding: 0; border: 0; background: none; border-radius: 0;
@@ -2215,11 +2169,11 @@ body .rd .rd__wrap { max-width: 780px; }
 .rd__end { margin-top: clamp(36px, 4.6vw, 56px); padding-top: 20px; border-top: 1px solid var(--line-soft); }
 
 
-/* 文章页无返回入口后，头部直接开始 */
+/* 占位注释 */
 .rd__inner { margin-top: clamp(6px, 1.2vw, 14px); }
 .rd__head { margin-top: 0; }
 
-/* 图形验证码 */
+/* 占位注释 */
 .cap-row { display: flex; align-items: center; gap: 10px; }
 .cap-row .input { flex: 1; min-width: 0; }
 .cap-img {
@@ -2229,7 +2183,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 .cap-img:active { transform: scale(.98); }
 
-/* 页脚备案与合规 */
+/* 占位注释 */
 .foot__legal {
   display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
   padding: 14px 0 4px; margin-top: 6px;
@@ -2241,9 +2195,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .foot__legal a:hover { color: var(--aqua); }
 .foot__legal-pending { color: var(--dim); opacity: .7; }
 
-/* ============================================================
-   价格展示：原价 → 优惠价 → 现价
-   ============================================================ */
+/* 占位注释 */
 .price-row {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 18px;
   margin-top: 24px;
@@ -2270,7 +2222,7 @@ body .rd .rd__wrap { max-width: 780px; }
   color: var(--dim);
 }
 
-/* Logo：中文合并 + 英文小字 */
+/* 占位注释 */
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo__t { display: flex; flex-direction: column; line-height: 1.05; }
 .logo__t b {
@@ -2283,7 +2235,7 @@ body .rd .rd__wrap { max-width: 780px; }
   text-transform: uppercase; color: var(--dim);
 }
 
-/* 合并页：小节标题与更紧的间距，保证一屏装得下 */
+/* 占位注释 */
 .screen__sub {
   margin: clamp(30px, 3.6vw, 46px) 0 10px;
   font-family: var(--font-display); font-weight: 900;
@@ -2300,7 +2252,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 价格放进按钮 */
+/* 占位注释 */
 .btn-buy { display: inline-flex; align-items: center; gap: 12px; }
 .btn-price {
   display: inline-flex; align-items: baseline; gap: 6px;
@@ -2311,7 +2263,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .btn-price i { font-style: normal; font-size: 10px; opacity: .7; }
 .btn:not(.btn--accent) .btn-price { border-left-color: rgba(255,255,255,.2); }
 
-/* 内测演示提示 */
+/* 占位注释 */
 .demo-tip {
   margin: 0 0 18px; padding: 10px 14px; border-radius: 6px;
   border: 1px solid rgba(48,220,213,.34); background: rgba(48,220,213,.08);
@@ -2319,7 +2271,7 @@ body .rd .rd__wrap { max-width: 780px; }
   letter-spacing: .04em; color: var(--aqua);
 }
 
-/* 课程视频录制中 */
+/* 占位注释 */
 .player__soon {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: clamp(40px, 6vw, 72px) 24px;
@@ -2333,13 +2285,13 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 建联客户专属价说明 */
+/* 占位注释 */
 .price-note {
   margin: 12px 0 0; font-family: var(--font-mono); font-size: 11.5px;
   letter-spacing: .06em; color: var(--dim);
 }
 
-/* 试看：提示条与遮挡层 */
+/* 占位注释 */
 .player__trial {
   position: absolute; top: 12px; left: 12px; right: 12px; z-index: 4;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
@@ -2369,13 +2321,11 @@ body .rd .rd__wrap { max-width: 780px; }
   color: var(--dim); background: #000; z-index: 2;
 }
 
-/* 登录后导航图标高亮 */
+/* 占位注释 */
 .nav .nav-login.is-in { color: var(--aqua); border-color: rgba(48,220,213,.5); }
 
 
-/* ============================================================
-   个人中心
-   ============================================================ */
+/* 占位注释 */
 .me-card {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   flex-wrap: wrap; padding: clamp(20px, 2.6vw, 30px);
@@ -2447,9 +2397,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* ============================================================
-   导航头像 + 下拉面板
-   ============================================================ */
+/* 占位注释 */
 .nav-me { position: relative; }
 .nav-me__btn {
   width: 38px; height: 38px; border-radius: 50%; padding: 0; cursor: pointer;
@@ -2517,9 +2465,7 @@ body .rd .rd__wrap { max-width: 780px; }
   .nav-me__panel { right: -8px; width: 240px; }
 }
 
-/* ============================================================
-   个人中心：标签 / 骨架 / 编辑 / 权益 / 账号
-   ============================================================ */
+/* 占位注释 */
 .me-tabs { display: inline-flex; gap: 6px; padding: 5px; border: 1px solid var(--line-soft); border-radius: 999px; background: rgba(4,25,27,.5); }
 .me-tab {
   padding: 9px 22px; border-radius: 999px; cursor: pointer; border: 0;
@@ -2585,7 +2531,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .me-account__act { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
 
-/* 顶栏不能裁切头像下拉 */
+/* 占位注释 */
 .subnav { overflow: visible; }
 .subnav__in { overflow: visible; }
 .subnav__right { position: relative; z-index: 40; }
@@ -2594,16 +2540,16 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 .nav-me__panel { z-index: 999; }
 
-/* 导航账号位固定宽度，退出登录时不会跳动 */
+/* 占位注释 */
 .nav-me, .nav-me-li { min-width: 38px; }
 
-/* 顶栏内的下拉必须压在最上面 */
+/* 占位注释 */
 .subnav .nav-me__panel { z-index: 9999; }
 .subnav__right .nav-me { z-index: 9999; }
 
-/* ==== 个人主页 v3（少数派式） ==== */
+/* 占位注释 */
 
-/* 资料卡：一屏放下，信息成组 */
+/* 占位注释 */
 .me-card {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr) auto;
@@ -2653,7 +2599,7 @@ body .rd .rd__wrap { max-width: 780px; }
   color: #fff; padding: 3px 10px; max-width: 220px;
 }
 
-/* 身份标签：亮色，可辨识 */
+/* 占位注释 */
 .me-tag {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 4px 11px; border-radius: 999px; text-decoration: none;
@@ -2687,7 +2633,7 @@ body .rd .rd__wrap { max-width: 780px; }
 
 .me-card__side { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 
-/* 课程块头 */
+/* 占位注释 */
 .me-block-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
 .me-block-head .h-lg { margin: 0; }
 .me-mini-prog { display: flex; align-items: center; gap: 10px; }
@@ -2696,7 +2642,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .me-mini-prog__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--aqua), #02c6bf); }
 .me-mini-prog__p { font-family: var(--font-display); font-size: 13px; font-weight: 800; color: var(--aqua); }
 
-/* 课程行：紧凑列表 */
+/* 占位注释 */
 .me-list { display: flex; flex-direction: column; border-top: 1px solid var(--line-soft); }
 .me-row {
   display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto;
@@ -2728,26 +2674,26 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 资料卡图标尺寸（SVG 没给宽高会撑坏布局） */
+/* 占位注释 */
 .me-edit { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; }
 .me-edit svg { width: 13px; height: 13px; display: block; }
 .me-card__cam svg { width: 13px; height: 13px; display: block; margin: 0 auto; }
 .me-card__cam { display: flex; align-items: center; justify-content: center; }
 
-/* 账户设置页标题行：标题在左，返回按钮在最右侧 */
+/* 占位注释 */
 .acct-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft);
 }
 .acct-head .h-lg { margin: 0; }
 
-/* ==== 手机端统一优化 v1 ==== */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* ---------- 基础：正文与行高 ---------- */
+  /* 占位注释 */
   body { font-size: 15.5px; line-height: 1.75; }
 
-  /* 小字统一抬到 12px 以上（mono 标签保留等宽带感但不再挤成 10px） */
+  /* 占位注释 */
   .eyebrow, .kicker, .tag, .meta, .note, .crow__sub, .prism-eyebrow,
   .folio__k, .lesson-item__d, .lesson-item__s, .me-row__d, .me-row__s,
   .me-mini-prog__t, .me-mini-prog__p, .nav__drop-kicker, .pcard-no,
@@ -2756,7 +2702,7 @@ body .rd .rd__wrap { max-width: 780px; }
     letter-spacing: .04em;
   }
 
-  /* ---------- 点按区：至少 44px ---------- */
+  /* 占位注释 */
   .btn, .btn--lg, .btn--sm {
     min-height: 44px;
     display: inline-flex;
@@ -2769,10 +2715,10 @@ body .rd .rd__wrap { max-width: 780px; }
   .nav-me__links a { padding: 13px 12px; font-size: 15px; }
   .nav-me__out { padding: 13px; font-size: 14.5px; }
 
-  /* ---------- 导航 ---------- */
+  /* 占位注释 */
   .nav-me__panel { width: min(300px, calc(100vw - 32px)); right: -6px; }
 
-  /* ---------- 课程页：播放器贴边、列表更好点 ---------- */
+  /* 占位注释 */
   .player { margin-left: calc(var(--pad-x) * -1); margin-right: calc(var(--pad-x) * -1); border-radius: 0; }
   .player video { width: 100%; height: auto; border-radius: 0; }
   .lesson-item { padding: 14px 4px; }
@@ -2781,7 +2727,7 @@ body .rd .rd__wrap { max-width: 780px; }
   .acc { padding: 16px 0; }
   .acc__head { padding: 14px 0; }
 
-  /* ---------- 我的课程 ---------- */
+  /* 占位注释 */
   .me-card { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
   .me-card__avatar { width: 64px; height: 64px; font-size: 26px; }
   .me-card__nums { gap: 14px 20px; flex-wrap: wrap; }
@@ -2795,7 +2741,7 @@ body .rd .rd__wrap { max-width: 780px; }
   .me-block-head { gap: 10px; }
   .me-mini-prog__bar { width: 90px; }
 
-  /* ---------- 账户设置 ---------- */
+  /* 占位注释 */
   .acct-head { flex-direction: column; align-items: flex-start; gap: 12px; }
   .acct-head .btn { width: 100%; }
   .me-account__row { padding: 15px 0; font-size: 15px; }
@@ -2803,23 +2749,23 @@ body .rd .rd__wrap { max-width: 780px; }
   .me-account__act { flex-direction: column; }
   .me-account__act .btn { width: 100%; }
 
-  /* ---------- 文章 ---------- */
+  /* 占位注释 */
   .rd__t { font-size: clamp(24px, 7vw, 32px) !important; line-height: 1.3; }
   .rd__body, .rd p { font-size: 16.5px; line-height: 1.85; }
 
-  /* ---------- 周报列表 ---------- */
+  /* 占位注释 */
   .story { padding: 18px 0; }
   .story__t { font-size: 17px; line-height: 1.45; }
 
-  /* ---------- 产品/ARC CORE：3D 区域在手机上给个稳定高度 ---------- */
+  /* 占位注释 */
   .prism-stage, .folio__stage { min-height: 62vh; }
 
-  /* ---------- 页脚 ---------- */
+  /* 占位注释 */
   .foot { padding: 36px 0 28px; }
   .foot__cols { gap: 22px; }
 }
 
-/* 超窄屏（≤380px）再收一档 */
+/* 占位注释 */
 @media (max-width: 380px) {
   body { font-size: 15px; }
   .me-row { grid-template-columns: 28px minmax(0,1fr) auto; }
@@ -2827,7 +2773,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 手机端：所有说明性小字兜底不小于 12px */
+/* 占位注释 */
 @media (max-width: 640px) {
   [class*='__k'], [class*='__d'], [class*='__s'], [class*='__meta'],
   [class*='__sub'], [class*='__no'], [class*='__i'], [class*='__t2'],
@@ -2835,15 +2781,15 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* 手机端：正文类元素字号下限 12px（用 max() 只抬不压） */
+/* 占位注释 */
 @media (max-width: 640px) {
-  /* 只抬说明性文字，按钮/导航/标题不受影响 */
+  /* 占位注释 */
   p, li, small, em, i, s, time, label, figcaption,
   .src, .meta, .tag, .note, .acc, .cnote, .eyebrow, .kicker,
   span:not([class*='btn']):not([class*='nav']):not([class*='tab']):not([class*='__t']):not([class*='__name']) {
     font-size: max(12px, 1em) !important;
   }
-  /* 按钮与导航保持字号 */
+  /* 占位注释 */
   .btn, .btn--sm, .btn--lg, .nav-links a, .nav__link, .subnav__link,
   .subnav__back, .subnav__acct, .nav__sheet-link, .me-tab {
     font-size: 14px !important;
@@ -2854,66 +2800,66 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 
-/* ==== 手机端：三棱镜压暗退后 ==== */
+/* 占位注释 */
 
 @media (max-width: 820px) {
-  /* 三棱镜保留但压暗、缩小存在感，不再压住正文 */
+  /* 占位注释 */
   .prism-stage { opacity: .42 !important; }
   .prism-stage canvas { opacity: .8; }
 
-  /* 正文层级提到三棱镜之上 */
+  /* 占位注释 */
   .prism-hero > *:not(.prism-stage) { position: relative; z-index: 2; }
   .prism-hero h1, .prism-hero h2, .prism-hero p,
   .prism-mark, .prism-lede, .prism-line, .price-note { position: relative; z-index: 2; }
 
-  /* 三棱镜区域高度收一点，避免首屏被它撑满 */
+  /* 占位注释 */
   .prism-stage { max-height: 62vh; }
 }
 
-/* ==== 手机端节奏对齐（对照截图实测） ==== */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* 左右边距 16px（截图：400 宽，内容 368） */
+  /* 占位注释 */
   .wrap,
   body:not(.is-arc) .wrap {
     padding-inline: 16px;
   }
 
-  /* 区块间距：大区 28px，小区 20px（截图：区块间距中位 28px） */
-  /* 相邻区块各留一半，合起来约 36px */
+  /* 占位注释 */
+  /* 占位注释 */
   .section { padding: 18px 0; }
   .section--tight { padding: 14px 0; }
 
-  /* 卡片与栅格统一 16px 间隙（截图：17px） */
+  /* 占位注释 */
   .cards--2, .cards--3, .cards--4 { gap: 16px; }
   .rail { gap: 18px; }
   .rail__l { margin-bottom: 4px; }
 
-  /* 卡片内部留白统一 */
+  /* 占位注释 */
   .card { padding: 18px; border-radius: 12px; }
 
-  /* 列表行：上下一律 14px，切割线更轻 */
+  /* 占位注释 */
   .lesson-item { padding: 14px 2px; }
   .me-row { padding: 14px 2px; }
 
-  /* 标题与正文的层级间距 */
+  /* 占位注释 */
   .h-xl { margin-bottom: 12px; }
   .lead { margin-top: 12px; }
 
-  /* 首屏到下一区块之间的过渡 */
+  /* 占位注释 */
   .prism-hero, .hero { padding-top: 20px; }
 }
 
-/* 360px 以下再收 2px */
+/* 占位注释 */
 @media (max-width: 380px) {
   .wrap, body:not(.is-arc) .wrap { padding-inline: 14px; }
   .card { padding: 16px; }
 }
 
-/* ==== 手机端卡片系统（对照参考截图） ==== */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* 卡片：不再用描边，靠背景色差分层；圆角加大 */
+  /* 占位注释 */
   .card,
   .lesson-item,
   .me-row,
@@ -2930,10 +2876,10 @@ body .rd .rd__wrap { max-width: 780px; }
     background: rgba(255, 255, 255, .05);
   }
 
-  /* 卡片内部统一 16px */
+  /* 占位注释 */
   .card, .me-card, .me-member, .me-account, .me-rights { padding: 16px; }
 
-  /* 列表行：改成"卡片行"，行间 12px 间距 */
+  /* 占位注释 */
   .me-list, .lesson-list {
     gap: 12px;
     border-top: 0;
@@ -2946,41 +2892,41 @@ body .rd .rd__wrap { max-width: 780px; }
   }
   .me-row:hover, .lesson-item:hover { background: rgba(255, 255, 255, .075); }
 
-  /* 标题层级：列表标题 17px，卡片标题 15px */
+  /* 占位注释 */
   .lesson-item__t, .me-row__t, .story__t { font-size: 17px; line-height: 1.45; font-weight: 600; }
   .card__t { font-size: 15px; }
   .lead { font-size: 15px; line-height: 1.7; }
 
-  /* 元信息 13px，灰但不糊 */
+  /* 占位注释 */
   .lesson-item__d, .lesson-item__s, .me-row__d, .me-row__s,
   .story__meta, .meta, .src { font-size: 13px !important; color: #9cb3b5 !important; }
 
-  /* 区块之间 28px */
+  /* 占位注释 */
   .section { padding: 14px 0; }
   .section--tight { padding: 14px 0; }
 
-  /* 图片/封面统一圆角 */
+  /* 占位注释 */
   .ser-cover, .story__img, .me-card__avatar img, .cover, img.rounded { border-radius: 12px; }
 
-  /* 按钮：延续圆角，弱化描边 */
+  /* 占位注释 */
   .btn { border-radius: 12px; }
   .btn--sm { border-radius: 10px; }
 
-  /* 分隔线弱化（参考图里几乎看不到硬线） */
+  /* 占位注释 */
   .section--line { border-top: 0 !important; }
 }
 
-/* ==== 手机端课程页精修（对照视觉评审） ==== */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* ① 顶部留白：导航与内容之间 24px */
+  /* 占位注释 */
   .chead { padding: 24px 0 20px !important; border-bottom: 0 !important; }
 
-  /* ② 字号层级：标题 30px，描述 16px，行高放宽 */
+  /* 占位注释 */
   .chead .h-xl { font-size: 30px !important; line-height: 1.24 !important; letter-spacing: -.01em; }
   .chead .lead { font-size: 16px !important; line-height: 1.75 !important; margin-top: 14px !important; max-width: none; }
 
-  /* ③ 标签：14px、加深、间距拉开 */
+  /* 占位注释 */
   .crow__tags { gap: 10px !important; margin-top: 16px !important; }
   .crow__tags .tag,
   .crow__tags span,
@@ -2994,7 +2940,7 @@ body .rd .rd__wrap { max-width: 780px; }
     letter-spacing: 0;
   }
 
-  /* ④ 播放器变成独立卡片，上下各留 16px */
+  /* 占位注释 */
   .cgrid { gap: 16px !important; }
   .cgrid .player {
     border: 0 !important;
@@ -3005,7 +2951,7 @@ body .rd .rd__wrap { max-width: 780px; }
   }
   .cgrid .player video { border-radius: 16px; }
 
-  /* ⑤ 试着说明那条小字：字号抬到 13px、与播放器留 12px */
+  /* 占位注释 */
   .cnote {
     font-size: 13px !important;
     line-height: 1.6;
@@ -3013,26 +2959,26 @@ body .rd .rd__wrap { max-width: 780px; }
     margin: 12px 2px 0 !important;
   }
 
-  /* ⑥ 目录标题与列表 */
+  /* 占位注释 */
   .toc-h { font-size: 15px; margin: 18px 0 10px; }
   .lesson-list { gap: 10px; }
 
-  /* ⑦ 模块区 */
+  /* 占位注释 */
   .mods { padding: 18px 0 8px !important; }
   .mods__h { font-size: 20px !important; margin-bottom: 14px !important; }
   .mrow2 { padding: 14px 0 !important; }
   .mrow2__t { font-size: 18px !important; }
   .mrow2__d { font-size: 14.5px !important; line-height: 1.7 !important; }
 
-  /* ⑧ 底部按钮与上方留出呼吸 */
+  /* 占位注释 */
   .cend { padding: 26px 0 22px !important; gap: 16px !important; }
   .cend h2 { font-size: 22px !important; }
   .cend p { font-size: 14px !important; }
 }
 
-/* ==== 课程页重构（视觉评审后） ==== */
+/* 占位注释 */
 
-/* 标签：只有「旗舰」是高亮胶囊，其余更轻 */
+/* 占位注释 */
 .crow__tags .tag {
   font-size: 13px; padding: 5px 12px; border-radius: 999px;
   color: var(--text-2); border: 1px solid var(--line-soft); background: rgba(255,255,255,.03);
@@ -3045,7 +2991,7 @@ body .rd .rd__wrap { max-width: 780px; }
   letter-spacing: .04em; color: var(--dim);
 }
 
-/* 播放器：独立卡片，纯深色底，去掉装饰纹理 */
+/* 占位注释 */
 .player {
   position: relative;
   border-radius: 16px;
@@ -3055,7 +3001,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 .player video { display: block; width: 100%; }
 
-/* 提示条：加底色，形成一条明确信息带 */
+/* 占位注释 */
 .cnote {
   margin: 12px 0 0; padding: 10px 14px; border-radius: 10px;
   background: rgba(48,220,213,.07); border: 1px solid rgba(48,220,213,.16);
@@ -3063,7 +3009,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 
 @media (max-width: 640px) {
-  /* 顶部：只留面包屑，去掉两行装饰 */
+  /* 占位注释 */
   .cmast { display: none !important; }
   .chead { padding: 16px 0 18px !important; }
   .chead .h-xl { font-size: 28px !important; line-height: 1.25 !important; margin-top: 12px !important; }
@@ -3071,15 +3017,15 @@ body .rd .rd__wrap { max-width: 780px; }
   .crow__tags { gap: 8px !important; }
   .crow__meta { font-size: 13px !important; }
 
-  /* 播放器：上下留白 + 明显卡片边界 */
+  /* 占位注释 */
   .cgrid .player { margin-top: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.35); }
   .cnote { font-size: 13px !important; padding: 12px 14px; }
 }
 
-/* ==== 手机端：ARC CORE顶栏与按钮 ==== */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* 顶栏：不再硬塞 5 个条目 */
+  /* 占位注释 */
   .subnav__in {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -3088,10 +3034,10 @@ body .rd .rd__wrap { max-width: 780px; }
   }
   .subnav__in::-webkit-scrollbar { display: none; }
 
-  /* 隐藏次要信息，给主操作让位 */
+  /* 占位注释 */
   .subnav__credit { display: none !important; }
 
-  /* 顶栏里的「加入ARC CORE」按钮：手机上收成短标签，避免顶破边距 */
+  /* 占位注释 */
   .subnav__right .btn {
     padding: 8px 12px !important;
     font-size: 13px !important;
@@ -3099,23 +3045,23 @@ body .rd .rd__wrap { max-width: 780px; }
     white-space: nowrap;
   }
 
-  /* 返回「PROJECT ARCLIGHT」不换行 */
+  /* 占位注释 */
   .subnav__back span { white-space: nowrap; }
   .subnav__back { padding: 8px 6px; }
 
-  /* 品牌区收窄 */
+  /* 占位注释 */
   .subnav__brand { padding-right: 10px; margin-right: 4px; }
   .subnav__brand-t b { font-size: 15px; }
   .subnav__brand-t span { display: none; }
 
-  /* 导航项：等宽、不换行 */
+  /* 占位注释 */
   .subnav__link {
     white-space: nowrap;
     font-size: 13px !important;
     padding: 8px 10px !important;
   }
 
-  /* 首屏两个按钮：等宽、整齐 */
+  /* 占位注释 */
   .prism-hero .btn,
   .prism-hero .btn--lg {
     width: 100% !important;
@@ -3125,14 +3071,14 @@ body .rd .rd__wrap { max-width: 780px; }
   }
   .prism-hero .acts, .prism-hero .hero__cta { display: flex; flex-direction: column; width: 100%; gap: 10px; }
 
-  /* 底部 CTA 两个按钮也等宽 */
+  /* 占位注释 */
   .cend .acts .btn, .cend .btn { width: 100%; justify-content: center; }
 }
 
-/* ARC CORE底部 CTA：手机上整宽堆叠 */
+/* 占位注释 */
 
 @media (max-width: 640px) {
-  /* 底部「把一年的判断…」那张卡里的两个按钮 */
+  /* 占位注释 */
   .card > div[style*="display:flex"] {
     flex-direction: column !important;
     width: 100%;
@@ -3146,9 +3092,9 @@ body .rd .rd__wrap { max-width: 780px; }
   }
 }
 
-/* NEWS 配图比例修正 */
+/* 占位注释 */
 
-/* 头条配图跟随 16:9，不再用固定高度把画面裁成窄条 */
+/* 占位注释 */
 .story__media-in {
   height: auto !important;
   aspect-ratio: 16 / 9;
@@ -3156,7 +3102,7 @@ body .rd .rd__wrap { max-width: 780px; }
 }
 .story__media-in img {
   object-fit: cover;
-  transform: none !important;   /* 去掉 1.12 缩放，避免边缘被裁 */
+  transform: none !important;   /* 占位注释 */
 }
 .story__fig img { transform: none !important; }
 
@@ -3164,9 +3110,9 @@ body .rd .rd__wrap { max-width: 780px; }
   .story__media-in { aspect-ratio: 16 / 9; max-height: none; }
 }
 
-/* NEWS 封面统一 16:9 */
+/* 占位注释 */
 
-/* 头条与条目封面统一 16:9（原来是 4:3 的文字块） */
+/* 占位注释 */
 .lead__fig,
 .ev3__fig,
 .cover-fb {
@@ -3179,7 +3125,7 @@ body .rd .rd__wrap { max-width: 780px; }
 .cover-fb img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
-/* 没有原图时的排版封面：仍然 16:9，但保持克制的底色 */
+/* 占位注释 */
 .cover-fb {
   display: flex; flex-direction: column; justify-content: flex-end;
   gap: 6px; padding: 16px;
@@ -3189,9 +3135,9 @@ body .rd .rd__wrap { max-width: 780px; }
 .cover-fb b { font-size: 12px; letter-spacing: .12em; color: var(--aqua); font-weight: 600; }
 .cover-fb span { font-size: 13px; line-height: 1.45; color: #C9DEDD; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* NEWS 头条：配图占比调大 */
+/* 占位注释 */
 
-/* 图文比例从 1.05 : .95 调到 1 : 1.25，配图更醒目 */
+/* 占位注释 */
 .lead__link { grid-template-columns: 1fr 1.25fr !important; }
 .lead__fig { width: 100%; }
 .lead__fig img { width: 100%; height: 100%; object-fit: cover; }
@@ -3201,15 +3147,15 @@ body .rd .rd__wrap { max-width: 780px; }
   .lead__fig { order: -1; }
 }
 
-/* NEWS 头条宽度修正：54ch 是给正文的，不该套在头条容器上 */
+/* 占位注释 */
 
-/* #lead 是头条容器，宽度应铺满栏宽，不能被正文字宽限制 */
+/* 占位注释 */
 #lead.lead,
 article#lead {
   max-width: none !important;
   width: 100%;
 }
-/* 头条内部：文字 1 份，图 1.15 份 */
+/* 占位注释 */
 #lead .lead__link { grid-template-columns: 1fr 1.15fr !important; gap: clamp(24px, 3vw, 48px); }
 #lead .lead__fig { width: 100%; aspect-ratio: 16 / 9; }
 #lead .lead__fig img { width: 100%; height: 100%; object-fit: cover; }
@@ -3219,7 +3165,7 @@ article#lead {
   #lead .lead__fig { order: -1; }
 }
 
-/* 正文内嵌插图 */
+/* 占位注释 */
 
 .rd__fig--inline {
   margin: clamp(20px, 2.6vw, 30px) 0;
@@ -3239,7 +3185,7 @@ article#lead {
   color: var(--dim);
 }
 
-/* 系列描述保留换行 */
+/* 占位注释 */
 
 .chead .lead,
 .prism-hero .lead {
@@ -3250,7 +3196,7 @@ article#lead {
 }
 
 
-/* 目录折叠 */
+/* 占位注释 */
 .toc-toggle {
   margin-left: auto;
   font: inherit;
@@ -3274,12 +3220,12 @@ article#lead {
   mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
 }
 
-/* 课程页描述放宽行宽 */
+/* 占位注释 */
 
 .chead .lead { max-width: 82ch !important; }
 @media (max-width: 900px) { .chead .lead { max-width: none; } }
 
-/* ==== 手机端统一顶栏：左菜单 · 中 slogan · 右账号 ==== */
+/* 占位注释 */
 
 .nav-slogan{ display:none; }
 .nav-slogan strong{ font-weight:700; }
@@ -3298,7 +3244,7 @@ article#lead {
 @media (max-width: 820px) {
   .nav__in{ position:relative; display:flex; align-items:center; gap:10px; }
 
-  /* 顶部品牌隐藏，slogan 居中 */
+  /* 占位注释 */
   .nav__brand{ display:none !important; }
   .nav-slogan{
     display:block;
@@ -3308,13 +3254,13 @@ article#lead {
     white-space:nowrap; pointer-events:none;
   }
 
-  /* 汉堡移到最左 */
+  /* 占位注释 */
   .nav__right{ margin-left:auto; display:flex; align-items:center; gap:8px; }
   .nav__toggle{ order:-1; margin-right:auto; }
-  .nav__right .btn{ display:none !important; }   /* 隐藏「了解ARC CORE」 */
-  .nav__links{ display:none !important; }        /* 链接只进侧栏 */
+  .nav__right .btn{ display:none !important; }   /* 占位注释 */
+  .nav__links{ display:none !important; }        /* 占位注释 */
 
-  /* 右侧账号 */
+  /* 占位注释 */
   .nav__acct{ width:34px; height:34px; display:grid; place-items:center; }
 }
 
@@ -3322,12 +3268,12 @@ article#lead {
   .nav-slogan{ font-size:11.5px; }
 }
 
-/* ==== 手机端ARC CORE顶栏：左菜单 · 中 slogan · 右账号 ==== */
+/* 占位注释 */
 
 @media (max-width: 820px) {
   .subnav__in{ position:relative; display:flex; align-items:center; gap:10px; }
-  .subnav__brand{ display:none !important; }     /* 品牌让位给 slogan */
-  .subnav__credit{ display:none !important; }    /* 副标题收起 */
+  .subnav__brand{ display:none !important; }     /* 占位注释 */
+  .subnav__credit{ display:none !important; }    /* 占位注释 */
 
   .subnav-slogan{
     display:block !important;
@@ -3338,13 +3284,13 @@ article#lead {
   }
   .subnav-slogan strong{ font-weight:700; }
 
-  /* 左侧只留返回，右侧账号 */
+  /* 占位注释 */
   .subnav__right{ margin-left:auto; display:flex; align-items:center; gap:8px; }
-  .subnav__right .btn{ display:none !important; }   /* 隐藏「加入ARC CORE」 */
-  .subnav__back span{ display:none; }               /* 返回只留箭头 */
+  .subnav__right .btn{ display:none !important; }   /* 占位注释 */
+  .subnav__back span{ display:none; }               /* 占位注释 */
   .subnav__back{ padding:8px 6px; }
 
-  .subnav__link{ display:none !important; }         /* 导航进侧栏 */
+  .subnav__link{ display:none !important; }         /* 占位注释 */
   .subnav__acct{
     width:34px; height:34px; padding:0; border-radius:50%;
     display:grid; place-items:center;
@@ -3357,18 +3303,18 @@ article#lead {
   .subnav-slogan{ font-size:11.5px; }
 }
 
-/* ==== 手机端页脚：全部竖排 ==== */
+/* 占位注释 */
 
 @media (max-width: 820px) {
   .foot { padding: 40px 0 28px; margin-top: 32px; }
 
-  /* 品牌大字收一档，避免横向溢出 */
+  /* 占位注释 */
   .foot__mark { font-size: clamp(40px, 13vw, 64px); line-height: .9; margin-bottom: 18px; }
 
-  /* 四列 → 单列 */
+  /* 占位注释 */
   .foot__grid { grid-template-columns: 1fr !important; gap: 22px; }
 
-  /* 底部版权条、法务条：竖排左对齐 */
+  /* 占位注释 */
   .foot__bar {
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -3392,10 +3338,10 @@ article#lead {
   .foot__mark { font-size: 38px; }
 }
 
-/* 手机端：页脚链接强制竖排 */
+/* 占位注释 */
 
 @media (max-width: 820px) {
-  /* 之前的 inline-block 会让链接横向并排，这里强制一行一个 */
+  /* 占位注释 */
   .foot a,
   .foot__links a,
   .foot__grid a {
@@ -3406,10 +3352,10 @@ article#lead {
   .foot h5 { margin-bottom: 4px; }
 }
 
-/* 手机端页脚：三组并排 */
+/* 占位注释 */
 
 @media (max-width: 820px) {
-  /* 品牌块整行，三个链接组并排 */
+  /* 占位注释 */
   .foot__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 16px 12px;
@@ -3419,7 +3365,7 @@ article#lead {
     margin-bottom: 4px;
   }
 
-  /* 组内链接仍竖排，但更紧凑 */
+  /* 占位注释 */
   .foot a, .foot__grid a {
     display: block !important;
     padding: 4px 0;
@@ -3433,7 +3379,7 @@ article#lead {
     margin: 0 0 6px;
   }
 
-  /* 简介与底部条也收紧 */
+  /* 占位注释 */
   .foot__grid p { font-size: 12.5px; line-height: 1.6; margin: 6px 0 0; }
   .foot__bar { margin-top: 22px; padding-top: 14px; font-size: 11.5px; }
   .foot__legal { margin-top: 10px; font-size: 11.5px; }
@@ -3444,7 +3390,7 @@ article#lead {
   .foot__grid { gap: 14px 8px; }
 }
 
-/* 页脚非交互文字：不可点击 */
+/* 占位注释 */
 
 .foot__brand{
   display: inline-flex;
@@ -3460,14 +3406,14 @@ article#lead {
 .foot__bar,
 .foot__legal span{ pointer-events: none; }
 
-/* 品牌块在手机上占整行但只占自身高度，不会盖住下面的说明 */
+/* 占位注释 */
 @media (max-width: 820px) {
   .foot__brand{ display: inline-flex !important; padding: 0 !important; }
 }
 
-/* 页脚：三列铺满 */
+/* 占位注释 */
 
-/* 品牌列移除后，三列均分铺满 */
+/* 占位注释 */
 .foot__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 28px !important; }
 
 @media (max-width: 820px) {
@@ -3482,29 +3428,29 @@ article#lead {
   .foot__grid { gap: 14px 8px !important; }
 }
 
-/* 企业认证后的蓝色 V */
+/* 占位注释 */
 
-/* 会员：金色 V */
+/* 占位注释 */
 .me-vip {
   background: linear-gradient(135deg, #ffd66b, #f0a92b);
   color: #3a2600;
   box-shadow: 0 0 10px rgba(240,169,43,.35);
 }
-/* 企业已认证：蓝色 V */
+/* 占位注释 */
 .me-vip.me-vip--org {
   background: linear-gradient(135deg, #9ec7ff, #3b82f6);
   color: #04182f;
   box-shadow: 0 0 10px rgba(59,130,246,.45);
 }
 
-/* 导航下拉里的 V 同步换色 */
+/* 占位注释 */
 .nav-me__vip.nav-me__vip--org {
   background: linear-gradient(135deg, #9ec7ff, #3b82f6);
   color: #04182f;
   box-shadow: 0 0 8px rgba(59,130,246,.5);
 }
 
-/* ==== ARC CORE权益与预约 ==== */
+/* 占位注释 */
 
 .ent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ent-card{border:1px solid var(--line-soft);border-radius:12px;padding:16px;background:rgba(255,255,255,.03)}
@@ -3519,7 +3465,7 @@ article#lead {
 .ent-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .ent-used{font-size:12.5px;color:var(--dim);font-family:var(--font-mono)}
 
-/* 预约弹层 */
+/* 占位注释 */
 .bk-layer{position:fixed;inset:0;z-index:1200;background:rgba(2,8,10,.72);display:grid;place-items:center;padding:20px}
 .bk-panel{width:min(560px,100%);max-height:82vh;display:flex;flex-direction:column;
   background:#04191b;border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -3547,7 +3493,7 @@ article#lead {
 }
 
 
-/* ==== 作品集演示标记 ==== */
+/* 占位注释 */
 .demo-flag{
   position:fixed; right:14px; bottom:14px; z-index:2147483000;
   font-family:var(--font-mono,monospace); font-size:10.5px; letter-spacing:.06em;

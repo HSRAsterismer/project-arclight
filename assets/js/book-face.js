@@ -1,5 +1,4 @@
-/* 书封绘制：3D 书的贴图与首屏占位书封共用同一套代码，保证交接时视觉一致
-   外部依赖：无（只用 canvas 2D） */
+/* 占位注释 */
 (function () {
   'use strict';
 
@@ -29,7 +28,7 @@
     g.fillStyle = grd;
     g.fillRect(0, 0, CW, CH);
 
-    /* 编号 + 短线 */
+    /* 占位注释 */
     g.fillStyle = p.glow;
     g.font = '600 34px Poppins, system-ui, sans-serif';
     g.fillText(p.no, 58, 96);
@@ -39,17 +38,17 @@
     g.beginPath(); g.moveTo(58, 124); g.lineTo(170, 124); g.stroke();
     g.globalAlpha = 1;
 
-    /* 中文名 */
+    /* 占位注释 */
     g.fillStyle = '#ffffff';
     g.font = '900 88px "Noto Sans SC", "PingFang SC", sans-serif';
     g.fillText(p.cn, 54, 560);
 
-    /* 英文名 */
+    /* 占位注释 */
     g.fillStyle = p.glow;
     g.font = '600 28px Poppins, sans-serif';
     g.fillText(p.en, 58, 618);
 
-    /* 一句话 */
+    /* 占位注释 */
     g.fillStyle = 'rgba(227,244,244,.82)';
     g.font = '300 26px "Noto Sans SC", sans-serif';
     g.fillText(p.line, 58, 676);

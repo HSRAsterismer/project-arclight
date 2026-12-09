@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>项目详情 · PLATO PLATO | PROJECT ARCLIGHT</title>
-<meta name="description" content="PLATO项目库：一个真实经营场景做了什么、怎么做的、结果如何。">
+<title>示例标识 · 页面占位标题</title>
+<meta name="description" content="中等长度文案占位，用于展示两行以内的排版效果">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
 <main>
   <article class="case">
     <div class="wrap" id="caseInner">
-      <p class="case__empty">正在载入…</p>
+      <p class="case__empty">说明占位</p>
     </div>
   </article>
 </main>
@@ -67,7 +67,7 @@
   if (i < 0) i = 0;
   var c = all[i];
   if (!c) {
-    host.innerHTML = '<p class="case__empty">没有找到这个项目，<a href="build.html" style="color:var(--aqua)">回到PLATO</a></p>';
+    host.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
     return;
   }
 
@@ -76,7 +76,7 @@
   var prev = all[i - 1], next = all[i + 1];
 
   host.innerHTML =
-    '<nav class="case__crumb"><a href="build.html">PLATO PLATO</a> / 项目库 / ' + esc(c.industry) + '</nav>' +
+    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + esc(c.industry) + '</nav>' +
     '<div class="case__head">' +
       '<div>' +
         '<div class="case__no">CASE ' + esc(c.no) + ' · ' + esc(c.industry) + ' · ' + esc(c.topic) + '</div>' +
@@ -88,23 +88,23 @@
         (c.duration ? '<span style="margin-top:8px">' + esc(c.duration) + '</span>' : '') + '</div>' +
     '</div>' +
 
-    '<section class="case__sec"><h2><i>01</i>当时的情况</h2>' +
+    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       (c.background || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</section>' +
 
-    '<section class="case__sec"><h2><i>02</i>我们做了什么</h2>' +
+    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '<ol class="case__list">' + (c.approach || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></section>' +
 
-    '<section class="case__sec"><h2><i>03</i>结果</h2>' +
+    '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '<ul class="case__list case__list--dot">' + (c.result || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></section>' +
 
     '<div class="case__next">' +
-      (prev ? '<a class="btn" href="case.html?id=' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '<a class="btn" href="build.html">← 回到项目库</a>') +
-      '<a class="btn btn--accent" href="contact.html">聊聊你的场景</a>' +
-      (next ? '<a class="btn" href="case.html?id=' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '<a class="btn" href="build.html">全部项目 →</a>') +
+      (prev ? '<a class="btn" href="case.html?id=' + esc(prev.id) + '">← ' + esc(prev.title) + '</a>' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
+      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+      (next ? '<a class="btn" href="case.html?id=' + esc(next.id) + '">' + esc(next.title) + ' →</a>' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
     '</div>';
 
-  document.title = c.title + ' · PLATO PLATO | PROJECT ARCLIGHT';
+  document.title = c.title + ' · METHOD-A METHOD-A | PLACEHOLDER';
 })();
 </script>
-<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+<div class="demo-flag" aria-hidden="true">中等长度文案占位，用于展示两行以内的排版效果</div></body>
 </html>

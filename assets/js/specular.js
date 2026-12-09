@@ -1,9 +1,4 @@
-/* =========================================================================
-   边缘镜面高光 · 原生移植版
-   移植自 React Bits <SpecularButton />（WebGL2 片元着色器在按钮边缘绘制
-   跟随鼠标的镜面高光）。布局模式沿用模板（canvas 覆盖层 + label 包装），
-   视觉配色换成ARC CORE品牌的青 / 松石色系，按钮本体样式仍由 .btn 决定。
-   ========================================================================= */
+/* 占位注释 */
 (function () {
   "use strict";
 
@@ -151,7 +146,7 @@ void main() {
     return null;
   }
 
-  /* -------------------------------------------------- 颜色解析（2D 探针） */
+  /* 占位注释 */
   var probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   var colorCache = new Map();
 
@@ -170,7 +165,7 @@ void main() {
     return rgb;
   }
 
-  /* ------------------------------------------------------------ 共享指针 */
+  /* 占位注释 */
   var pointer = { x: -1e4, y: -1e4, known: false };
 
   window.addEventListener("pointermove", function (e) {
@@ -194,7 +189,7 @@ void main() {
     wake();
   });
 
-  /* ------------------------------------------------------------ 记录集合 */
+  /* 占位注释 */
   var recs = [];
   var raf = 0;
   var last = 0;
@@ -319,7 +314,7 @@ void main() {
   function activate(rec) {
     if (rec.gl || rec.dead) return;
     if (liveCount >= MAX_LIVE) {
-      /* 超过并发上下文预算：退化为无高光的普通按钮 */
+      /* 占位注释 */
       return;
     }
     var gl = rec.canvas.getContext("webgl2", {
@@ -372,7 +367,7 @@ void main() {
     io.observe(rec.el);
   }
 
-  /* ---------------------------------------------------------- 增强一个按钮 */
+  /* 占位注释 */
   function enhance(el) {
     if (el.dataset.spec) return;
     el.dataset.spec = "1";
@@ -432,7 +427,7 @@ void main() {
     for (var i = 0; i < list.length; i++) enhance(list[i]);
   }
 
-  /* 位置/尺寸由脚本按 border-box 精确对齐（兼容 1px 边框） */
+  /* 占位注释 */
   var style = document.createElement("style");
   style.textContent =
     ".btn.has-spec{isolation:isolate}" +
@@ -447,7 +442,7 @@ void main() {
     rec.canvas.style.height = (rec.view.h + PAD * 2) + "px";
   }
 
-  /* 把 layout 挂进 measure 之后执行：包装 measure */
+  /* 占位注释 */
   var baseMeasure = measure;
   measure = function (rec) {
     baseMeasure(rec);

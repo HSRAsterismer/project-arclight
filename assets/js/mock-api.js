@@ -1,4 +1,4 @@
-/* 作品集演示用的本地 Mock API：拦截 /api/*，不连任何后端 */
+/* 占位注释 */
 (function () {
   var REAL = window.fetch.bind(window);
   var DB_KEY = 'arc_demo_users';
@@ -21,13 +21,13 @@
     }));
   }
 
-  /* 演示账号：首次访问自动建好，方便直接登录体验 */
+  /* 占位注释 */
   function seed() {
     var users = readUsers();
     if (!Object.keys(users).length) {
       users['13800000000'] = {
-        id: 1, name: '演示会员', phone: '13800000000', pass: 'demo12345',
-        member: 1, memberUntil: '2027-12-31', verified: 1, company: '示例科技（演示）',
+        id: 1, name: '说明占位', phone: '13800000000', pass: 'demo12345',
+        member: 1, memberUntil: '2027-12-31', verified: 1, company: '短文案占位，展示一行文字',
         avatar: '', seconds: 4260, joined: '2026-09-01', isSub: false
       };
       writeUsers(users);
@@ -77,13 +77,13 @@
 
     if (path === 'register.php') {
       if (body.captcha && lastCaptcha && String(body.captcha).toUpperCase() !== lastCaptcha.code) {
-        return json({ ok: false, msg: '验证码不正确（演示环境请填写图中字符）' }, 400);
+        return json({ ok: false, msg: '中等长度文案占位，用于展示两行以内的排版效果' }, 400);
       }
       var users = readUsers();
-      if (!body.phone || !/^\d{11}$/.test(body.phone)) return json({ ok: false, msg: '请填写 11 位手机号' }, 400);
-      if (users[body.phone]) return json({ ok: false, msg: '该手机号已注册（演示环境）' }, 409);
+      if (!body.phone || !/^\d{11}$/.test(body.phone)) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
+      if (users[body.phone]) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 409);
       var nu = {
-        id: Date.now(), name: String(body.name || '演示用户').slice(0, 20), phone: body.phone,
+        id: Date.now(), name: String(body.name || '要点占位').slice(0, 20), phone: body.phone,
         pass: String(body.pass || ''), member: 0, memberUntil: '', verified: 0, company: '',
         avatar: '', seconds: 0, joined: new Date().toISOString().slice(0, 10)
       };
@@ -96,7 +96,7 @@
     if (path === 'login.php') {
       var us = readUsers();
       var u2 = us[body.phone];
-      if (!u2 || u2.pass !== body.pass) return json({ ok: false, msg: '账号或密码不正确' }, 401);
+      if (!u2 || u2.pass !== body.pass) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 401);
       setSession(u2);
       return json({ ok: true, token: 'demo-token-' + u2.id, user: userPayload(u2) });
     }
@@ -113,7 +113,7 @@
 
     if (path === 'profile.php') {
       var u4 = current();
-      if (!u4) return json({ ok: false, msg: '请先登录' }, 401);
+      if (!u4) return json({ ok: false, msg: '说明占位' }, 401);
       var us4 = readUsers();
       u4.name = String(body.name || u4.name).slice(0, 20);
       if (typeof body.avatar === 'string') u4.avatar = body.avatar;
@@ -125,15 +125,15 @@
 
     if (path === 'password.php') {
       var u5 = current();
-      if (!u5) return json({ ok: false, msg: '请先登录' }, 401);
-      if (u5.pass !== body.old) return json({ ok: false, msg: '旧密码不正确' }, 400);
-      if (String(body.new || '').length < 8) return json({ ok: false, msg: '新密码至少 8 位' }, 400);
+      if (!u5) return json({ ok: false, msg: '短语占位' }, 401);
+      if (u5.pass !== body.old) return json({ ok: false, msg: '说明占位' }, 400);
+      if (String(body.new || '').length < 8) return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
       var us5 = readUsers();
       u5.pass = body.new;
       us5[u5.phone] = u5;
       writeUsers(us5);
       setSession(u5);
-      return json({ ok: true, msg: '密码已更新（演示环境）' });
+      return json({ ok: true, msg: '短文案占位，展示一行文字' });
     }
 
     if (path === 'progress.php') {
@@ -158,14 +158,14 @@
 
     if (path === 'entitlements.php' || path === 'entitlements') {
       var u7 = current();
-      if (!u7) return json({ ok: false, msg: '请先登录' }, 401);
+      if (!u7) return json({ ok: false, msg: '要点占位' }, 401);
       var member = !!u7.member;
       return json({
         ok: true, member: member, until: u7.memberUntil || '',
         items: [
-          { kind: 'checkup', label: 'AI 起航体检', unit: '次', dur: '60 分钟访谈 + 30 分钟会诊', total: 1, used: 0, left: 1 },
-          { kind: 'qa', label: '季度护航答疑会', unit: '次', dur: '90 分钟线上', total: 4, used: 1, left: 3 },
-          { kind: 'training', label: '专属线上内训', unit: '场', dur: '90 分钟线上', total: 1, used: 0, left: 1 }
+          { kind: 'checkup', label: '短文案占位，展示一行文字', unit: '说明占位', dur: '短文案占位，展示一行文字', total: 1, used: 0, left: 1 },
+          { kind: 'qa', label: '短文案占位，展示一行文字', unit: '短语占位', dur: '短文案占位，展示一行文字', total: 4, used: 1, left: 3 },
+          { kind: 'training', label: '短语占位', unit: '说明占位', dur: '短文案占位，展示一行文字', total: 1, used: 0, left: 1 }
         ],
         bookings: []
       });
@@ -176,9 +176,9 @@
     }
 
     if (path === 'slots' || path === 'book' || path === 'book/cancel') {
-      return json({ ok: false, msg: '演示环境未开放预约（原系统可预约）' }, 400);
+      return json({ ok: false, msg: '短文案占位，展示一行文字' }, 400);
     }
 
-    return json({ ok: false, msg: '演示环境未实现该接口：' + path }, 404);
+    return json({ ok: false, msg: '短文案占位，展示一行文字' + path }, 404);
   };
 })();

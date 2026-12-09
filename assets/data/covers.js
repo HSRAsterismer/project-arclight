@@ -1,5 +1,4 @@
-/* 自动生成：封面图本地映射（原本走运行时生图接口，现为本地生成）
-   生成脚本：_automation/generate-local-covers.py，勿手改 */
+/* 占位注释 */
 window.FE_COVERS = {
   "abstract dark technology key visual, near black background, luminous flowing teal and cyan light ribbons sweeping diagonally, turquoise glow trails with bokeh particles, deep blue hints, minimal geometric, subtle film grain, high end conference stage aesthetic, cinematic, no text|landscape_16_9": "assets/img/covers/c00.webp",
   "dark industrial technology visual, near black background, glowing teal data streams over abstract production line, cyan light lines, minimal geometric, film grain, no text|landscape_16_9": "assets/img/covers/c01.webp",
@@ -20,7 +19,7 @@ window.FE_COVERS = {
   "dark financial technology visual, near black, glowing cyan candlestick chart rising into light, turquoise glow, minimal editorial, film grain, no text|landscape_4_3": "assets/img/covers/c16.webp",
 };
 
-/* 取本地封面；无映射时返回即时 SVG 渐变，永不访问网络 */
+/* 占位注释 */
 window.feCover = function (url) {
   if (!url) return '';
   var m = /text_to_image\?[^#]*prompt=([^&]*)/.exec(url);

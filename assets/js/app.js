@@ -1,21 +1,12 @@
-/* =========================================================================
-   PROJECT ARCLIGHT — 交互层 v3
-   · 主站 = PROJECT ARCLIGHT；ARC CORE子站 = 旗舰会员产品（关于ARC CORE / 课程系列 / 会员中心）。
-   · 账号体系：门户账号 = ARC CORE账号，手机号注册；企业认证后获得子账号席位。
-   · 数据装载：全站内容来自 assets/data/site.js
-   · 真实上线时，把 DATA 的赋值换成后端返回即可：
-       const DATA = await fetch('/api/content').then(r => r.json());
-     下方所有渲染逻辑无需改动。
-   ========================================================================= */
+/* 占位注释 */
 (function () {
   "use strict";
 
-  var DATA = window.ARCLIGHT || { meta: {}, series: [], benefits: [], services: [] };
+  var DATA = window.PLACEHOLDER || { meta: {}, series: [], benefits: [], services: [] };
 
-  /* ------------------------------------------------------------ 工具 */
+  /* 占位注释 */
   var U = {
-    /* 封面走本地文件（assets/data/covers.js 提供映射）；
-       无映射时退回本地 SVG 渐变，绝不访问外部生图接口 */
+    /* 占位注释 */
     img: function (prompt, size) {
       var url = "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=" +
         encodeURIComponent(prompt) + "&image_size=" + (size || "landscape_16_9");
@@ -48,31 +39,29 @@
     org: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8.5 4v16M3.5 9.5h5M3.5 14.5h5"/></svg>'
   };
 
-  /* ---------------------------------------------- 登录态（服务端会话）
-     接口在 /api/ 下：register / login / logout / me / progress。
-     预览环境没有 PHP 时自动降级为「只读」，不会误报已登录。 */
+  /* 占位注释 */
   var KEY = { user: "fe_user", acct: "fe_accounts", prog: "fe_progress" };
   var PHONE_RE = /^1[3-9]\d{9}$/;
 
-  /* 未开通会员的试看秒数（180 = 3 分钟） */
+  /* 占位注释 */
   var PREVIEW_SECONDS = 180;
 
-  /* 当前图形验证码的 id（提交注册时一起发给后端） */
+  /* 占位注释 */
   var A_CAPTCHA_ID = '';
 
   function readJSON(k, def) {
     try { return JSON.parse(localStorage.getItem(k) || def); } catch (e) { return JSON.parse(def); }
   }
 
-  /* 接口地址：默认同源 /api；后端在别处时由 site.js 的 apiBase 指定 */
-  var API_BASE = (window.ARCLIGHT && window.ARCLIGHT.apiBase) || "/api";
+  /* 占位注释 */
+  var API_BASE = (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) || "/api";
   var AState = { user: null, progress: {}, ready: null, online: null, demo: false };
 
-  /* 内测演示模式：只在没有后端的预览站启用，数据仅存本机 */
+  /* 占位注释 */
   var DEMO_KEY = "fe_demo_users";
   function demoHost() {
-    /* 配置了真实接口地址时，永远不进入演示模式 */
-    if (window.ARCLIGHT && window.ARCLIGHT.apiBase) return false;
+    /* 占位注释 */
+    if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) return false;
     if (/traesite\.cn$/.test(location.hostname)) return true;
     if (/[?&]demo=1/.test(location.search)) { try { localStorage.setItem("fe_demo_mode", "1"); } catch (e) {} return true; }
     try { return localStorage.getItem("fe_demo_mode") === "1"; } catch (e) { return false; }
@@ -90,7 +79,7 @@
       credentials: "include",
       headers: {}
     };
-    /* 跨站场景下 Cookie 会被浏览器拦，改用它 */
+    /* 占位注释 */
     var tk = null;
     try { tk = localStorage.getItem("fe_token"); } catch (e) {}
     if (tk) opt.headers["Authorization"] = "Bearer " + tk;
@@ -99,7 +88,7 @@
       opt.headers["Content-Type"] = "application/json";
     }
 
-    /* 隧道可能很慢或已断开，超过 3 秒就当作不可用，避免页面卡住 */
+    /* 占位注释 */
     if (window.AbortController) {
       var ac = new AbortController();
       opt.signal = ac.signal;
@@ -111,7 +100,7 @@
         var j = null;
         try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
         if (!r.ok || !j || j.ok !== true) {
-          var msg = (j && j.msg) || ("服务暂不可用（" + r.status + "）");
+          var msg = (j && j.msg) || ("短文案占位，展示一行文字" + r.status + "）");
           var err = new Error(msg);
           err.status = r.status;
           throw err;
@@ -119,16 +108,16 @@
         return j;
       });
     }, function () {
-      var e2 = new Error("网络异常，请稍后重试");
+      var e2 = new Error("短文案占位，展示一行文字");
       e2.offline = true;
       throw e2;
     });
   }
 
-  /* 企业认证 / 子账号：后端尚未接入，先存本地覆盖层，保证界面可用 */
+  /* 占位注释 */
   function orgOverlay() { return readJSON("fe_org", "{}") || {}; }
   function mergeOrg(u) {
-    /* 企业认证 / 子账号已改为服务端为准，本地旧缓存不再参与，并顺手清掉 */
+    /* 占位注释 */
     try { localStorage.removeItem('fe_org'); } catch (e) {}
     return u;
   }
@@ -140,7 +129,7 @@
   }
 
   var Auth = {
-    /* 页面启动先 await 这个，再渲染 */
+    /* 占位注释 */
     ready: function () {
       if (!AState.ready) AState.ready = Auth._boot();
       return AState.ready;
@@ -148,7 +137,7 @@
     _boot: function () {
       var once = function () { return apiCall("/me.php"); };
       return once().catch(function () {
-        /* 隧道偶发超时：等 600ms 再试一次 */
+        /* 占位注释 */
         return new Promise(function (r) { setTimeout(r, 600); }).then(once);
       }).then(function (j) {
         AState.online = true;
@@ -162,9 +151,8 @@
       }).catch(function () {
         AState.progress = {};
 
-        /* 配了 apiBase 说明后端确实存在，只是这次没连上；
-           不能因此把站点判成"无后端"，否则用户点注册会被直接拦住 */
-        if (window.ARCLIGHT && window.ARCLIGHT.apiBase) {
+        /* 占位注释 */
+        if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) {
           AState.online = true;
           AState.user = null;
           return;
@@ -182,16 +170,16 @@
     demo: function () { return AState.demo; },
     _state: function () { return AState; },
     online: function () {
-      /* 配了接口地址就说明后端存在，不因为会话探测还没返回就判成无后端 */
-      if (window.ARCLIGHT && window.ARCLIGHT.apiBase) return true;
+      /* 占位注释 */
+      if (window.PLACEHOLDER && window.PLACEHOLDER.apiBase) return true;
       return AState.online;
     },
-    /* 会话是否还在探测中（用于显示骨架屏） */
+    /* 占位注释 */
     pending: function () { return AState.online === null; },
 
     user: function () {
       if (AState.user) return AState.user;
-      /* 会话还没回来时，先用上次登录的快照，避免每页都闪一下「未登录」 */
+      /* 占位注释 */
       if (AState.online === null) {
         try {
           var c = localStorage.getItem("fe_user_cache");
@@ -208,7 +196,7 @@
       if (AState.demo) {
         var list = demoUsers();
         if (list.some(function (x) { return x.phone === phone; })) {
-          return Promise.reject(new Error("该手机号已注册，请直接登录"));
+          return Promise.reject(new Error("短文案占位，展示一行文字"));
         }
         var u = { id: Date.now(), name: name, phone: phone, member: true,
                   verified: false, company: "", joined: new Date().toISOString().slice(0, 10) };
@@ -231,7 +219,7 @@
     login: function (phone, pass) {
       if (AState.demo) {
         var u0 = demoUsers().filter(function (x) { return x.phone === phone; })[0];
-        if (!u0) return Promise.reject(new Error("该手机号未注册，请先注册"));
+        if (!u0) return Promise.reject(new Error("短文案占位，展示一行文字"));
         demoSet(u0);
         AState.user = mergeOrg(u0);
         return Promise.resolve({ ok: true });
@@ -247,7 +235,7 @@
     },
 
     logout: function () {
-      /* 先把本地状态清掉，界面立刻变；接口在后台发，不等网络 */
+      /* 占位注释 */
       var wasDemo = AState.demo;
       AState.user = null;
       AState.progress = {};
@@ -268,7 +256,7 @@
 
     certify: function (company, code) {
       var u = AState.user;
-      if (!u) return { ok: false, msg: "请先登录" };
+      if (!u) return { ok: false, msg: "短语占位" };
       u.company = company;
       u.creditCode = code;
       u.verified = true;
@@ -279,12 +267,12 @@
 
     addSub: function (name, phone, dept) {
       var u = AState.user;
-      if (!u) return { ok: false, msg: "请先登录" };
-      if (!u.verified) return { ok: false, msg: "请先完成企业认证" };
+      if (!u) return { ok: false, msg: "要点占位" };
+      if (!u.verified) return { ok: false, msg: "短文案占位，展示一行文字" };
       var seats = (DATA.enterprise && DATA.enterprise.seats) || 10;
       u.subs = u.subs || [];
-      if (u.subs.length >= seats) return { ok: false, msg: "子账号席位已用完（" + seats + " 个）" };
-      if (u.subs.some(function (s) { return s.phone === phone; })) return { ok: false, msg: "该手机号已在子账号列表中" };
+      if (u.subs.length >= seats) return { ok: false, msg: "短文案占位，展示一行文字" + seats + "短语占位" };
+      if (u.subs.some(function (s) { return s.phone === phone; })) return { ok: false, msg: "短文案占位，展示一行文字" };
       u.subs.push({ name: name, phone: phone, dept: dept || "", addedAt: new Date().toISOString().slice(0, 10) });
       saveOrg(u);
       return { ok: true };
@@ -298,8 +286,8 @@
 
     progress: function () { return AState.progress; },
 
-    /* 最近一次打开的课时（本地记录，用于个人中心「最近学习」） */
-    /* 修改昵称 / 头像 */
+    /* 占位注释 */
+    /* 占位注释 */
     updateProfile: function (name, avatar) {
       return apiCall('/profile.php', 'POST', { name: name, avatar: avatar || '' })
         .then(function (j) {
@@ -309,14 +297,14 @@
         });
     },
 
-    /* 服务端返回最新用户后，刷新内存与缓存（企业认证、子账号等） */
+    /* 占位注释 */
     mergeUser: function (u) {
       if (!u) return;
       AState.user = mergeOrg(u);
       try { localStorage.setItem('fe_user_cache', JSON.stringify(u)); } catch (e) {}
     },
 
-    /* 上报观看时长（秒），后端累加 */
+    /* 占位注释 */
     addWatch: function (seconds) {
       if (!AState.user) return Promise.resolve();
       return apiCall('/watch.php', 'POST', { seconds: seconds }).then(function (j) {
@@ -343,7 +331,7 @@
   };
 
 
-  /* 把选择的图片压到指定边长，输出 JPEG dataURL */
+  /* 占位注释 */
   function compressImage(file, maxSide, cb) {
     var reader = new FileReader();
     reader.onload = function () {
@@ -364,15 +352,15 @@
     reader.readAsDataURL(file);
   }
 
-  /* 头像上传成功后刷新个人页各处 */
+  /* 占位注释 */
   document.addEventListener('me:refresh', function () {
     if (pageKey() === 'member') memberHeroRerender();
   });
 
-  /* 账户页重绘 */
+  /* 占位注释 */
   function accountRerender() {
     if (pageKey() !== "account") return;
-    /* 未登录直接挡回登录页 */
+    /* 占位注释 */
     if (!Auth.user()) { location.replace("login.html"); return; }
     ["accountPanel", "memberBenefits", "orgPanel"].forEach(function (k) {
       var el = U.q('[data-render="' + k + '"]');
@@ -382,7 +370,7 @@
     U.qa(".reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* 个人页整体重绘 */
+  /* 占位注释 */
   function memberHeroRerender() {
     if (pageKey() !== "member") return;
     ["memberHero", "memberStats", "memberContinue", "progressBar", "memberLearning", "memberBenefits", "memberRights", "accountPanel"].forEach(function (k) {
@@ -390,11 +378,11 @@
       var f = R[k];
       if (el && f) { try { f(el); } catch (e) {} }
     });
-    /* 重绘会生成新的 .reveal 节点，不补 is-in 就会一直透明 */
+    /* 占位注释 */
     U.qa(".reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* 计时上报：每 20 秒把「实际播放秒数」记到账号上（每次重新取 video，避免元素被替换后失效） */
+  /* 占位注释 */
   function bindWatchTimer(el) {
     if (el.dataset.watchBound === '1') return;
     el.dataset.watchBound = '1';
@@ -425,17 +413,17 @@
     });
   }
 
-  /* 向后端要一个带签名的临时地址（2 小时 / 试看 10 分钟） */
+  /* 占位注释 */
   function loadSignedVideo(el, lessonId, wantPreview) {
     var v = el.querySelector('video');
     if (!v) return;
 
     apiCall('/video?lesson=' + encodeURIComponent(lessonId)).then(function (j) {
-      if (!j || !j.url) throw new Error('未取到地址');
-      /* 元素可能已被重新渲染，重新取一次 */
+      if (!j || !j.url) throw new Error('短语占位');
+      /* 占位注释 */
       var cur = el.querySelector('video');
       if (!cur) return;
-      /* 直接挂上 src（仍保持 preload=none，不会提前下载），点击原生播放即可 */
+      /* 占位注释 */
       cur.setAttribute('src', j.url);
       cur.removeAttribute('data-src');
       if (j.preview > 0 && wantPreview) {
@@ -449,16 +437,16 @@
       if (lock) return;
       el.innerHTML =
         '<div class="player__lock">' + ICONS.lock +
-          '<h3 class="h-md" style="margin-top:14px">' + (err && err.status === 401 ? '请先登录' : '视频暂时无法播放') + '</h3>' +
+          '<h3 class="h-md" style="margin-top:14px">' + (err && err.status === 401 ? '说明占位' : '短文案占位，展示一行文字') + '</h3>' +
           '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">' +
-            (err && err.status === 401 ? '登录后未开通会员可试看前 3 分钟。' : '请稍后刷新重试，或联系我们。') +
+            (err && err.status === 401 ? '短文案占位，展示一行文字' : '短文案占位，展示一行文字') +
           '</p>' +
-          '<a class="btn btn--accent btn--lg" href="login.html">登录 / 注册</a>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '</div>';
     });
   }
 
-  /* 试看：到点暂停，且不允许拖过试看时长（监听挂容器上，video 被替换也不失效） */
+  /* 占位注释 */
   function bindPreview(el, limit) {
     if (el.dataset.previewBound === '1') return;
     el.dataset.previewBound = '1';
@@ -479,7 +467,7 @@
       }, true);
     });
 
-    /* 兜底轮询：拖到 200 秒这类跳变也能拦住 */
+    /* 占位注释 */
     var timer = setInterval(function () {
       var v = el.querySelector('video');
       if (!v) return;
@@ -496,7 +484,7 @@
     setTimeout(function () { t.classList.remove("is-on"); setTimeout(function () { t.remove(); }, 340); }, 2200);
   }
 
-  /* ------------------------------------------------------------ 课程工具 */
+  /* 占位注释 */
   function allLessons() {
     var out = [];
     (DATA.series || []).forEach(function (s) { (s.lessons || []).forEach(function (l) { out.push({ s: s, l: l }); }); });
@@ -506,14 +494,14 @@
   function findSeries(id) { return (DATA.series || []).filter(function (s) { return s.id === id; })[0]; }
   function mainSeries() { return (DATA.series || [])[0]; }
 
-  /* 子账号学习进度（演示：按手机号生成稳定进度，真实环境来自后端） */
+  /* 占位注释 */
   function seedOf(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
   function doneCountOf(sub) {
     var total = lessonTotal() || 16;
     return seedOf(sub.phone || sub.name || "x") % (total + 1);
   }
 
-  /* ------------------------------------------------------------ 导航 */
+  /* 占位注释 */
   var ARC_PAGES = ["arclight", "courses", "member", "account"];
   function pageKey() { return (document.body.dataset.page || "").split("-")[0]; }
   function activeMain(page) {
@@ -522,7 +510,7 @@
     return page;
   }
 
-  /* 首页用的是静态导航（不走 renderNav），这里单独同步登录态 */
+  /* 占位注释 */
   function syncStaticNav() {
     var a = document.querySelector('.nav .nav-login');
     if (!a) return;
@@ -530,8 +518,8 @@
     var ORIGIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
     if (u) {
       a.setAttribute('href', 'member.html');
-      a.setAttribute('aria-label', '会员中心');
-      a.setAttribute('title', u.name || '会员中心');
+      a.setAttribute('aria-label', '说明占位');
+      a.setAttribute('title', u.name || '短语占位');
       a.classList.add('is-in');
       var face = a.querySelector('.nav-login__face');
       if (!face) {
@@ -545,29 +533,29 @@
       }
     } else {
       a.setAttribute('href', 'login.html');
-      a.setAttribute('aria-label', '登录 / 会员中心');
-      a.setAttribute('title', '登录 / 会员中心');
+      a.setAttribute('aria-label', '短文案占位，展示一行文字');
+      a.setAttribute('title', '短文案占位，展示一行文字');
       a.classList.remove('is-in');
       if (!a.querySelector('svg')) a.innerHTML = ORIGIN_SVG;
     }
   }
 
-  /* 导航右上角账号区：未登录→登录入口；已登录→头像 + 下拉面板 */
+  /* 占位注释 */
 
-  /* 「预约一次进场」：会员 → 权益预约；非会员 → ARC CORE页 */
+  /* 占位注释 */
   function bindBookCta() {
     var u = Auth.user();
     var isMember = !!(u && u.member);
     var href = isMember ? 'account.html#rights' : 'arclight.html';
     U.qa('[data-book-cta]').forEach(function (a) {
       a.setAttribute('href', href);
-      if (isMember) a.setAttribute('title', '查看并预约你的ARC CORE权益');
+      if (isMember) a.setAttribute('title', '短文案占位，展示一行文字');
     });
   }
 
   function navAccount(u) {
     if (!u) {
-      return '<a class="nav__acct nav__acct--login" href="login.html" aria-label="登录 / 会员中心" title="登录 / 会员中心">' + ICONS.user + '</a>';
+      return '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + ICONS.user + '</a>';
     }
 
     var isMember = !!(u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
@@ -577,36 +565,36 @@
     var pct = total ? Math.round(done / total * 100) : 0;
 
     var mins = Math.round((Number(u.seconds) || 0) / 60);
-    var timeText = mins >= 60 ? (Math.floor(mins / 60) + " 小时 " + (mins % 60) + " 分") : (mins + " 分钟");
+    var timeText = mins >= 60 ? (Math.floor(mins / 60) + "要点占位" + (mins % 60) + "要点占位") : (mins + "说明占位");
 
     var face = u.avatar
       ? '<img class="nav-me__img" src="' + U.esc(u.avatar) + '" alt="">'
       : '<span class="nav-me__txt">' + U.esc((u.name || "U").slice(0, 1)) + '</span>';
 
     return '<div class="nav-me nav__acct--me" data-me>' +
-      '<a class="nav-me__btn' + (isMember ? " is-member" : "") + '" href="member.html" aria-label="我的" title="进入个人中心">' +
+      '<a class="nav-me__btn' + (isMember ? " is-member" : "") + '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         face +
       '</a>' +
       '<div class="nav-me__panel" role="menu">' +
         '<div class="nav-me__head">' +
           '<span class="nav-me__avatar">' + face + '</span>' +
           '<div class="nav-me__id">' +
-            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '企业已认证' : 'ARC CORE') + '">V</i>' : '') + '</b>' +
-            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "ARC CORE" : "普通用户") + '</span>' +
+            '<b class="nav-me__name">' + U.esc(u.name) + (isMember ? '<i class="nav-me__vip' + (u.verified ? ' nav-me__vip--org' : '') + '" title="' + (u.verified ? '说明占位' : 'PRODUCT-A') + '">V</i>' : '') + '</b>' +
+            '<span class="nav-me__badge' + (isMember ? " is-on" : "") + '">' + (isMember ? "PRODUCT-A" : "说明占位") + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="nav-me__data">' +
-          '<div><b>' + done + '/' + total + '</b><span>已学课时</span></div>' +
-          '<div><b>' + pct + '%</b><span>完成度</span></div>' +
-          '<div><b>' + U.esc(timeText) + '</b><span>累计时长</span></div>' +
+          '<div><b>' + done + '/' + total + '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<div><b>' + pct + '中等长度文案占位，用于展示两行以内的排版效果' +
+          '<div><b>' + U.esc(timeText) + '中等长度文案占位，用于展示两行以内的排版效果' +
         '</div>' +
         '<div class="nav-me__links">' +
-          '<a role="menuitem" href="member.html">我的课程</a>' +
-          '<a role="menuitem" href="account.html">账户设置</a>' +
-          '<a role="menuitem" href="account.html#org">企业认证</a>' +
-          '<a role="menuitem" href="courses.html">去上课</a>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '</div>' +
-        '<button class="nav-me__out" type="button" data-logout>退出登录</button>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '</div>' +
     '</div>';
   }
@@ -623,7 +611,7 @@
       if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     }
 
-    /* 头像本身是链接：点击进入个人中心；面板由悬停展开 */
+    /* 占位注释 */
     if (btn && btn.tagName === 'BUTTON') {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -631,7 +619,7 @@
       });
     }
 
-    /* 桌面端悬停展开 */
+    /* 占位注释 */
     var hoverTimer = null;
     me.addEventListener('mouseenter', function () {
       if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
@@ -651,7 +639,7 @@
 
     var out = U.q('[data-logout]', me);
     if (out) out.addEventListener('click', function () {
-      Auth.logout();               /* 内部已 keepalive 通知服务端 */
+      Auth.logout();               /* 占位注释 */
       location.replace('index.html');
     });
   }
@@ -659,7 +647,7 @@
   function renderNav() {
     var host = U.q("#nav"); if (!host) return;
     var page = pageKey();
-    /* ARC CORE子站是独立网站：不渲染主站导航，只保留ARC CORE自己的顶栏 */
+    /* 占位注释 */
     if (ARC_PAGES.indexOf(page) >= 0) { host.remove(); return; }
     var cur = activeMain(page);
     var u = Auth.user();
@@ -670,9 +658,9 @@
       '<div class="wrap nav__in">' +
         '<a class="nav__brand" href="index.html">' +
           '<i class="logo-mark" aria-hidden="true"></i>' +
-          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PROJECT ARCLIGHT") + '</b></span>' +
+          '<span class="nav__brand-t"><b>' + U.esc(m.company || "PLACEHOLDER") + '</b></span>' +
         '</a>' +
-        '<span class="nav-slogan">Make every decision <strong>stand.</strong></span>' +
+        '<span class="nav-slogan">Placeholder <strong>tagline.</strong></span>' +
         '<nav class="nav__links">' +
           (DATA.nav || []).map(function (n) {
             var drop = (DATA.navDropdowns || {})[n.key];
@@ -707,8 +695,8 @@
         '</nav>' +
         '<div class="nav__right">' +
           navAccount(u) +
-          '<a class="btn btn--accent" href="arclight.html">了解ARC CORE</a>' +
-          '<button class="nav__toggle" type="button" aria-label="打开菜单" aria-expanded="false">' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
             '<span class="nav__toggle-open">' + ICONS.menu + '</span>' +
             '<span class="nav__toggle-close">' + ICONS.close + '</span>' +
           '</button>' +
@@ -726,8 +714,8 @@
         (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
           return '<a class="nav__sheet-link' + (n.key === page ? " is-active" : "") + '" href="' + n.href + '"><i>A' + (i + 1) + '</i>' + U.esc(n.label) + '</a>';
         }).join("") +
-        '<a class="nav__sheet-link" href="' + (u ? "member.html" : "login.html") + '"><i>' + (u ? "08" : "08") + '</i>' + (u ? "会员中心" : "登录 / 注册") + '</a>' +
-        '<a class="btn btn--accent btn--block btn--lg" href="arclight.html" style="margin-top:18px">了解ARC CORE</a>' +
+        '<a class="nav__sheet-link" href="' + (u ? "member.html" : "login.html") + '"><i>' + (u ? "08" : "08") + '</i>' + (u ? "短语占位" : "短文案占位，展示一行文字") + '</a>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '</div></div>';
 
     bindNavAccount(host);
@@ -742,7 +730,7 @@
     onScroll();
   }
 
-  /* ARC CORE子站二级导航 */
+  /* 占位注释 */
   function renderSubnav() {
     var host = U.q("#subnav"); if (!host) return;
     var page = pageKey();
@@ -754,59 +742,59 @@
       '<div class="wrap subnav__in">' +
         '<a class="subnav__brand" href="arclight.html">' +
           '<img class="arclight-mark" src="assets/img/arclight-mark.svg?v=20261119e" alt="" aria-hidden="true">' +
-          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "ARC CORE") + '</b><span>' + U.esc(m.brand || "ARCLIGHT") + '</span></div>' +
+          '<div class="subnav__brand-t"><b>' + U.esc(m.brandCN || "PRODUCT-A") + '</b><span>' + U.esc(m.brand || "PLACEHOLDER") + '</span></div>' +
         '</a>' +
-        '<span class="nav-slogan subnav-slogan">Make every decision <strong>stand.</strong></span>' +
+        '<span class="nav-slogan subnav-slogan">Placeholder <strong>tagline.</strong></span>' +
         '<span class="subnav__credit">' + U.esc(m.productCredit || "") + '</span>' +
-        /* 「会员中心」只由右侧账号入口承担，避免同一条栏里出现两次 */
+        /* 占位注释 */
         (DATA.arclightNav || []).filter(function (n) { return n.key !== "member"; }).map(function (n, i) {
           return '<a class="subnav__link' + (n.key === page ? " is-active" : "") + '" href="' + n.href + '"><i>A' + String(i + 1).padStart(2, "0") + '</i>' + U.esc(n.label) + '</a>';
         }).join("") +
         '<div class="subnav__right">' +
           '<a class="subnav__back" href="index.html">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6.5 5.5 12 11 17.5"/></svg>' +
-            '<span>PROJECT ARCLIGHT</span></a>' +
+            '<span>PLACEHOLDER</span></a>' +
           (Auth.user()
             ? navAccount(Auth.user())
             : '<a class="subnav__acct" href="login.html">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>' +
-                '<span>登录</span></a>') +
-          (Auth.user() ? '' : '<a class="btn btn--accent" href="register.html">加入ARC CORE</a>') +
+                '中等长度文案占位，用于展示两行以内的排版效果') +
+          (Auth.user() ? '' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
         '</div>' +
       '</div>';
 
     bindNavAccount(host);
   }
 
-  /* ------------------------------------------------------------ 页脚 */
+  /* 占位注释 */
   function renderFoot() {
     var host = U.q("#foot"); if (!host) return;
     var m = DATA.meta || {};
     host.className = "foot";
     host.innerHTML =
       '<div class="wrap">' +
-        '<div class="foot__mark">' + U.esc(m.company || "PROJECT ARCLIGHT") + '</div>' +
+        '<div class="foot__mark">' + U.esc(m.company || "PLACEHOLDER") + '</div>' +
         '<div class="foot__grid">' +
-          '<div><h5>导航</h5>' +
+          '短文案占位，展示一行文字' +
             (DATA.nav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
           '</div>' +
-          '<div><h5>ARC CORE</h5>' +
+          '<div><h5>PRODUCT-A</h5>' +
             (DATA.arclightNav || []).map(function (n) { return '<a href="' + n.href + '">' + U.esc(n.label) + '</a>'; }).join("") +
-            '<a href="register.html">加入ARC CORE</a>' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
           '</div>' +
-          '<div><h5>开始</h5>' +
-            '<a href="product.html">平台与交付</a>' +
-            '<a href="arclight.html">了解ARC CORE</a>' +
-            '<a href="login.html">登录</a>' +
-            '<a href="register.html">注册</a>' +
-            '<a href="blog.html">NEWS · 本周涌现</a>' +
-            '<a href="contact.html">联系我们</a>' +
+          '短文案占位，展示一行文字' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
+            '中等长度文案占位，用于展示两行以内的排版效果' +
           '</div>' +
         '</div>' +
         '<div class="foot__bar">' +
           '<span>© ' + new Date().getFullYear() + ' ' + U.esc(m.company || "") + ' · ' + U.esc(m.companyLatin || "") + '</span>' +
-          '<span>' + U.esc(m.company || "PROJECT ARCLIGHT") + ' / ' + U.esc(m.slogan || "") + '</span>' +
+          '<span>' + U.esc(m.company || "PLACEHOLDER") + ' / ' + U.esc(m.slogan || "") + '</span>' +
         '</div>' +
         '<div class="foot__legal">' +
           (DATA.legal && DATA.legal.icp
@@ -815,8 +803,8 @@
           (DATA.legal && DATA.legal.police
             ? '<a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener nofollow">' + U.esc(DATA.legal.police) + '</a>'
             : '') +
-          '<a href="privacy.html">隐私政策</a>' +
-          '<a href="privacy.html#terms">服务条款</a>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' +
+          '中等长度文案占位，用于展示两行以内的排版效果' +
         '</div>' +
       '</div>';
   }
@@ -834,7 +822,7 @@
       '</ul>' + (block.note ? '<p class="muted" style="margin-top:14px;font-size:13.5px">' + U.esc(block.note) + '</p>' : "") + '</div>';
   }
 
-  /* 课程视频：点击播放时才拉源。首屏只请求本地封面，不碰外站视频 */
+  /* 占位注释 */
 document.addEventListener('click', function (e) {
   var t = e.target;
   var v = t && t.closest ? t.closest('video[data-src]') : null;
@@ -847,7 +835,7 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
-/* ------------------------------------------------------------ 渲染器表 */
+/* 占位注释 */
   var R = {
     heroBg: function (el) {
       el.innerHTML = '<img src="' + U.img(DATA.hero.coverPrompt, DATA.hero.coverSize) + '" alt="" fetchpriority="high">';
@@ -891,7 +879,7 @@ document.addEventListener('click', function (e) {
           '<div class="rowitem__no">' + U.esc(s.no) + '</div></div>' +
           '<h3 class="rowitem__t">' + U.esc(s.t) + '</h3>' +
           '<p class="rowitem__d">' + U.esc(s.d) + '</p>' +
-          '<div class="rowitem__meta">能力</div>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' +
         '</a>';
       }).join("");
     },
@@ -903,18 +891,18 @@ document.addEventListener('click', function (e) {
           '<div><div class="rowitem__no">' + U.esc(f.no) + '</div></div>' +
           '<h3 class="rowitem__t">' + U.esc(f.t) + '</h3>' +
           '<p class="rowitem__d">' + U.esc(f.d) + '</p>' +
-          '<div class="rowitem__meta">步骤 ' + U.esc(f.no) + '</div>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(f.no) + '</div>' +
         '</article>';
       }).join("");
     },
 
-    /* 首页 · 精品案例 */
+    /* 占位注释 */
     cases: function (el) {
       el.className = "reveal reveal--zoom";
       el.innerHTML =
         '<div class="fan">' +
           (DATA.cases || []).map(function (c, i, arr) {
-            var k = i - (arr.length - 1) / 2;      /* 距中心的带符号偏移 */
+            var k = i - (arr.length - 1) / 2;      /* 占位注释 */
             var m1 = (c.metrics || [])[0] || { k: "", v: "" };
             return '<a class="fan__card' + (k === 0 ? " is-center" : "") + '" href="product.html" style="' +
                 '--tx:calc(var(--fanc) * ' + (k * 0.52).toFixed(3) + ');' +
@@ -933,10 +921,10 @@ document.addEventListener('click', function (e) {
             '</a>';
           }).join("") +
         '</div>' +
-        '<p class="fan__hint">悬停查看 · 移开复位</p>';
+        '中等长度文案占位，用于展示两行以内的排版效果';
     },
 
-    /* 品牌故事 · 时间线 */
+    /* 占位注释 */
     brandStory: function (el) {
       el.className = "timeline";
       el.innerHTML = (DATA.brandStory || []).map(function (s) {
@@ -948,7 +936,7 @@ document.addEventListener('click', function (e) {
       }).join("");
     },
 
-    /* BLOG · 本周涌现 大事件（杂志长文：头条 + 单栏条目） */
+    /* 占位注释 */
     blogEvents: function (el) {
       var list = (DATA.blog && DATA.blog.events) || [];
       if (!list.length) { el.innerHTML = ""; return; }
@@ -957,7 +945,7 @@ document.addEventListener('click', function (e) {
       el.innerHTML =
         '<article class="story story--lead reveal">' +
           '<div class="story__body">' +
-            '<span class="story__chap">本周头条 · ' + U.esc(lead.tag) + '</span>' +
+            '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(lead.tag) + '</span>' +
             '<h3 class="story__t">' + U.esc(lead.title) + '</h3>' +
             '<div class="story__meta"><span>' + U.md(lead.date) + '</span><span>' + U.esc(lead.source) + '</span></div>' +
             '<p class="story__p story__p--drop">' + U.esc(lead.summary) + '</p>' +
@@ -987,7 +975,7 @@ document.addEventListener('click', function (e) {
         '</div>';
     },
 
-    /* BLOG · 最新潮的 AI 项目（索引式长条） */
+    /* 占位注释 */
     blogProjects: function (el) {
       var list = (DATA.blog && DATA.blog.projects) || [];
       el.className = "plist";
@@ -1002,12 +990,12 @@ document.addEventListener('click', function (e) {
             '<p class="prow__d">' + U.esc(p.summary) + '</p>' +
           '</div>' +
           '<div class="prow__cov"><img src="' + U.img(p.prompt || DATA.hero.coverPrompt, "landscape_16_9") + '" alt="" loading="lazy"></div>' +
-          '<span class="prow__go">去看看 →</span>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' +
         '</a>';
       }).join("");
     },
 
-    /* 联系我们 */
+    /* 占位注释 */
     contactChannels: function (el) {
       el.className = "cchan";
       el.innerHTML = ((DATA.contact && DATA.contact.channels) || []).map(function (c) {
@@ -1026,7 +1014,7 @@ document.addEventListener('click', function (e) {
       }).join("");
     },
 
-    /* 企业认证 */
+    /* 占位注释 */
     enterpriseSteps: function (el) {
       el.className = "steps";
       el.innerHTML = ((DATA.enterprise && DATA.enterprise.steps) || []).map(function (s) {
@@ -1054,7 +1042,7 @@ document.addEventListener('click', function (e) {
       el.innerHTML = h;
     },
 
-    /* 课程系列（唯一系列） */
+    /* 占位注释 */
     series: function (el) {
       el.className = "crows";
       el.innerHTML = (DATA.series || []).map(function (s) {
@@ -1067,7 +1055,7 @@ document.addEventListener('click', function (e) {
             '<p class="crow__d">' + U.esc(s.desc) + '</p>' +
             '<div class="crow__tags">' + (s.tags || []).map(function (t) { return '<span class="tag">' + U.esc(t) + '</span>'; }).join("") + '<span class="tag">' + U.esc(s.level) + '</span></div>' +
           '</div>' +
-          '<div><div class="crow__cap">更新 · ' + U.md(s.updatedAt) + '</div><div class="crow__cap" style="color:var(--cyan)">' + s.lessons.length + ' 节</div></div>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' + U.md(s.updatedAt) + '</div><div class="crow__cap" style="color:var(--cyan)">' + s.lessons.length + '短文案占位，展示一行文字' +
           '<div class="crow__arrow">' + ICONS.arrow + '</div>' +
         '</a>';
       }).join("");
@@ -1080,14 +1068,14 @@ document.addEventListener('click', function (e) {
       el.innerHTML = items.map(function (l) {
         return '<a class="lcard" href="courses.html?lesson=' + l.id + '">' +
           '<div class="lcard__cov">' +
-            (l.free ? '<span class="badge-free lcard__badge">免费试看</span>' : '<span class="tag lcard__badge" style="background:rgba(0,4,7,.7)">会员</span>') +
+            (l.free ? '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
             '<img src="' + serCover(s) + '" alt="" loading="lazy">' +
             '<span class="lcard__play">' + ICONS.play + '</span>' +
           '</div>' +
           '<div class="lcard__body">' +
             '<div class="lcard__sub">' + U.esc(l.module || s.sub) + '</div>' +
             '<h3 class="lcard__t">' + U.esc(l.title) + '</h3>' +
-            '<div class="lcard__foot"><span class="crow__cap">更新 · ' + U.md(l.updatedAt || s.updatedAt) + '</span><span class="crow__cap">' + U.esc(l.duration) + '</span></div>' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.md(l.updatedAt || s.updatedAt) + '</span><span class="crow__cap">' + U.esc(l.duration) + '</span></div>' +
           '</div>' +
         '</a>';
       }).join("");
@@ -1096,7 +1084,7 @@ document.addEventListener('click', function (e) {
     changelog: function (el) {
       el.className = "card";
       el.innerHTML = '<div class="card__no">Changelog · ' + U.esc(DATA.meta.contentVersion) + '</div>' +
-        '<div class="card__t">最近更新</div>' +
+        '中等长度文案占位，用于展示两行以内的排版效果' +
         '<ul class="terms" style="border:0;background:none;padding:0">' +
         (DATA.changelog || []).map(function (c) {
           return '<li><span class="mono acc">' + U.md(c.date) + '</span> · ' + U.esc(c.tag) + ' · ' + U.esc(c.text) + '</li>';
@@ -1106,7 +1094,7 @@ document.addEventListener('click', function (e) {
     benefits: function (el) {
       el.className = "bene";
       el.innerHTML = (DATA.benefits || []).map(function (b) {
-        /* "12 期" → 大字 12 + 小字"期"；"一批" 这种没有数字的整体放大 */
+        /* 占位注释 */
         var parts = String(b.n).trim().split(/\s+/);
         var big = parts[0] || "";
         var small = parts.length > 1 ? parts.slice(1).join(" ") : "";
@@ -1127,12 +1115,12 @@ document.addEventListener('click', function (e) {
       }).join("");
     },
 
-    /* 会员权益区只给一句话摘要，详细条款见 04 边界与条款 */
+    /* 占位注释 */
     quotaBrief: function (el) {
       var q = DATA.quota || {};
       if (!q.brief) { el.remove(); return; }
       el.className = "quota-brief";
-      el.innerHTML = '<b>试跑额度</b>' + U.esc(q.brief);
+      el.innerHTML = '短文案占位，展示一行文字' + U.esc(q.brief);
     },
 
     quota: function (el) {
@@ -1164,28 +1152,28 @@ document.addEventListener('click', function (e) {
     brandLogos: function (el) {
       el.className = "grid g-3";
       el.innerHTML =
-        '<div class="card" style="display:grid;place-items:center;padding:30px 24px"><img src="assets/img/logo.svg?v=20261119c" alt="PROJECT ARCLIGHT · 主标（深色底）" style="width:100%;max-width:320px"></div>' +
-        '<div class="card" style="display:grid;place-items:center;padding:30px 24px;background:#EAFEFD"><img src="assets/img/logo-dark.svg?v=20261119c" alt="PROJECT ARCLIGHT · 主标（浅色底）" style="width:100%;max-width:320px"></div>' +
-        '<div class="card" style="display:flex;align-items:center;justify-content:center;gap:28px;padding:30px 24px"><img src="assets/img/logo-mark.svg?v=20261119c" alt="PROJECT ARCLIGHT · 标记" style="height:76px"><img src="assets/img/favicon.svg?v=20261119c" alt="PROJECT ARCLIGHT · favicon" style="height:52px;border-radius:13px"></div>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '<div class="card" style="grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:30px">' +
-          '<span style="width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:14px;background:#04141a"><img src="assets/img/arclight-mark.svg?v=20261119e" alt="ARC CORE · 标记" style="width:96px;height:96px"></span>' +
-          '<div><div class="card__no">ARC CORE ARCLIGHT · 标记</div>' +
-          '<p class="card__d" style="max-width:62ch">ARC CORE的静态标记：品牌青玻璃棱镜 + 白色入射光 + 七彩散射。用于ARC CORE子站顶栏与登录/注册页；品牌棱镜动效另行作为「开屏动画」呈现。</p></div>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '</div>';
     },
 
-    /* --------- 课程系列页 --------- */
+    /* 占位注释 */
     courseHead: function (el) {
       var s = mainSeries();
       el.innerHTML =
-        '<div class="crumb"><a href="index.html">首页</a><span>/</span><a href="product.html">产品</a><span>/</span><span class="acc">课程系列</span></div>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '<h1 class="h-xl" style="margin-top:20px">' + U.esc(s.title) + '</h1>' +
         '<p class="lead" style="margin-top:18px">' + U.esc(s.desc) + '</p>' +
         '<div class="crow__tags" style="margin-top:22px">' +
           '<span class="tag tag--key">' + U.esc(s.level) + '</span>' +
           (s.tags || []).map(function (t) { return '<span class="tag">' + U.esc(t) + '</span>'; }).join("") +
         '</div>' +
-        '<p class="crow__meta">共 ' + s.lessons.length + ' 节 · 更新 ' + U.md(s.updatedAt) + '</p>';
+        '中等长度文案占位，用于展示两行以内的排版效果' + s.lessons.length + '短语占位' + U.md(s.updatedAt) + '</p>';
     },
 
     player: function (el) {
@@ -1193,25 +1181,21 @@ document.addEventListener('click', function (e) {
       var lid = U.param("lesson");
       var cur = (s.lessons || []).filter(function (l) { return l.id === lid; })[0] || s.lessons[0];
       var u = Auth.user();
-      /* 权限三档：
-         免费课          → 任何人完整看
-         未登录 + 付费课 → 完全锁定（不给试看）
-         已登录普通用户   → 付费课试看 3 分钟
-         有效会员        → 完整看 */
+      /* 占位注释 */
       var isMember = !!(u && u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
       var canFull = !!cur.free || isMember;
-      var locked = !canFull && !u;          /* 未登录：彻底锁住 */
-      var trial = !canFull && !!u;          /* 登录但非会员：试看 */
+      var locked = !canFull && !u;          /* 占位注释 */
+      var trial = !canFull && !!u;          /* 占位注释 */
       el.dataset.lesson = cur.id;
 
-      /* 还没有视频文件：给出明确说明，不显示空播放器 */
+      /* 占位注释 */
       if (!cur.video) {
         el.innerHTML =
           '<div class="player__soon">' +
-            '<span class="player__soon-k">课程录制中</span>' +
-            '<h3 class="h-md" style="margin:12px 0 10px">这一节还在录，上线后在这里播放</h3>' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
             '<p class="muted" style="font-size:14.5px;line-height:1.85;max-width:34ch;margin:0 auto">' +
-              '先用左侧大纲了解这一节讲什么。视频与配套材料会在 ' + lessonTotal() + ' 节全部完成后统一上线，会员无需额外付费。' +
+              '中等长度文案占位，用于展示两行以内的排版效果' + lessonTotal() + '中等长度文案占位，用于展示两行以内的排版效果' +
             '</p>' +
           '</div>';
         return;
@@ -1223,24 +1207,24 @@ document.addEventListener('click', function (e) {
         (locked
           ? '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
             '<div class="player__lock">' + ICONS.lock +
-              '<h3 class="h-md" style="margin-top:14px">该课时需要ARC CORE</h3>' +
-              '<p class="muted" style="margin:10px 0 20px;font-size:14.5px">登录后未开通会员可试看前 3 分钟；开通ARC CORE可看完整 ' + lessonTotal() + ' 节。</p>' +
-              '<a class="btn btn--accent btn--lg" href="login.html">登录 / 注册</a>' +
-              '<p style="margin-top:12px"><a class="crumb" href="arclight.html"><span class="acc">查看ARC CORE权益 →</span></a></p>' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + lessonTotal() + '要点占位' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
             '</div>'
           : '<video controls playsinline preload="none" poster="' + serCover(s) + '"></video>' +
-            '<div class="player__loading">正在准备视频…</div>') +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
         (previewSec
           ? '<div class="player__trial">' +
-              '<span class="player__trial-k">试看 ' + (previewSec / 60) + ' 分钟</span>' +
-              '<p>这一节共 ' + U.esc(cur.duration || '') + '，开通ARC CORE可看完整版与全部 ' + lessonTotal() + ' 节。</p>' +
-              '<a class="btn btn--accent" href="arclight.html">了解ARC CORE</a>' +
+              '中等长度文案占位，用于展示两行以内的排版效果' + (previewSec / 60) + '短文案占位，展示一行文字' +
+              '短文案占位，展示一行文字' + U.esc(cur.duration || '') + '中等长度文案占位，用于展示两行以内的排版效果' + lessonTotal() + '要点占位' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
             '</div>' +
             '<div class="player__mask" hidden>' +
-              '<h3 class="h-md">试看结束</h3>' +
-              '<p class="muted" style="margin:10px 0 18px;font-size:14.5px">开通ARC CORE，继续看完这一节和其余 ' + (lessonTotal() - 1) + ' 节课程。</p>' +
-              '<a class="btn btn--accent btn--lg" href="arclight.html">开通ARC CORE · 演示价 演示价 /年</a>' +
-              '<p style="margin-top:12px"><a class="crumb" href="login.html"><span class="acc">已有账号？登录 →</span></a></p>' +
+              '中等长度文案占位，用于展示两行以内的排版效果' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + (lessonTotal() - 1) + '短文案占位，展示一行文字' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
             '</div>'
           : '');
 
@@ -1259,7 +1243,7 @@ document.addEventListener('click', function (e) {
         return '<a class="lesson-item' + (l.id === cur.id ? " is-on" : "") + (prog[l.id] ? " is-done" : "") + '" href="courses.html?lesson=' + l.id + '">' +
           '<span class="lesson-item__i">' + String(i + 1).padStart(2, "0") + '</span>' +
           '<span class="lesson-item__t">' + U.esc(l.title) + '</span>' +
-          '<span class="crow__cap">' + U.esc(l.duration) + (l.free ? ' · 免费' : "") + '</span>' +
+          '<span class="crow__cap">' + U.esc(l.duration) + (l.free ? '说明占位' : "") + '</span>' +
           '<span class="check">' + (prog[l.id] ? ICONS.check : "") + '</span>' +
         '</a>';
       }).join("");
@@ -1297,22 +1281,22 @@ document.addEventListener('click', function (e) {
       var total = (s.lessons || []).length;
       var done = (s.lessons || []).filter(function (l) { return prog[l.id]; }).length;
       var mins = Math.round((Number(u.seconds) || 0) / 60);
-      var timeText = mins >= 60 ? (Math.floor(mins / 60) + ' 小时 ' + (mins % 60) + ' 分') : (mins + ' 分钟');
+      var timeText = mins >= 60 ? (Math.floor(mins / 60) + '说明占位' + (mins % 60) + '要点占位') : (mins + '说明占位');
 
-      var daysLeft = 0, expireText = '未开通';
+      var daysLeft = 0, expireText = '短语占位';
       if (u.member && u.memberUntil) {
         var ms = new Date(u.memberUntil + "T00:00:00") - new Date(new Date().toISOString().slice(0, 10) + "T00:00:00");
         daysLeft = Math.max(0, Math.round(ms / 86400000));
-        expireText = daysLeft > 0 ? ('剩余 ' + daysLeft + ' 天') : '已到期';
+        expireText = daysLeft > 0 ? ('短语占位' + daysLeft + '说明占位') : '说明占位';
       } else if (u.member) {
-        expireText = '长期有效';
+        expireText = '短语占位';
       }
 
       var last = Auth.lastLessonId ? Auth.lastLessonId() : '';
       var lastLesson = null;
       if (last) lastLesson = (s.lessons || []).filter(function (l) { return l.id === last; })[0] || null;
 
-      /* 下一节要学的 */
+      /* 占位注释 */
       var next = null;
       (s.lessons || []).forEach(function (l) {
         if (next) return;
@@ -1330,7 +1314,7 @@ document.addEventListener('click', function (e) {
 
       el.className = "me-card";
       el.innerHTML =
-        '<button class="me-card__avatar" type="button" title="更换头像" aria-label="更换头像">' + face +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + face +
           '<span class="me-card__cam">' + ICONS.camera + '</span>' +
         '</button>' +
         '<input type="file" accept="image/*" class="me-avatar-input" hidden>' +
@@ -1338,43 +1322,43 @@ document.addEventListener('click', function (e) {
         '<div class="me-card__body">' +
           '<div class="me-card__line1">' +
             '<h1 class="me-card__name">' +
-              '<span class="me-name-txt">' + U.esc(u.name || '未命名') + '</span>' +
+              '<span class="me-name-txt">' + U.esc(u.name || '要点占位') + '</span>' +
               (isMember
                 ? '<a class="me-vip' + (u.verified ? ' me-vip--org' : '') + '" href="account.html#org" title="' +
-                    (u.verified ? '企业已认证' : 'ARC CORE') + '">V</a>'
+                    (u.verified ? '说明占位' : 'PRODUCT-A') + '">V</a>'
                 : '') +
-              '<button class="me-edit" type="button" title="修改昵称" aria-label="修改昵称">' + ICONS.pencil + '</button>' +
+              '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + ICONS.pencil + '</button>' +
             '</h1>' +
             (isMember
-              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'ARC CORE</a>'
-              : '<a class="me-tag" href="account.html">普通用户</a>') +
+              ? '<a class="me-tag me-tag--gold" href="account.html">' + ICONS.spark + 'PRODUCT-A</a>'
+              : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
           '</div>' +
 
-          '<p class="me-card__meta">' + U.esc(phone) + ' · ' + U.md(u.joined) + ' 加入</p>' +
+          '<p class="me-card__meta">' + U.esc(phone) + ' · ' + U.md(u.joined) + '短语占位' +
 
           '<div class="me-card__nums">' +
-            '<span><b>' + done + '</b>/' + total + '<i>已学课时</i></span>' +
-            '<span><b>' + (timeText || '0 分钟') + '</b><i>累计学习</i></span>' +
-            '<span><b>' + (lastLesson ? ('第 ' + last.replace('l', '') + ' 讲') : '—') + '</b><i>最近学习</i></span>' +
+            '<span><b>' + done + '</b>/' + total + '短文案占位，展示一行文字' +
+            '<span><b>' + (timeText || '短语占位') + '中等长度文案占位，用于展示两行以内的排版效果' +
+            '<span><b>' + (lastLesson ? ('要点占位' + last.replace('l', '') + '短语占位') : '—') + '中等长度文案占位，用于展示两行以内的排版效果' +
           '</div>' +
 
           (next
             ? '<div class="me-card__next">' +
-                '<span class="me-card__next-k">' + (done ? '接着学' : '开始') + '</span>' +
-                '<span class="me-card__next-t">第 ' + nextIdx + ' 讲 · ' + U.esc(next.title) + '</span>' +
+                '<span class="me-card__next-k">' + (done ? '说明占位' : '短语占位') + '</span>' +
+                '中等长度文案占位，用于展示两行以内的排版效果' + nextIdx + '短语占位' + U.esc(next.title) + '</span>' +
                 '<span class="me-card__next-d">' + U.esc(next.duration || '') + '</span>' +
                 '<a class="btn btn--accent btn--sm" href="courses.html?lesson=' + next.id + '">' +
-                  ICONS.play + '继续学习</a>' +
+                  ICONS.play + '短文案占位，展示一行文字' +
               '</div>'
             : '') +
         '</div>' +
         '<div class="me-card__side">' +
-          '<a class="btn btn--sm" href="account.html">账户设置</a>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '<a class="btn btn--sm' + (u.verified ? '' : ' btn--accent') + '" href="account.html#org">' +
-            (u.verified ? '企业认证 · 已完成' : '企业认证') + '</a>' +
+            (u.verified ? '短文案占位，展示一行文字' : '短语占位') + '</a>' +
         '</div>';
 
-      /* 头像上传 */
+      /* 占位注释 */
       var pick = U.q('.me-card__avatar', el);
       var input = U.q('.me-avatar-input', el);
       if (pick && input) {
@@ -1382,18 +1366,18 @@ document.addEventListener('click', function (e) {
         input.addEventListener('change', function () {
           var f = input.files && input.files[0];
           if (!f) return;
-          if (f.size > 8 * 1024 * 1024) { toast('图片太大了，换一张小于 8MB 的'); return; }
+          if (f.size > 8 * 1024 * 1024) { toast('短文案占位，展示一行文字'); return; }
           compressImage(f, 256, function (dataUrl) {
             Auth.updateProfile(u.name, dataUrl).then(function () {
-              toast('头像已更新');
+              toast('说明占位');
               memberHeroRerender();
               if (pageKey() === 'member') { renderSubnav(); }
-            }).catch(function (e) { toast(e.message || '上传失败'); });
+            }).catch(function (e) { toast(e.message || '说明占位'); });
           });
         });
       }
 
-      /* 改昵称 */
+      /* 占位注释 */
       var edit = U.q('.me-edit', el);
       if (edit) {
         edit.addEventListener('click', function () {
@@ -1409,12 +1393,12 @@ document.addEventListener('click', function (e) {
 
           function save() {
             var v = input2.value.trim();
-            if (!v) { toast('昵称不能为空'); return; }
+            if (!v) { toast('说明占位'); return; }
             Auth.updateProfile(v, u.avatar || '').then(function () {
-              toast('昵称已更新');
+              toast('短语占位');
               memberHeroRerender();
               if (pageKey() === 'member') { renderSubnav(); }
-            }).catch(function (e) { toast(e.message || '保存失败'); });
+            }).catch(function (e) { toast(e.message || '说明占位'); });
           }
 
           edit.onclick = save;
@@ -1446,7 +1430,7 @@ document.addEventListener('click', function (e) {
           '<span class="me-row__t">' + U.esc(l.title) + '</span>' +
           '<span class="me-row__d">' + U.esc(l.duration || '') + '</span>' +
           '<span class="me-row__s' + (doneNow ? ' is-done' : (playable ? ' is-go' : '')) + '">' +
-            (doneNow ? '已学完' : (playable ? (l.id === last ? '继续' : '去学习') : '会员')) +
+            (doneNow ? '要点占位' : (playable ? (l.id === last ? '要点占位' : '短语占位') : '说明占位')) +
           '</span>' +
         '</a>';
       }).join("");
@@ -1467,17 +1451,17 @@ document.addEventListener('click', function (e) {
       el.className = "me-member";
       el.innerHTML =
         '<div class="me-member__l">' +
-          '<span class="me-member__k">' + (isMember ? "会员有效" : "尚未开通") + '</span>' +
-          '<b class="me-member__v">' + (isMember ? (until ? until + " 到期" : "长期有效") : "开通后解锁全部 16 节") + '</b>' +
+          '<span class="me-member__k">' + (isMember ? "要点占位" : "短语占位") + '</span>' +
+          '<b class="me-member__v">' + (isMember ? (until ? until + "短语占位" : "要点占位") : "短文案占位，展示一行文字") + '</b>' +
           '<p class="me-member__d">' +
             (isMember
-              ? (daysLeft > 0 ? '' : '已到期，续费后恢复完整观看')
+              ? (daysLeft > 0 ? '' : '短文案占位，展示一行文字')
               : '') +
           '</p>' +
         '</div>' +
         '<div class="me-member__r">' +
-          (isMember ? '<a class="btn" href="arclight.html">续费与权益</a>'
-                    : '<a class="btn btn--accent" href="arclight.html">开通ARC CORE</a>') +
+          (isMember ? '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。'
+                    : '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。') +
         '</div>';
     },
 
@@ -1486,22 +1470,22 @@ document.addEventListener('click', function (e) {
       var isMember = !!(u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
 
       var items = [
-        ['16 门在线课程', isMember ? '已解锁' : '试看 3 分钟'],
-        ['12 期月度课堂', isMember ? '每月 1 期' : '未开通'],
-        ['4 次季度答疑', isMember ? '每季度 1 次' : '未开通'],
-        ['1 场专属内训', isMember ? '1 场' : '未开通'],
-        ['某云厂商额度', isMember ? '签约后到账' : '未开通']
+        ['短文案占位，展示一行文字', isMember ? '说明占位' : '短文案占位，展示一行文字'],
+        ['短文案占位，展示一行文字', isMember ? '要点占位' : '短语占位'],
+        ['短文案占位，展示一行文字', isMember ? '短文案占位，展示一行文字' : '短语占位'],
+        ['短文案占位，展示一行文字', isMember ? '要点占位' : '要点占位'],
+        ['说明占位', isMember ? '说明占位' : '要点占位']
       ];
 
       el.className = "me-rights";
       el.innerHTML =
-        '<div class="me-rights__head">当前权益</div>' +
+        '中等长度文案占位，用于展示两行以内的排版效果' +
         '<ul class="me-rights__list">' +
           items.map(function (x) {
             return '<li><span>' + x[0] + '</span><b class="' + (isMember ? 'is-on' : '') + '">' + x[1] + '</b></li>';
           }).join("") +
         '</ul>' +
-        '<p class="me-rights__foot">完整权益说明见 <a href="arclight.html">ARC CORE页</a>。</p>';
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
     },
 
     accountPanel: function (el) {
@@ -1512,17 +1496,17 @@ document.addEventListener('click', function (e) {
       el.className = "me-account";
       el.innerHTML =
         '<div class="me-account__row">' +
-          '<span>登录手机号</span><b>' + U.esc(phone) + '</b>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(phone) + '</b>' +
         '</div>' +
         '<div class="me-account__row">' +
-          '<span>昵称</span><b>' + U.esc(u.name) + '</b>' +
+          '短文案占位，展示一行文字' + U.esc(u.name) + '</b>' +
         '</div>' +
         '<div class="me-account__row">' +
-          '<span>加入时间</span><b>' + U.md(u.joined) + '</b>' +
+          '中等长度文案占位，用于展示两行以内的排版效果' + U.md(u.joined) + '</b>' +
         '</div>' +
         '<div class="me-account__act">' +
-          '<button class="btn" type="button" data-logout>退出登录</button>' +
-          '<a class="btn" href="arclight.html">查看ARC CORE权益</a>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '</div>';
 
       var out = U.q('[data-logout]', el);
@@ -1532,7 +1516,7 @@ document.addEventListener('click', function (e) {
       });
     },
 
-    /* 个人页重绘辅助 */
+    /* 占位注释 */
     _memberRerender: function () {},
 
 
@@ -1542,16 +1526,16 @@ document.addEventListener('click', function (e) {
   };
 
 
-  /* 重绘指定渲染键（企业认证 / 下发子账号后局部刷新） */
+  /* 占位注释 */
   function repaint() {
     Array.prototype.slice.call(arguments).forEach(function (key) {
       U.qa('[data-render="' + key + '"]').forEach(function (n) { if (R[key]) R[key](n); });
     });
   }
-  /* 页面切换用另一段闭包，这里把重绘能力暴露出去 */
+  /* 占位注释 */
   window.__feRepaint = repaint;
 
-  /* 带登录态调用 /api/* */
+  /* 占位注释 */
   function apiAuth(path, payload, method) {
     var tk = (function () { try { return localStorage.getItem('fe_token') || ''; } catch (e) { return ''; } })();
     return fetch((DATA.apiBase || '/api') + path, {
@@ -1560,24 +1544,24 @@ document.addEventListener('click', function (e) {
                   : { 'Content-Type': 'application/json' },
       body: payload ? JSON.stringify(payload) : undefined
     }).then(function (r) {
-      return r.json().catch(function () { return { ok: false, msg: '服务异常' }; });
+      return r.json().catch(function () { return { ok: false, msg: '短语占位' }; });
     });
   }
 
-  /* ---------------- ARC CORE权益与预约 ---------------- */
+  /* 占位注释 */
   var ENT_HINT = {
-    checkup: '全年唯一一次线下，访谈 60 分钟 + 会诊 30 分钟',
-    qa: '每季度一场线上答疑会，问题会前提交',
-    training: '一场专属线上内训，按你们场景定制'
+    checkup: '中等长度文案占位，用于展示两行以内的排版效果',
+    qa: '短文案占位，展示一行文字',
+    training: '短文案占位，展示一行文字'
   };
 
   function paintEntitlements(el, retried) {
     var u = Auth.user();
     el.className = 'card';
 
-    /* 会话还没回来：先等一下，就绪后自己重画，避免一直停在「去登录」 */
+    /* 占位注释 */
     if (!u && !retried) {
-      el.innerHTML = '<p class="card__d" style="margin:0">正在确认登录状态…</p>';
+      el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
       Auth.ready().then(function () {
         paintEntitlements(el, true);
       }).catch(function () {
@@ -1587,35 +1571,35 @@ document.addEventListener('click', function (e) {
     }
 
     if (!u) {
-      el.innerHTML = '<div class="card__t">登录后查看ARC CORE权益</div>' +
-        '<p class="card__d" style="margin:8px 0 16px">用手机号登录后，这里会显示你的三项权益与剩余次数。</p>' +
-        '<a class="btn btn--accent" href="login.html">去登录</a>';
+      el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
       return;
     }
     if (u.isSub) {
-      el.innerHTML = '<div class="card__t">子账号不单独持有权益</div>' +
-        '<p class="card__d" style="margin:8px 0 0">权益由主账号「' + U.esc(u.ownerName || '—') + '」统一安排。</p>';
+      el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(u.ownerName || '—') + '短文案占位，展示一行文字';
       return;
     }
     if (!u.member) {
       el.innerHTML = '<div class="card__no">Locked</div>' +
-        '<div class="card__t">开通ARC CORE后可预约</div>' +
-        '<p class="card__d" style="margin:8px 0 16px">体检、季度答疑会与专属内训都包含在ARC CORE里，开通后在这里直接预约。</p>' +
-        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="arclight.html">了解ARC CORE</a>' +
-        '<a class="btn" href="contact.html">先聊聊</a></div>';
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
       return;
     }
 
-    el.innerHTML = '<p class="card__d" style="margin:0" id="entLoading">正在读取权益…</p>';
+    el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
 
     apiAuth('/entitlements', null, 'GET').then(function (r) {
       if (!r.ok) {
-        U.q('#entLoading', el).textContent = r.msg || '读取失败';
+        U.q('#entLoading', el).textContent = r.msg || '短语占位';
         return;
       }
       renderEntitlements(el, r);
     }).catch(function () {
-      var l = U.q('#entLoading', el); if (l) l.textContent = '网络异常，请刷新重试';
+      var l = U.q('#entLoading', el); if (l) l.textContent = '短文案占位，展示一行文字';
     });
   }
 
@@ -1633,13 +1617,13 @@ document.addEventListener('click', function (e) {
           '<span class="ent-num">' + it.left + ' / ' + it.total + ' ' + U.esc(it.unit) + '</span></div>' +
         '<div class="ent-bar"><i style="width:' + pct + '%"></i></div>' +
         '<p class="ent-hint">' + U.esc(ENT_HINT[it.kind] || it.dur) + '</p>' +
-        (bk ? '<p class="ent-booked">已预约：' + U.esc(bk.slot_at) + '</p>' : '') +
+        (bk ? '中等长度文案占位，用于展示两行以内的排版效果' + U.esc(bk.slot_at) + '</p>' : '') +
         '<div class="ent-act">' +
           (done
-            ? '<span class="ent-used">本年度已用完</span>'
+            ? '中等长度文案占位，用于展示两行以内的排版效果'
             : '<button class="btn btn--accent btn--sm" data-book="' + it.kind + '">' +
-              (bk ? '改约' : '预约') + '</button>') +
-          (bk ? '<button class="btn btn--sm" data-cancel="' + bk.id + '">取消</button>' : '') +
+              (bk ? '短语占位' : '要点占位') + '</button>') +
+          (bk ? '<button class="btn btn--sm" data-cancel="' + bk.id + '短文案占位，展示一行文字' : '') +
         '</div>' +
       '</div>';
     }).join('');
@@ -1647,8 +1631,8 @@ document.addEventListener('click', function (e) {
     el.className = '';
     el.innerHTML =
       '<div class="card"><div class="card__no">Arclight Rights</div>' +
-        '<div class="card__t">你的三项权益</div>' +
-        '<p class="card__d" style="margin:6px 0 0">会员有效期至 <b>' + U.esc(until || '—') + '</b></p>' +
+        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(until || '—') + '</b></p>' +
       '</div>' +
       '<div class="ent-grid" style="margin-top:16px">' + cards + '</div>';
 
@@ -1657,10 +1641,10 @@ document.addEventListener('click', function (e) {
     });
     U.qa('[data-cancel]', el).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (!confirm('取消这条预约？权益次数会退回。')) return;
+        if (!confirm('短文案占位，展示一行文字')) return;
         apiAuth('/book/cancel', { id: Number(btn.dataset.cancel) }).then(function (res) {
-          if (!res.ok) { toast(res.msg || '取消失败'); return; }
-          toast('已取消');
+          if (!res.ok) { toast(res.msg || '短语占位'); return; }
+          toast('要点占位');
           repaint('entitlementsPanel');
         });
       });
@@ -1670,9 +1654,9 @@ document.addEventListener('click', function (e) {
   function openBooking(el, kind, r) {
     var layer = document.createElement('div');
     layer.className = 'bk-layer';
-    layer.innerHTML = '<div class="bk-panel"><div class="bk-head"><b>选择时段</b>' +
-      '<button class="bk-x" type="button" aria-label="关闭">×</button></div>' +
-      '<div class="bk-body"><p class="card__d" style="margin:0">正在读取可选时段…</p></div></div>';
+    layer.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
     document.body.appendChild(layer);
 
     function close() { layer.remove(); }
@@ -1681,10 +1665,10 @@ document.addEventListener('click', function (e) {
 
     apiAuth('/slots?kind=' + encodeURIComponent(kind), null, 'GET').then(function (res) {
       var body = U.q('.bk-body', layer);
-      if (!res.ok) { body.innerHTML = '<p class="card__d">' + U.esc(res.msg || '读取失败') + '</p>'; return; }
+      if (!res.ok) { body.innerHTML = '<p class="card__d">' + U.esc(res.msg || '说明占位') + '</p>'; return; }
       var slots = (res.slots || []).filter(function (x) { return !x.full; });
       if (!slots.length) {
-        body.innerHTML = '<p class="card__d">近期没有可约时段，请联系对接人安排。</p>';
+        body.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
         return;
       }
       var groups = {};
@@ -1698,7 +1682,7 @@ document.addEventListener('click', function (e) {
             '<div class="bk-slots">' + groups[d].map(function (x) {
               var left = x.cap - x.booked;
               return '<button class="bk-slot" data-at="' + x.at + '">' + x.at.slice(11) +
-                '<i>' + (x.cap > 1 ? '剩 ' + left : '可约') + '</i></button>';
+                '<i>' + (x.cap > 1 ? '说明占位' + left : '说明占位') + '</i></button>';
             }).join('') + '</div></div>';
         }).join('');
 
@@ -1707,43 +1691,43 @@ document.addEventListener('click', function (e) {
           b.disabled = true;
           apiAuth('/book', { kind: kind, slot: b.dataset.at }).then(function (rr) {
             b.disabled = false;
-            if (!rr.ok) { toast(rr.msg || '预约失败'); return; }
-            toast(rr.msg || '已预约');
+            if (!rr.ok) { toast(rr.msg || '要点占位'); return; }
+            toast(rr.msg || '说明占位');
             close();
             repaint('entitlementsPanel');
           });
         });
       });
     }).catch(function () {
-      U.q('.bk-body', layer).innerHTML = '<p class="card__d">网络异常，请稍后再试</p>';
+      U.q('.bk-body', layer).innerHTML = '中等长度文案占位，用于展示两行以内的排版效果';
     });
   }
 
-  /* ---------------- 登录密码 ---------------- */
+  /* 占位注释 */
   function paintPassword(el, retry) {
     var u = Auth.user();
     el.className = 'card';
     if (!u) {
-      /* 登录态可能还在从缓存恢复，稍后重试几次 */
-      el.innerHTML = '<div class="card__t">正在读取账号…</div>';
+      /* 占位注释 */
+      el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果';
       if (!retry || retry < 4) {
         setTimeout(function () { paintPassword(el, (retry || 0) + 1); }, 700);
       } else {
-        el.innerHTML = '<div class="card__t">登录后可以修改密码</div>' +
-          '<p class="card__d" style="margin:8px 0 18px">用手机号登录后再回来。</p>' +
-          '<a class="btn btn--accent" href="login.html">去登录</a>';
+        el.innerHTML = '中等长度文案占位，用于展示两行以内的排版效果' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
       }
       return;
     }
     el.innerHTML =
       '<div class="card__no">Security</div>' +
-      '<div class="card__t">修改登录密码</div>' +
-      '<p class="card__d" style="margin:8px 0 18px">修改后其它设备会被强制下线，当前设备保持登录。</p>' +
+      '中等长度文案占位，用于展示两行以内的排版效果' +
+      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '<form id="pwdForm" class="form" style="max-width:460px" novalidate>' +
-        '<div class="field"><label for="p-old">当前密码</label><input id="p-old" name="old" type="password" autocomplete="current-password" placeholder="输入现在的密码"></div>' +
-        '<div class="field"><label for="p-new">新密码</label><input id="p-new" name="new" type="password" autocomplete="new-password" placeholder="至少 8 位"></div>' +
-        '<div class="field"><label for="p-new2">确认新密码</label><input id="p-new2" name="new2" type="password" autocomplete="new-password" placeholder="再输入一次"></div>' +
-        '<button class="btn btn--accent" type="submit">保存新密码</button>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '</form>';
 
     var f = U.q('#pwdForm', el);
@@ -1753,25 +1737,25 @@ document.addEventListener('click', function (e) {
       var o = U.q('[name="old"]', f).value;
       var n1 = U.q('[name="new"]', f).value;
       var n2 = U.q('[name="new2"]', f).value;
-      if (!o) { toast('请输入当前密码'); return; }
-      if (n1.length < 8) { toast('新密码至少 8 位'); return; }
-      if (n1 !== n2) { toast('两次输入的新密码不一致'); return; }
+      if (!o) { toast('短文案占位，展示一行文字'); return; }
+      if (n1.length < 8) { toast('短文案占位，展示一行文字'); return; }
+      if (n1 !== n2) { toast('短文案占位，展示一行文字'); return; }
       var btn = U.q('button', f);
-      btn.disabled = true; btn.textContent = '保存中…';
+      btn.disabled = true; btn.textContent = '说明占位';
       apiAuth('/password', { old: o, new: n1 }).then(function (r) {
-        btn.disabled = false; btn.textContent = '保存新密码';
-        if (!r.ok) { toast(r.msg || '修改失败'); return; }
-        toast('密码已更新');
+        btn.disabled = false; btn.textContent = '说明占位';
+        if (!r.ok) { toast(r.msg || '说明占位'); return; }
+        toast('要点占位');
         f.reset();
       }).catch(function () {
-        btn.disabled = false; btn.textContent = '保存新密码';
-        toast('网络异常，请稍后再试');
+        btn.disabled = false; btn.textContent = '说明占位';
+        toast('短文案占位，展示一行文字');
       });
     });
   }
 
 
-  /* ------------------------------------------------ 企业认证 + 子账号管理 */
+  /* 占位注释 */
   function paintOrg(el) {
     var u = Auth.user();
     var E = DATA.enterprise || { seats: 10, steps: [], rights: [], lead: "", note: "" };
@@ -1781,51 +1765,51 @@ document.addEventListener('click', function (e) {
       el.className = "card";
       el.innerHTML =
         '<div class="card__no">Enterprise</div>' +
-        '<div class="card__t">登录后管理企业子账号</div>' +
-        '<p class="card__d" style="margin:8px 0 20px">开通ARC CORE并完成企业认证后，可为团队成员下发 ' + seats + ' 个子账号。</p>' +
-        '<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn--accent" href="login.html">手机号登录</a><a class="btn" href="register.html">注册</a></div>';
+        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '短文案占位，展示一行文字' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
       return;
     }
 
-    /* 子账号：只读 */
+    /* 占位注释 */
     if (u.isSub) {
       el.className = "card";
       el.innerHTML = '<div class="card__no">Team</div>' +
-        '<div class="card__t">你是团队子账号</div>' +
-        '<p class="card__d" style="margin:8px 0 0">所属主账号：' + U.esc(u.ownerName || '—') +
-        '。会员权益由主账号统一开通，如需调整请联系主账号。</p>';
+        '中等长度文案占位，用于展示两行以内的排版效果' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(u.ownerName || '—') +
+        '中等长度文案占位，用于展示两行以内的排版效果';
       return;
     }
 
-    /* 第 1 关：未开通ARC CORE */
+    /* 占位注释 */
     if (!u.member) {
       el.className = "card";
       el.innerHTML =
         '<div class="card__no">Enterprise · Locked</div>' +
-        '<div class="card__t">子账号需先开通ARC CORE</div>' +
-        '<p class="card__d" style="margin:8px 0 18px">企业子账号是ARC CORE的团队功能：先开通ARC CORE，完成企业认证后即可下发 ' + seats + ' 个子账号，成员权益与主账号一致。</p>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '中等长度文案占位，用于展示两行以内的排版效果' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-          '<a class="btn btn--accent" href="arclight.html">了解ARC CORE</a>' +
-          '<a class="btn" href="register.html">开通会员</a>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         '</div>';
       return;
     }
 
-    /* 第 2 关：会员已开通，但未做企业认证 */
+    /* 占位注释 */
     if (!u.verified) {
       el.className = "cert";
       el.innerHTML =
-        '<div class="cert__t">企业认证</div>' +
+        '中等长度文案占位，用于展示两行以内的排版效果' +
         '<p class="lead" style="margin:12px 0 22px;font-size:15px;max-width:64ch">' + U.esc(E.lead || '') + '</p>' +
         '<div class="steps">' + (E.steps || []).map(function (x) {
           return '<div class="step"><span class="step__no">' + U.esc(x.no) + '</span>' +
             '<div class="step__t">' + U.esc(x.t) + '</div><div class="step__d">' + U.esc(x.d) + '</div></div>';
         }).join('') + '</div>' +
         '<form id="certForm" class="form" style="margin-top:24px;max-width:520px" novalidate>' +
-          '<div class="field"><label for="c-co">企业名称</label><input id="c-co" name="company" placeholder="营业执照上的完整名称" autocomplete="organization"></div>' +
-          '<div class="field"><label for="c-code">统一社会信用代码</label><input id="c-code" name="code" placeholder="18 位统一社会信用代码" autocomplete="off"></div>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '<p class="form__note">' + U.esc(E.note || '') + '</p>' +
-          '<button class="btn btn--accent btn--lg" type="submit">提交认证 · 开通 ' + seats + ' 个席位</button>' +
+          '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + seats + '短文案占位，展示一行文字' +
         '</form>';
 
       var cf = U.q('#certForm', el);
@@ -1834,46 +1818,46 @@ document.addEventListener('click', function (e) {
           e.preventDefault();
           var co = U.q('[name="company"]', cf).value.trim();
           var code = U.q('[name="code"]', cf).value.trim();
-          if (co.length < 2) { toast('请填写企业名称'); return; }
-          if (code.length !== 18) { toast('统一社会信用代码应为 18 位'); return; }
+          if (co.length < 2) { toast('短文案占位，展示一行文字'); return; }
+          if (code.length !== 18) { toast('短文案占位，展示一行文字'); return; }
           var btn = U.q('button', cf);
-          btn.disabled = true; btn.textContent = '提交中…';
+          btn.disabled = true; btn.textContent = '要点占位';
           apiAuth('/certify', { company: co, code: code }).then(function (r) {
-            btn.disabled = false; btn.textContent = '提交认证';
-            if (!r.ok) { toast(r.msg || '认证失败'); return; }
+            btn.disabled = false; btn.textContent = '短语占位';
+            if (!r.ok) { toast(r.msg || '说明占位'); return; }
             if (r.user) Auth.mergeUser(r.user);
-            toast('企业认证已通过');
+            toast('短文案占位，展示一行文字');
             repaint('orgPanel', 'accountPanel', 'memberHero');
           }).catch(function () {
-            btn.disabled = false; btn.textContent = '提交认证';
-            toast('网络异常，请稍后再试');
+            btn.disabled = false; btn.textContent = '要点占位';
+            toast('短文案占位，展示一行文字');
           });
         });
       }
       return;
     }
 
-    /* 第 3 关：已认证，可管理 */
+    /* 占位注释 */
     el.className = "";
     el.innerHTML = '<div class="card"><div class="card__no">Seats</div>' +
-      '<div class="card__t">团队子账号</div>' +
-      '<p class="card__d" style="margin:8px 0 0" id="teamHint">正在读取…</p></div>';
+      '中等长度文案占位，用于展示两行以内的排版效果' +
+      '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。';
 
     apiAuth('/team', null, 'GET').then(function (r) {
       if (!r || !r.ok) {
-        var h = U.q('#teamHint', el); if (h) h.textContent = (r && r.msg) || '读取失败';
+        var h = U.q('#teamHint', el); if (h) h.textContent = (r && r.msg) || '短语占位';
         return;
       }
       if (r.canManage === false) {
-        var reason = r.reason === 'member' ? '开通ARC CORE后才能下发子账号'
-          : (r.reason === 'verify' ? '请先完成企业认证' : '当前账号无法管理子账号');
-        el.innerHTML = '<div class="card"><div class="card__t">子账号暂不可用</div>' +
+        var reason = r.reason === 'member' ? '短文案占位，展示一行文字'
+          : (r.reason === 'verify' ? '短文案占位，展示一行文字' : '短文案占位，展示一行文字');
+        el.innerHTML = '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '<p class="card__d" style="margin:8px 0 0">' + U.esc(reason) + '</p></div>';
         return;
       }
       renderTeam(el, r.subs || [], seats, E);
     }).catch(function () {
-      var h2 = U.q('#teamHint', el); if (h2) h2.textContent = '读取失败，请刷新页面';
+      var h2 = U.q('#teamHint', el); if (h2) h2.textContent = '短文案占位，展示一行文字';
     });
   }
 
@@ -1883,32 +1867,32 @@ document.addEventListener('click', function (e) {
     var seatHTML = "";
     for (var i = 0; i < total; i++) {
       var s = subs[i];
-      seatHTML += '<div class="seat' + (s ? ' is-used' : '') + '" title="' + (s ? U.esc(s.name) : '空闲席位') + '">' +
+      seatHTML += '<div class="seat' + (s ? ' is-used' : '') + '" title="' + (s ? U.esc(s.name) : '要点占位') + '">' +
         '<span>' + String(i + 1).padStart(2, '0') + '</span></div>';
     }
 
     el.innerHTML =
       '<div class="card">' +
         '<div class="card__no">Team Seats</div>' +
-        '<div class="card__t">团队子账号 · 已用 ' + used + ' / ' + total + '</div>' +
+        '中等长度文案占位，用于展示两行以内的排版效果' + used + ' / ' + total + '</div>' +
         '<div class="seats" style="margin-top:16px">' + seatHTML + '</div>' +
-        '<p class="mono muted" style="margin-top:14px;font-size:12.5px">子账号用手机号 + 密码登录，学习进度各自独立，会员权益跟随主账号。</p>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '</div>' +
       '<div class="grid g-2" style="margin-top:20px">' +
-        '<div class="card"><div class="card__no">Invite</div><div class="card__t">新增子账号</div>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '<form id="subForm" class="form" style="margin-top:14px" novalidate>' +
-            '<div class="field"><label for="s-name">成员姓名</label><input id="s-name" name="name" placeholder="张三" autocomplete="off"></div>' +
-            '<div class="field"><label for="s-phone">手机号（登录账号）</label><input id="s-phone" name="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="off"></div>' +
-            '<div class="field"><label for="s-pass">初始密码</label><input id="s-pass" name="pass" type="text" placeholder="至少 8 位，可稍后重置"></div>' +
-            '<button class="btn btn--accent" type="submit">创建子账号</button>' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
+            '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '</form></div>' +
-        '<div class="card"><div class="card__no">Rights</div><div class="card__t">子账号权益</div>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
           '<ul class="terms" style="border:none;padding:0;background:none;margin-top:10px">' +
             (E.rights || []).map(function (x) { return '<li>' + U.esc(x) + '</li>'; }).join('') +
           '</ul></div>' +
       '</div>' +
       '<div style="margin-top:26px">' +
-        '<div class="eyebrow" style="margin-bottom:14px">已下发的子账号</div>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
         (subs.length
           ? '<div class="orgs" style="display:flex;flex-direction:column;gap:12px">' + subs.map(function (s) {
               var on = Number(s.status) !== 0;
@@ -1916,16 +1900,16 @@ document.addEventListener('click', function (e) {
               return '<div class="org" data-id="' + s.id + '" style="align-items:center">' +
                 '<div class="org__i">' + U.esc((s.name || 'U').slice(0, 1)) + '</div>' +
                 '<div class="org__t" style="flex:1">' + U.esc(s.name) +
-                  '<small>' + U.esc(mask) + ' · ' + (on ? '正常' : '已停用') + ' · 加入于 ' + U.esc(s.created || '—') + '</small>' +
+                  '<small>' + U.esc(mask) + ' · ' + (on ? '要点占位' : '短语占位') + '说明占位' + U.esc(s.created || '—') + '</small>' +
                 '</div>' +
                 '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-                  '<button class="btn btn--sm" data-act="toggle" data-id="' + s.id + '" data-on="' + (on ? 1 : 0) + '">' + (on ? '停用' : '启用') + '</button>' +
-                  '<button class="btn btn--sm" data-act="reset" data-id="' + s.id + '">重置密码</button>' +
-                  '<button class="btn btn--sm" data-act="remove" data-id="' + s.id + '">删除</button>' +
+                  '<button class="btn btn--sm" data-act="toggle" data-id="' + s.id + '" data-on="' + (on ? 1 : 0) + '">' + (on ? '说明占位' : '说明占位') + '</button>' +
+                  '<button class="btn btn--sm" data-act="reset" data-id="' + s.id + '短文案占位，展示一行文字' +
+                  '<button class="btn btn--sm" data-act="remove" data-id="' + s.id + '短文案占位，展示一行文字' +
                 '</div>' +
               '</div>';
             }).join('') + '</div>'
-          : '<p class="empty">还没有子账号。用左侧表单创建第一个。</p>') +
+          : '中等长度文案占位，用于展示两行以内的排版效果') +
       '</div>';
 
     var f = U.q('#subForm', el);
@@ -1935,19 +1919,19 @@ document.addEventListener('click', function (e) {
         var name = U.q('[name="name"]', f).value.trim();
         var phone = U.q('[name="phone"]', f).value.trim();
         var pass = U.q('[name="pass"]', f).value;
-        if (!name) { toast('请填写成员姓名'); return; }
-        if (!PHONE_RE.test(phone)) { toast('请填写 11 位手机号'); return; }
-        if (pass.length < 8) { toast('初始密码至少 8 位'); return; }
+        if (!name) { toast('短文案占位，展示一行文字'); return; }
+        if (!PHONE_RE.test(phone)) { toast('短文案占位，展示一行文字'); return; }
+        if (pass.length < 8) { toast('短文案占位，展示一行文字'); return; }
         var btn = U.q('button', f);
-        btn.disabled = true; btn.textContent = '创建中…';
+        btn.disabled = true; btn.textContent = '短语占位';
         apiAuth('/team', { name: name, phone: phone, pass: pass }).then(function (r) {
-          btn.disabled = false; btn.textContent = '创建子账号';
-          if (!r.ok) { toast(r.msg || '创建失败'); return; }
-          toast('子账号已创建');
+          btn.disabled = false; btn.textContent = '要点占位';
+          if (!r.ok) { toast(r.msg || '要点占位'); return; }
+          toast('短语占位');
           repaint('orgPanel');
         }).catch(function () {
-          btn.disabled = false; btn.textContent = '创建子账号';
-          toast('网络异常，请稍后再试');
+          btn.disabled = false; btn.textContent = '要点占位';
+          toast('短文案占位，展示一行文字');
         });
       });
     }
@@ -1959,23 +1943,23 @@ document.addEventListener('click', function (e) {
         if (act === 'toggle') {
           var on = Number(b.dataset.on) === 1;
           apiAuth('/team/status', { id: id, status: on ? 0 : 1 }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '操作失败'); return; }
-            toast(on ? '已停用' : '已启用');
+            if (!r.ok) { toast(r.msg || '说明占位'); return; }
+            toast(on ? '短语占位' : '要点占位');
             repaint('orgPanel');
           });
         } else if (act === 'reset') {
-          var np = prompt('输入新的密码（至少 8 位）');
+          var np = prompt('短文案占位，展示一行文字');
           if (!np) return;
-          if (np.length < 8) { toast('密码至少 8 位'); return; }
+          if (np.length < 8) { toast('短文案占位，展示一行文字'); return; }
           apiAuth('/team/reset', { id: id, pass: np }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '重置失败'); return; }
-            toast('密码已重置');
+            if (!r.ok) { toast(r.msg || '说明占位'); return; }
+            toast('要点占位');
           });
         } else if (act === 'remove') {
-          if (!confirm('删除后该成员将无法登录，学习记录一并清除。确定删除？')) return;
+          if (!confirm('中等长度文案占位，用于展示两行以内的排版效果')) return;
           apiAuth('/team/remove', { id: id }).then(function (r) {
-            if (!r.ok) { toast(r.msg || '删除失败'); return; }
-            toast('已删除');
+            if (!r.ok) { toast(r.msg || '说明占位'); return; }
+            toast('要点占位');
             repaint('orgPanel');
           });
         }
@@ -1983,7 +1967,7 @@ document.addEventListener('click', function (e) {
     });
   }
 
-  /* ------------------------------------------------------------ 联系表单 */
+  /* 占位注释 */
   function initLead() {
     var f = U.q("#leadForm"); if (!f) return;
 
@@ -1992,23 +1976,23 @@ document.addEventListener('click', function (e) {
       var name = (U.q('[name="name"]', f).value || "").trim();
       var phone = (U.q('[name="phone"]', f).value || "").trim();
       var need = (U.q('[name="need"]', f).value || "").trim();
-      if (!name) { toast("请填写称呼"); return; }
-      if (!PHONE_RE.test(phone)) { toast("请填写 11 位有效手机号"); return; }
-      if (!need) { toast("请简单描述你的需求"); return; }
+      if (!name) { toast("短语占位"); return; }
+      if (!PHONE_RE.test(phone)) { toast("短文案占位，展示一行文字"); return; }
+      if (!need) { toast("短文案占位，展示一行文字"); return; }
       f.outerHTML = '<div class="form-ok">' +
-        '<b>已收到，' + U.esc(name) + '</b>' +
-        '<p class="muted" style="margin-top:10px">我们会在 1 个工作日内通过 ' + U.esc(phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")) + ' 与你联系。急事可直接致电或加微信，见左侧联系方式。</p>' +
-        '<p class="mono" style="color:var(--cyan);margin-top:12px;font-size:12.5px">ARCLIGHT · 已进入跟进队列</p>' +
+        '短文案占位，展示一行文字' + U.esc(name) + '</b>' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' + U.esc(phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2")) + '中等长度文案占位，用于展示两行以内的排版效果' +
+        '此处为正文占位文字，用于展示段落的字号、行距与阅读节奏，实际内容将替换为真实文字。' +
       '</div>';
-      toast("提交成功，我们会尽快联系你");
+      toast("短文案占位，展示一行文字");
     });
   }
 
-  /* ------------------------------------------------------- 手机号登录 / 注册 */
+  /* 占位注释 */
   function initAuth() {
     var page = pageKey();
     if (page !== "login" && page !== "register") return;
-    /* 已登录还点「登录 / 注册」：直接回会员中心 */
+    /* 占位注释 */
     if (Auth.user()) { location.replace("member.html"); return; }
 
     var f = U.q("#authForm"); if (!f) return;
@@ -2021,7 +2005,7 @@ document.addEventListener('click', function (e) {
         A_CAPTCHA_ID = j.id || "";
         capImg.src = j.svg;
       }).catch(function () {
-        capImg.hidden = true;   /* 拿不到就隐藏，不显示破图 */
+        capImg.hidden = true;   /* 占位注释 */
       });
     }
     if (capImg) {
@@ -2037,15 +2021,15 @@ document.addEventListener('click', function (e) {
     function busy(on) {
       if (!btn) return;
       btn.disabled = on;
-      btn.textContent = on ? "处理中…" : btnTxt;
+      btn.textContent = on ? "要点占位" : btnTxt;
     }
 
-    /* 内测演示提示 */
+    /* 占位注释 */
     if (Auth.demo() && !document.getElementById("demoTip")) {
       var tip0 = document.createElement("p");
       tip0.id = "demoTip";
       tip0.className = "demo-tip";
-      tip0.textContent = "内测演示模式 · 账号只保存在这台设备的浏览器里，正式上线后需重新注册";
+      tip0.textContent = "中等长度文案占位，用于展示两行以内的排版效果";
       f.parentNode.insertBefore(tip0, f);
     }
 
@@ -2053,7 +2037,7 @@ document.addEventListener('click', function (e) {
       e.preventDefault();
 
       if (!Auth.online() && !Auth.demo()) {
-        toast("注册登录需在正式站点使用（当前为预览环境）");
+        toast("中等长度文案占位，用于展示两行以内的排版效果");
         return;
       }
       if (Auth.demo()) {
@@ -2062,10 +2046,10 @@ document.addEventListener('click', function (e) {
       }
 
       var name = val("name"), phone = val("phone"), pass = val("pass"), captcha = val("captcha");
-      if (page === "register" && !name) { toast("请填写你的称呼"); return; }
-      if (!PHONE_RE.test(phone)) { toast("请填写 11 位有效手机号（门户账号即ARC CORE账号）"); return; }
-      if (pass.length < 8) { toast("密码至少 8 位"); return; }
-      if (captcha.length !== 4) { toast("请填写 4 位验证码"); return; }
+      if (page === "register" && !name) { toast("短文案占位，展示一行文字"); return; }
+      if (!PHONE_RE.test(phone)) { toast("中等长度文案占位，用于展示两行以内的排版效果"); return; }
+      if (pass.length < 8) { toast("短文案占位，展示一行文字"); return; }
+      if (captcha.length !== 4) { toast("短文案占位，展示一行文字"); return; }
 
       busy(true);
       var p = page === "register"
@@ -2073,17 +2057,17 @@ document.addEventListener('click', function (e) {
         : Auth.login(phone, pass);
 
       p.then(function () {
-        toast(page === "register" ? "注册成功，欢迎加入ARC CORE" : "登录成功");
+        toast(page === "register" ? "短文案占位，展示一行文字" : "短语占位");
         setTimeout(function () { location.href = "member.html"; }, 520);
       }).catch(function (err) {
         busy(false);
         refreshCap();
-        toast((err && err.message) || "提交失败，请重试");
+        toast((err && err.message) || "短文案占位，展示一行文字");
       });
     });
   }
 
-  /* ------------------------------------------------------------ 课程播放 */
+  /* 占位注释 */
   function initCourse() {
     var page = pageKey();
     if (page !== "courses" && page !== "course") return;
@@ -2095,12 +2079,12 @@ document.addEventListener('click', function (e) {
     v.addEventListener("ended", function () {
       if (!Auth.user()) return;
       Auth.markDone(id);
-      toast("已完成本节 · 进度已记录");
+      toast("短文案占位，展示一行文字");
       repaint("lessonList", "progressBar", "memberLearning", "memberStats");
     });
   }
 
-  /* ------------------------------------------------------------ 滚动揭示 */
+  /* 占位注释 */
   function initReveal() {
     U.qa("[data-stagger]").forEach(function (n) { n.classList.add("stagger"); });
     var list = U.qa(".reveal, .reveal--mask, .reveal--up, .reveal--zoom, .reveal--left, .reveal--right, .reveal--blur, .stagger");
@@ -2116,13 +2100,10 @@ document.addEventListener('click', function (e) {
     list.forEach(function (n) { io.observe(n); });
   }
 
-  /* ARC CORE开屏动画统一由 assets/media/arclight-logo.mp4 承担（见 arclight.html 内联脚本）；
-     旧的 SVG 线条 intro 已整段移除，不再叠加。 */
+  /* 占位注释 */
 
 
-  /* ------------------------------------------------------------ 视差层
-     design.md 的视差模式：只改 transform（translate3d），不改 top/margin/height；
-     量小（BLOG 长文页）且 prefers-reduced-motion 时完全关闭。 */
+  /* 占位注释 */
   var PARALLAX = [];
   function initParallax() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2136,7 +2117,7 @@ document.addEventListener('click', function (e) {
     PARALLAX.forEach(function (p) {
       var r = p.el.getBoundingClientRect();
       if (r.bottom < -120 || r.top > vh + 120) return;
-      var mid = r.top + r.height / 2 - vh / 2;   /* 相对视口中心的位移 */
+      var mid = r.top + r.height / 2 - vh / 2;   /* 占位注释 */
       var max = r.height * 0.09;
       var y = Math.max(-max, Math.min(max, -mid * p.rate));
       p.el.style.setProperty("--py", y.toFixed(2) + "px");
@@ -2155,13 +2136,13 @@ document.addEventListener('click', function (e) {
     });
   }
 
-  /* ------------------------------------------------------------ 启动 */
+  /* 占位注释 */
   function boot() {
     var page = pageKey();
 
-    /* 会员中心必须知道登录态才能渲染；其他页面先渲染，会话到了再补 */
+    /* 占位注释 */
     if (page === "member" || page === "account") {
-      /* 先把壳画出来（骨架屏），会话回来再重绘，避免整页空白 */
+      /* 占位注释 */
       paint();
       Auth.ready().then(function () {
         if (page === "member") memberHeroRerender();
@@ -2169,19 +2150,19 @@ document.addEventListener('click', function (e) {
         syncStaticNav();
       bindBookCta();
         renderNav();
-        renderSubnav();   /* 个人页/账户页属于ARC CORE子站，头像在顶栏 */
+        renderSubnav();   /* 占位注释 */
       }).catch(function () {});
       return;
     }
 
     paint();
-    bindBookCta();                 /* 先用当前缓存状态设定一次 */
+    bindBookCta();                 /* 占位注释 */
     Auth.ready().then(function () {
-      bindBookCta();               /* 会话回来后按真实会员状态修正 */
+      bindBookCta();               /* 占位注释 */
       if (window.__feRepaint) {
         try {
-          /* 会话回来后要重绘：否则会员看到的仍是未登录时的锁定态 */
-          /* 导航与顶栏也必须重绘，否则登录后仍显示「登录」 */
+          /* 占位注释 */
+          /* 占位注释 */
           syncStaticNav();
           renderNav();
           renderSubnav();
@@ -2215,9 +2196,7 @@ document.addEventListener('click', function (e) {
   else boot();
 })();
 
-/* ============================================================================
-   页面切换 · 青色幕布擦除（首页 ⇄ 内页 ⇄ 内页 统一）
-   ============================================================================ */
+/* 占位注释 */
 (function () {
   var KEY = 'fe-wipe';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2234,7 +2213,7 @@ document.addEventListener('click', function (e) {
   function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 
-  /* 进入页面：若由擦除跳转而来，则把幕布揭开 */
+  /* 占位注释 */
   if (!reduce && read(KEY) === '1') {
     write(KEY, '0');
     var el = curtain();
@@ -2247,7 +2226,7 @@ document.addEventListener('click', function (e) {
     });
   }
 
-  /* 离开页面：点击站内链接时先拉幕布，再跳转 */
+  /* 占位注释 */
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -2256,13 +2235,11 @@ document.addEventListener('click', function (e) {
     if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
     if (a.host && a.host !== location.host) return;
 
-    /* 同一个页面内只换参数（如课程 ?lesson=x）：原地渲染，不做整页跳转，也不放幕布 */
+    /* 占位注释 */
     var target;
     try { target = new URL(a.href, location.href); } catch (err) { target = null; }
     if (target && target.pathname === location.pathname) {
-      /* 同页链接一律拦截：不跳转、不拉幕布。
-         注意不能只在"参数不同"时拦截——连点第二下时参数已经相同，
-         会漏到下面的普通跳转分支，幕布就又出来了。 */
+      /* 占位注释 */
       e.preventDefault();
       if (target.search && target.search !== location.search) {
         history.replaceState(null, '', target.pathname + target.search + target.hash);

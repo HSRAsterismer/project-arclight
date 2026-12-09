@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>系统说明 · PROJECT ARCLIGHT</title>
-<meta name="description" content="PROJECT ARCLIGHT 的系统架构、技术选型、发布链路与工程指标。">
+<title>系统说明 · 示例标识</title>
+<meta name="description" content="系统架构、技术选型、发布链路与工程指标（占位演示）。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,8 @@
   .sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
   .sys-card{border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.025)}
   .sys-card b{display:block;font-family:var(--font-mono);font-size:26px;font-weight:600;color:var(--aqua);line-height:1.1}
-  .sys-card span{display:block;margin-top:8px;font-size:12.5px;color:var(--text-2)}
+  .sys-card span{display:block;margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--text-2)}
   .sys-card em{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--dim);font-family:var(--font-mono)}
-
-  /* 架构图 */
   .arch{display:grid;gap:10px;margin-top:6px}
   .arch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .arch-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:linear-gradient(160deg,rgba(48,220,213,.08),rgba(255,255,255,.02))}
@@ -34,15 +32,11 @@
   .arch-box span{display:block;margin-top:5px;font-size:11.5px;line-height:1.6;color:var(--text-2)}
   .arch-flow{display:flex;align-items:center;gap:8px;margin:10px 0;font-family:var(--font-mono);font-size:11px;color:var(--dim);flex-wrap:wrap}
   .arch-flow i{font-style:normal;color:var(--aqua)}
-
-  /* 发布链路 */
   .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-  .pipe-step{position:relative;border:1px solid var(--line-soft);border-radius:10px;padding:14px 12px;background:rgba(255,255,255,.02)}
+  .pipe-step{border:1px solid var(--line-soft);border-radius:10px;padding:14px 12px;background:rgba(255,255,255,.02)}
   .pipe-step b{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:var(--aqua)}
   .pipe-step span{display:block;margin-top:6px;font-size:12.5px;color:#fff;font-weight:600}
   .pipe-step em{display:block;margin-top:5px;font-style:normal;font-size:11px;line-height:1.6;color:var(--text-2)}
-
-  /* 后台示意 */
   .adm{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#03171a}
   .adm-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.03)}
   .adm-dot{width:9px;height:9px;border-radius:50%;background:rgba(48,220,213,.5)}
@@ -60,16 +54,9 @@
   .adm-tbl th{text-align:left;padding:8px 6px;color:var(--dim);font-weight:400;border-bottom:1px solid var(--line-soft);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em}
   .adm-tbl td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-2)}
   .adm-tbl td:first-child{color:#fff}
-
-  /* 决策清单 */
-  .decision{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .decision .sys-card b{font-size:13px;color:#fff;font-family:var(--font-sans,inherit);font-weight:700}
-  .decision .sys-card span{margin-top:8px;line-height:1.75}
-
   @media (max-width:860px){
     .arch-row{grid-template-columns:1fr 1fr}
     .pipe{grid-template-columns:1fr 1fr}
-    .decision{grid-template-columns:1fr}
     .adm-body{grid-template-columns:1fr}
     .adm-nav{display:flex;gap:6px;overflow:auto;border-right:0;border-bottom:1px solid var(--line-soft)}
     .adm-kpi{grid-template-columns:1fr 1fr}
@@ -82,95 +69,90 @@
 <main>
   <section class="sys-hero">
     <div class="wrap">
-      <div class="sys-kicker">System Design · 系统说明</div>
-      <h1 class="sys-h1">这套站点是怎么搭起来的</h1>
-      <p class="sys-lede">一个面向经营者的内容与会员平台：15 个前台页面、20 个业务接口、28 个后台接口、15 张数据表，包含会员体系、企业认证与子账号、课程播放与进度、站内预约、内容发布与审核、流量统计。以下为工程视角的拆解。</p>
+      <div class="sys-kicker">System · 系统说明</div>
+      <h1 class="sys-h1">这套站点的工程结构</h1>
+      <p class="sys-lede">静态优先的内容站 + 轻量 API + SQLite。下面是结构、规模、发布链路与几处关键取舍。所有业务文案与数据均为占位，仅用于展示系统形态。</p>
     </div>
   </section>
 
   <section class="sys">
     <div class="wrap">
 
-      <!-- 规模 -->
       <div class="sys-sec" style="margin-top:0">
         <h2><i>01</i>规模</h2>
-        <p class="sub">全部为实际代码量，不含依赖</p>
+        <p class="sub">实际代码量，不含依赖</p>
         <div class="sys-grid">
-          <div class="sys-card"><b>15</b><span>前台页面</span><em>HTML</em></div>
-          <div class="sys-card"><b>2,278</b><span>前端主逻辑</span><em>app.js</em></div>
+          <div class="sys-card"><b>15</b><span>页面</span><em>HTML</em></div>
+          <div class="sys-card"><b>2,278</b><span>前端逻辑</span><em>app.js</em></div>
           <div class="sys-card"><b>3,536</b><span>样式系统</span><em>style.css</em></div>
-          <div class="sys-card"><b>20</b><span>业务接口</span><em>api.mjs · 790 行</em></div>
-          <div class="sys-card"><b>28</b><span>后台接口</span><em>admin.mjs · 1,565 行</em></div>
-          <div class="sys-card"><b>1,813</b><span>后台控制台</span><em>console.js</em></div>
+          <div class="sys-card"><b>20</b><span>业务接口</span><em>api.mjs</em></div>
+          <div class="sys-card"><b>28</b><span>后台接口</span><em>admin.mjs</em></div>
+          <div class="sys-card"><b>1,813</b><span>控制台脚本</span><em>console.js</em></div>
           <div class="sys-card"><b>15</b><span>数据表</span><em>SQLite</em></div>
-          <div class="sys-card"><b>188</b><span>自动化测试脚本</span><em>Node + CDP</em></div>
+          <div class="sys-card"><b>188</b><span>测试脚本</span><em>Node + CDP</em></div>
         </div>
       </div>
 
-      <!-- 架构 -->
       <div class="sys-sec">
         <h2><i>02</i>架构</h2>
-        <p class="sub">静态优先，动态按需；同一台机器承载站点、接口与媒体</p>
-
+        <p class="sub">静态直出，动态按需；单机承载</p>
         <div class="arch">
           <div class="arch-row">
-            <div class="arch-box"><b>浏览器</b><span>原生 ES5 兼容 / 无框架<br>渐进增强</span></div>
-            <div class="arch-box"><b>Nginx</b><span>静态文件 / 反代 / 媒体 Range 请求</span></div>
-            <div class="arch-box"><b>API · Node</b><span>20 个业务接口<br>令牌鉴权 / 图形码 / 限流</span></div>
-            <div class="arch-box"><b>SQLite</b><span>15 张表<br>WAL / 每日备份</span></div>
+            <div class="arch-box"><b>浏览器</b><span>原生 JS / 无框架<br>渐进增强</span></div>
+            <div class="arch-box"><b>Nginx</b><span>静态文件 / 反向代理<br>媒体 Range</span></div>
+            <div class="arch-box"><b>API · Node</b><span>业务接口<br>令牌鉴权 / 图形码</span></div>
+            <div class="arch-box"><b>SQLite</b><span>单文件数据库<br>WAL / 每日备份</span></div>
           </div>
-          <div class="arch-flow"><i>静态页</i> ——→ <i>Nginx</i> ——→ <i>直接返回</i>　│　<i>写操作</i> ——→ <i>API</i> ——→ <i>SQLite</i></div>
+          <div class="arch-flow"><i>读</i> ——→ Nginx ——→ 直接返回　│　<i>写</i> ——→ API ——→ SQLite</div>
           <div class="arch-row">
-            <div class="arch-box"><b>后台控制台</b><span>内容 / 审核 / 发布 / 用户 / 流量 / 监控</span></div>
-            <div class="arch-box"><b>发布中心</b><span>草稿 → 预览 → 审核 → 发布 → 校验</span></div>
-            <div class="arch-box"><b>定时任务</b><span>内容抓取 / 改写 / 媒体下载 / 备份 / 健康检查</span></div>
-            <div class="arch-box"><b>媒体</b><span>课程视频 206 Range<br>开屏动画 / 封面图</span></div>
+            <div class="arch-box"><b>控制台</b><span>内容 / 审核 / 发布<br>用户 / 流量 / 监控</span></div>
+            <div class="arch-box"><b>发布中心</b><span>草稿 → 预览 → 审核<br>→ 发布 → 校验</span></div>
+            <div class="arch-box"><b>定时任务</b><span>抓取 / 清洗 / 备份<br>健康检查</span></div>
+            <div class="arch-box"><b>媒体</b><span>视频分段请求<br>图片与动画</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 发布链路 -->
       <div class="sys-sec">
         <h2><i>03</i>发布链路</h2>
-        <p class="sub">面向真实用户上线后，任何改动都必须先预览、再审核、才发布</p>
+        <p class="sub">改动必须先预览、再审核、才上线</p>
         <div class="pipe">
-          <div class="pipe-step"><b>STEP 01</b><span>改文件</span><em>存入草稿区，不触碰线上文件</em></div>
-          <div class="pipe-step"><b>STEP 02</b><span>预览</span><em>预览站优先读取草稿，看到的是发布后的样子</em></div>
-          <div class="pipe-step"><b>STEP 03</b><span>提交审核</span><em>生成版本号与逐条改动清单</em></div>
+          <div class="pipe-step"><b>STEP 01</b><span>改文件</span><em>存入草稿区，不触碰线上</em></div>
+          <div class="pipe-step"><b>STEP 02</b><span>预览</span><em>预览站优先读取草稿</em></div>
+          <div class="pipe-step"><b>STEP 03</b><span>提交审核</span><em>生成版本号与改动清单</em></div>
           <div class="pipe-step"><b>STEP 04</b><span>审核通过</span><em>审核与发布权限分离</em></div>
-          <div class="pipe-step"><b>STEP 05</b><span>发布上线</span><em>自动备份旧文件 → 写入 → 线上哈希校验</em></div>
+          <div class="pipe-step"><b>STEP 05</b><span>发布</span><em>备份 → 写入 → 哈希校验</em></div>
         </div>
       </div>
 
-      <!-- 后台 -->
       <div class="sys-sec">
-        <h2><i>04</i>后台界面</h2>
-        <p class="sub">示意样式，数据为虚构</p>
+        <h2><i>04</i>控制台示意</h2>
+        <p class="sub">样式示意，数据为占位</p>
         <div class="adm">
-          <div class="adm-top"><span class="adm-dot"></span><span>PROJECT ARCLIGHT · 控制台</span></div>
+          <div class="adm-top"><span class="adm-dot"></span><span>PLACEHOLDER · 控制台</span></div>
           <div class="adm-body">
             <div class="adm-nav">
               <div class="on">概览</div>
               <div>发布中心</div>
               <div>审核台</div>
-              <div>内容管理</div>
-              <div>预约排期</div>
-              <div>流量分析</div>
+              <div>内容</div>
+              <div>排期</div>
+              <div>流量</div>
               <div>用户</div>
             </div>
             <div class="adm-main">
               <div class="adm-kpi">
-                <div><b>12</b><span>今日访问</span></div>
+                <div><b>—</b><span>今日访问</span></div>
                 <div><b>3</b><span>待审版本</span></div>
-                <div><b>6</b><span>本周预约</span></div>
+                <div><b>6</b><span>本周排期</span></div>
                 <div><b>8</b><span>监控项</span></div>
               </div>
               <table class="adm-tbl">
                 <thead><tr><th>时间</th><th>类型</th><th>内容</th><th>状态</th></tr></thead>
                 <tbody>
-                  <tr><td>12-10 19:30</td><td>答疑会</td><td>演示会员 · 剩余 3 次</td><td>待进行</td></tr>
-                  <tr><td>12-12 10:00</td><td>启航体检</td><td>示例科技 · 访谈 + 会诊</td><td>待进行</td></tr>
-                  <tr><td>12-26 14:00</td><td>线上内训</td><td>团队专场 · 30 人</td><td>待进行</td></tr>
+                  <tr><td>00-00 00:00</td><td>类型 A</td><td>占位条目一</td><td>待处理</td></tr>
+                  <tr><td>00-00 00:00</td><td>类型 B</td><td>占位条目二</td><td>待处理</td></tr>
+                  <tr><td>00-00 00:00</td><td>类型 C</td><td>占位条目三</td><td>待处理</td></tr>
                 </tbody>
               </table>
             </div>
@@ -178,27 +160,24 @@
         </div>
       </div>
 
-      <!-- 关键决策 -->
       <div class="sys-sec">
-        <h2><i>05</i>几个关键取舍</h2>
-        <p class="sub">为什么这么做，比做了什么更重要</p>
-        <div class="decision">
-          <div class="sys-card"><b>静态优先，不上框架</b><span>内容站的首屏速度与可维护性优先。页面直出 HTML，交互用原生 JS 渐进增强；不引入构建链，改一行样式就能上线。</span></div>
-          <div class="sys-card"><b>单机承载，先把成本压住</b><span>2 核 3.9G 一台机器跑 Nginx + Node + SQLite + 媒体。用 WAL、Range 请求、缓存头把并发与带宽压到可接受范围，规模上来再拆。</span></div>
-          <div class="sys-card"><b>发布必须可回滚</b><span>每次发布先备份被覆盖的文件，再写入，最后用线上哈希校验。校验不过就标记失败并保留日志，人可以立刻回退。</span></div>
-          <div class="sys-card"><b>权益与预约做成数据，不做文案</b><span>次数、有效期、场次容量都在库里算，不在页面上写死。改文案与改规则是两件事，后者不会因为漏改一处而失真。</span></div>
+        <h2><i>05</i>几个取舍</h2>
+        <p class="sub">为什么这么做</p>
+        <div class="sys-grid">
+          <div class="sys-card"><b style="font-size:14px;color:#fff">静态优先</b><span>页面直出 HTML，交互用原生 JS 渐进增强；不引构建链，改一行样式即可上线。</span></div>
+          <div class="sys-card"><b style="font-size:14px;color:#fff">单机承载</b><span>一台机器跑 Nginx + Node + SQLite；用 WAL、Range、缓存头把成本压住，规模上来再拆。</span></div>
+          <div class="sys-card"><b style="font-size:14px;color:#fff">可回滚</b><span>发布前备份被覆盖文件，发布后哈希校验；校验失败标记失败并留日志。</span></div>
+          <div class="sys-card"><b style="font-size:14px;color:#fff">数据驱动</b><span>列表、额度、排期都从库里算，不写在页面上；改规则不会因漏改一处而失真。</span></div>
         </div>
       </div>
 
-      <!-- 脱敏说明 -->
       <div class="sys-sec">
         <h2><i>06</i>关于这份演示</h2>
-        <p class="sub">作品集用的脱敏副本</p>
+        <p class="sub">全部内容已占位化</p>
         <div class="sys-card" style="max-width:none">
-          <span style="font-size:13px;line-height:1.9">
-            本副本由真实项目导出：品牌、合作方、云厂商、价格、联系方式与域名均已替换为代号或占位；
-            所有用户、预约、订单数据为虚构；接口由浏览器内的 Mock 层接管，不连接任何后端，也不收集任何信息。
-            视觉系统、页面结构、交互逻辑与真实项目一致。
+          <span>
+            本副本由真实项目导出后做了占位化处理：品牌、标识、文案、数据、图片文字全部替换为占位内容，
+            页面结构、样式系统与交互逻辑保持不变。所有接口由浏览器内的 Mock 层接管，不连接任何后端。
           </span>
         </div>
       </div>
