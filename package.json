@@ -1,0 +1,14 @@
+{
+  "name": "project-arclight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROJECT ARCLIGHT — 脱敏可交互作品集",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "serve": "python -m http.server 8099"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.6.0"
+  }
+}
