@@ -2,7 +2,7 @@
    注册 / 登录 页 · 移植自第一个模板（Keylight sign-in，左右分栏）
    结构与动效沿用模板：1470×900 设计帧 + --u 缩放、左品牌栏（keyhole 背景、
    呼吸光层、评价卡跑马灯、被信赖行）、右表单栏、WAAPI 入场时间线。
-   文案与品牌本地化为「PRODUCTA PRODUCTX / PLACEHOLDER PROJ」，配色与字体沿用本站，
+   文案与品牌本地化为「ARC CORE ARCLIGHT / PROJECT ARCLIGHT」，配色与字体沿用本站，
    本文件只服务 register / login 两个页面，不并入 style.css。
    ========================================================================= */
 

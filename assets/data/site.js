@@ -1,5 +1,5 @@
 /* 占位注释 */
-window.PRODUCTX = {
+window.ARCLIGHT = {
   /* 占位注释 */
   apiBase: "/api",
 
@@ -8,16 +8,16 @@ window.PRODUCTX = {
   meta: {
     contentVersion: "v5.1.0",
     lastUpdated: "2026-12-04",
-    company: "PLACEHOLDER PROJ",
-    companyLatin: "PRODUCTX",
+    company: "PROJECT ARCLIGHT",
+    companyLatin: "ARCLIGHT",
     companyDesc: "占位示例文案占位示例文案",
     slogan: "占位示例文案占位示例文案",
     category: "占位示例文案占位示例文案",
-    categoryLatin: "PRODUCTX",
-    brand: "PRODUCTX",
-    brandCN: "PRODUCTA",
-    product: "PRODUCTA · 占位示例",
-    productLatin: "PRODUCTX",
+    categoryLatin: "ARCLIGHT",
+    brand: "ARCLIGHT",
+    brandCN: "ARC CORE",
+    product: "ARC CORE · 占位示例",
+    productLatin: "ARCLIGHT",
     productSlogan: "占位示例，占位示例",
     productCredit: "占位示例文案 · 占位示例",
     scope: "占位示 · 占位示例 + 占位示例文"
@@ -25,17 +25,17 @@ window.PRODUCTX = {
 
   /* 占位注释 */
   nav: [
-    { label: "首页", href: "index.html", key: "home" },
-    { label: "产品", href: "product.html", key: "product" },
-    { label: "PRODUCTA", href: "arclight.html", key: "arclight" },
+    { label: "占位", href: "index.html", key: "home" },
+    { label: "占位", href: "product.html", key: "product" },
+    { label: "ARC CORE", href: "arclight.html", key: "arclight" },
     { label: "NEWS", href: "blog.html", key: "blog" },
     { label: "占位示例", href: "system.html", key: "system" },
-    { label: "联系我们", href: "contact.html", key: "contact" }
+    { label: "占位示例", href: "contact.html", key: "contact" }
   ],
 
   /* 占位注释 */
   arclightNav: [
-    { label: "关于PRODUCTA", href: "arclight.html", key: "arclight", note: "占位示例文案占位示" },
+    { label: "占位ARC CORE", href: "arclight.html", key: "arclight", note: "占位示例文案占位示" },
     { label: "占位示例", href: "courses.html", key: "courses", note: "占位示例 · 占位示例" },
     { label: "占位示例", href: "member.html", key: "member", note: "占位示例文案占" }
   ],
@@ -44,37 +44,37 @@ window.PRODUCTX = {
   navDropdowns: {
     product: {
       kicker: "占位示例",
-      note: "占位示例文案占位示例文，占PRODUCTA；占位示例文案占位示例文案占，占MTHD1。",
+      note: "占位示例文案占位示例文，占ARC CORE；占位示例文案占位示例文案占，占PLATO。",
       items: [
         {
-          no: "01", t: "PRODUCTA", sub: "PRODUCTX · FLAGSHIP",
+          no: "01", t: "ARC CORE", sub: "ARCLIGHT · FLAGSHIP",
           d: "占位，AI 占位，占位示例。占位示例文案，占位示例文案占位示例文案。",
           tags: ["占位示例", "占位示例", "占位"],
-          href: "arclight.html", cta: "占位PRODUCTA"
+          href: "arclight.html", cta: "占位ARC CORE"
         },
         {
-          no: "02", t: "MTHD1", sub: "MTHD1",
+          no: "02", t: "PLATO", sub: "PLATO",
           d: "占位，占位示，占位示。占位示例文案占位示例文案占位示例，占位示例文。",
           tags: ["占位", "占位示", "占位示"],
-          href: "build.html", cta: "占位MTHD1"
+          href: "build.html", cta: "占位PLATO"
         }
       ]
     }
   },
 
   hero: {
-    kicker: "PRODUCTX · OPERATING INTELLIGENCE PLATFORM",
-    titleLines: ["PLACEHOLDER PROJ —", "占位示例文，占位示例文案"],
-    desc: "占位示例文案占位示例文案，占位示例文案占位，占位示例文案占位示例、占位示。占位示例文案「PRODUCTA」，占位示例，占位示例。",
+    kicker: "ARCLIGHT · OPERATING INTELLIGENCE PLATFORM",
+    titleLines: ["PROJECT ARCLIGHT —", "占位示例文，占位示例文案"],
+    desc: "占位示例文案占位示例文案，占位示例文案占位，占位示例文案占位示例、占位示。占位示例文案「ARC CORE」，占位示例，占位示例。",
     primaryCta: { label: "占位示例文案", href: "product.html" },
-    secondaryCta: { label: "占位PRODUCTA", href: "arclight.html" },
+    secondaryCta: { label: "占位ARC CORE", href: "arclight.html" },
     coverPrompt: "abstract dark technology key visual, near black background, luminous flowing teal and cyan light ribbons sweeping diagonally, turquoise glow trails with bokeh particles, deep blue hints, minimal geometric, subtle film grain, high end conference stage aesthetic, cinematic, no text",
     coverSize: "landscape_16_9"
   },
 
   /* 占位注释 */
   ticker: [
-    "PRODUCTX",
+    "ARCLIGHT",
     "占位示例文案占位",
     "占位示例",
     "占位示例文案占",
@@ -170,7 +170,7 @@ window.PRODUCTX = {
     { date: "2023 · 占位示例", t: "占位示例文案占位示例文", d: "占位示例文案占位示例文案占位示例文案。占位示例文案占位示例文案占位示例——占位示例文案占位示：占位示例文案，占位示例文案占位示例文案占位。" },
     { date: "2024 · 占位", t: "占位示例文案占", d: "ERP、MES、CRM、占位示例文案占位示例文案占。占位示例文案占位示例文，占位示例文案占位示例文案占位示。" },
     { date: "2025 · 占位", t: "占位示例，占位示例", d: "占位示、占位、占位、占位、占位示例文案占位示例。占位示例文案占位示例：占位示「占位示例文案」，占位示「占位示，占位示例文案占」。" },
-    { date: "2026 · 占位示", t: "PRODUCTA占位", d: "占位示例文案占位示例：占位示例，占位示例文案。占位示例文案占位示例文。" }
+    { date: "2026 · 占位示", t: "ARC CORE占位", d: "占位示例文案占位示例：占位示例，占位示例文案。占位示例文案占位示例文。" }
   ],
 
   /* 占位注释 */
@@ -207,7 +207,7 @@ window.PRODUCTX = {
 
     /* 占位注释 */
     trending: [
-      { date: "2026-11-11", tag: "产品", title: "Claude 占位示例", summary: "Meetings、Whiteboards、Sheets 占位，占位示例文案占位示例。", source: "The Tech Pulse" },
+      { date: "2026-11-11", tag: "占位", title: "Claude 占位示例", summary: "Meetings、Whiteboards、Sheets 占位，占位示例文案占位示例。", source: "The Tech Pulse" },
       { date: "2026-11-10", tag: "占位", title: "Meta 占位示例文案占位示 Muse Ember", summary: "占位示例文案占位示 token 0.1 占位，占位示例文案占位示例。", source: "占位示例文" },
       { date: "2026-11-10", tag: "占位", title: "占位 ERNIE 5.5 Flash 占 OpenRouter", summary: "100 占 token 占位示，占位示例、占位示例文案占位。", source: "daily-diff" },
       { date: "2026-11-16", tag: "占位", title: "占位 Ironwood TPU 占位示例文 RL 占位", summary: "640 占 TPU 占 18.02 占位示例文案占位示例，占位示例文案占位 3%。", source: "占位示例" },
@@ -244,11 +244,11 @@ window.PRODUCTX = {
     lead: "占位示例文案，占位示例。占位示例文案占位示例：占位示例文案占位示例文案、占位示例文案占、占位示例文案。",
     channels: [
       { no: "01", t: "占位示例文案", d: "120 占位，占位示、占位、占位示例文。", action: { label: "占位示", href: "mailto:hello@example.com" } },
-      { no: "02", t: "PRODUCTA", d: "占位、占位示例文案占。", action: { label: "占位PRODUCTA", href: "arclight.html" } },
+      { no: "02", t: "ARC CORE", d: "占位、占位示例文案占。", action: { label: "占位ARC CORE", href: "arclight.html" } },
       { no: "03", t: "占位示例文", d: "占位示例、占位示例、占位示例。", action: { label: "占位示例文案", href: "courses.html" } }
     ],
     info: [
-      { k: "邮箱", v: "hello@example.com" },
+      { k: "占位", v: "hello@example.com" },
       { k: "占位", v: "arc-demo" },
       { k: "占位", v: "占位 · 占位示例文案占" }
     ],
@@ -258,7 +258,7 @@ window.PRODUCTX = {
       fields: [
         { name: "name", label: "占位", type: "text", placeholder: "占位示例", required: true },
         { name: "company", label: "占位", type: "text", placeholder: "占位示例", required: true },
-        { name: "phone", label: "手机号", type: "tel", placeholder: "11 占位示例", required: true },
+        { name: "phone", label: "占位示", type: "tel", placeholder: "11 占位示例", required: true },
         { name: "industry", label: "占位", type: "text", placeholder: "占：占位示例 / 占位示例", required: false },
         { name: "need", label: "占位示例文案", type: "textarea", placeholder: "占位示例文，占位：占位示例文案占位示，占位示例文案占位", required: true }
       ]
@@ -329,7 +329,7 @@ window.PRODUCTX = {
     steps: [
       { no: "01", t: "占位示例文", d: "占位示例文案占位示。" },
       { no: "02", t: "占位示例", d: "占位示例文案占位示例文案占位示，占位示例文案占位示 10 占位示例文案。" },
-      { no: "03", t: "占位示例文", d: "占位示例文案占位示（姓名 + 手机号 + 占位），占位示例文案占位示例文案。" },
+      { no: "03", t: "占位示例文", d: "占位示例文案占位示（占位 + 占位示 + 占位），占位示例文案占位示例文案。" },
       { no: "04", t: "占位示例", d: "占位示例文案占位示例文案占位示例文案占位示例文案占位示。" }
     ],
     rights: [
@@ -338,14 +338,14 @@ window.PRODUCTX = {
       "占位示例文案、占位示例文案，占位示例文案。",
       "占位示例文案占位示，占位示例文案占。"
     ],
-    note: "占位示例文案占位示，占位示例文PRODUCTA占位示例文；占位示例文案占位示例文案占。"
+    note: "占位示例文案占位示，占位示例文ARC CORE占位示例文；占位示例文案占位示例文案占。"
   },
 
   series: [
     {
       id: "arcadia-ai-plus",
       title: "AI+ 占位示例：占位示例",
-      sub: "PARTNER AI PLUS · EFFICIENCY",
+      sub: "ARCADIA AI PLUS · EFFICIENCY",
       level: "占位",
       tags: ["占位示", "AI+"],
       credit: "AI+ 占位示例",
@@ -383,7 +383,7 @@ window.PRODUCTX = {
 
   faq: [
     { q: "占位示例文案占？", a: "占位示例文、占位示例文案，占 AI 占位示例文：占位示、占位示、占位示例文、占位示例文案占位示，占位示例文案占位示例文案。" },
-    { q: "PRODUCTA占位示例文案占位？", a: "PRODUCTA（PRODUCTX）占位示例文案占，占PLACEHOLDER PROJ × PARTNER 占位示例，占位示「占位 AI 占位示例」：占位示例文案占，占位示例文案占；占位示例文案占位示例、占位示例文案占位，占位示例文案，占位 17 占位示；占位 16 占位示例文（10 占位示例文）占位示例文案占位示例文。" },
+    { q: "ARC CORE占位示例文案占位？", a: "ARC CORE（ARCLIGHT）占位示例文案占，占PROJECT ARCLIGHT × ARCADIA 占位示例，占位示「占位 AI 占位示例」：占位示例文案占，占位示例文案占；占位示例文案占位示例、占位示例文案占位，占位示例文案，占位 17 占位示；占位 16 占位示例文（10 占位示例文）占位示例文案占位示例文。" },
     { q: "占位示例文案占？", a: "占 90 占位：占位 60 占位 + 占位 30 占位。占位示例文、占位、占位示例文案，占位示例文案占位示例文案占位；占位 5 占位示例文案占位示《AI 占位示例》，占「占位示例文案占位示例」。" },
     { q: "占位示例文案？", a: "1 占，占位 1 占，占位 90 占位，占 30 占位示。占位示例文案占位示，占位示例文案占位示例文案占位示例文案占位示例文案，占位示例文案。" },
     { q: "占位示例文案占位示例文？", a: "占位示。占位示例文案占位示例文案占位示，占位示例文案占位示例文案占位示例文案，占位示例文案占。" },

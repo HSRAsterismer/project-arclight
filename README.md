@@ -1,12 +1,28 @@
-# PROJECT ARCLIGHT
+# PLACEHOLDER
 
-**一个面向经营者的内容与会员平台 · 可交互作品集副本**
+**内容与账户平台的可交互作品集副本**
 
-15 个前台页面、6 个独立设计的案例页、会员与权益体系、站内预约、内容发布与审核链路。
+样式系统、页面结构、交互逻辑来自真实项目；**文案、数据、图片、标识全部为占位内容**。
 
-数据全部虚构，接口由浏览器内的 Mock 层接管，不连接任何后端。
+数据虚构，接口由浏览器内 Mock 层接管，不连接任何后端。
 
 **[→ 在线演示](https://hsrasterismer.github.io/project-arclight/)**
+
+---
+
+## 占位范围
+
+| 类别 | 状态 |
+|---|---|
+| 界面文案 | 全部替换为等长占位文字 |
+| 数据（列表 / 卡片 / 账户 / 额度） | 全部虚构 |
+| 图片（封面 / 条目图 / OG 图 / 背景） | 全部换成等尺寸占位图 |
+| 标识（logo / favicon） | 占位图形 |
+| 开屏动画 | 已移除 |
+| 品牌口号 | 已替换 |
+| 样式系统 / 布局 / 动效 / 交互 | **保留**（这是作品集要展示的部分） |
+
+占位文字与原文字**字符数一致**，所以每个页面的元素数量与页面高度都与原版逐页对齐，不会出现「占位把版撑坏」的情况。
 
 ---
 
@@ -16,15 +32,15 @@
 
 [![首页](preview/01-home.jpg)](https://hsrasterismer.github.io/project-arclight/index.html)
 
-### 产品 · 三本书的 3D 场景
+### 产品 · 3D 场景
 
 [![产品](preview/02-product.jpg)](https://hsrasterismer.github.io/project-arclight/product.html)
 
-### 项目库 · 六张卡片进入六套独立设计的案例页
+### 条目库 · 六张卡片进入六套独立设计
 
-[![项目库](preview/03-cases.jpg)](https://hsrasterismer.github.io/project-arclight/build.html)
+[![条目库](preview/03-cases.jpg)](https://hsrasterismer.github.io/project-arclight/build.html)
 
-### 账户设置 · 会员权益与预约
+### 账户设置
 
 [![账户设置](preview/04-account.jpg)](https://hsrasterismer.github.io/project-arclight/account.html)
 
@@ -34,15 +50,13 @@
 
 ---
 
-## 怎么跑起来
-
-纯静态，无构建步骤：
+## 跑起来
 
 ```bash
 git clone https://github.com/HSRAsterismer/project-arclight.git
 cd project-arclight
 python -m http.server 8099
-# 打开 http://127.0.0.1:8099
+# http://127.0.0.1:8099
 ```
 
 也可以直接双击 `index.html`。
@@ -54,7 +68,7 @@ python -m http.server 8099
 密码    demo12345
 ```
 
-这是「已认证会员」账号，能看到蓝 V、企业信息与三项权益。也可以自己注册新号——数据只写进浏览器本地。
+数据只写进浏览器本地（localStorage），不会上传。
 
 ---
 
@@ -63,16 +77,16 @@ python -m http.server 8099
 | 页面 | 文件 | 说明 |
 |---|---|---|
 | 首页 | `index.html` | 6 屏叙述式首页、滚动吸附、开场动效 |
-| 产品 | `product.html` | 三本书的 WebGL 场景，可悬停与点击 |
-| 会员产品 | `arclight.html` | 开屏动画、3D 棱镜首屏 |
-| 项目库 | `build.html` | 6 张卡片，进入 6 个独立设计的案例页 |
-| 课程 | `courses.html` | 课程列表、播放器、学习进度 |
+| 产品 | `product.html` | 三本书的 WebGL 场景 |
+| 产品详情 | `arclight.html` | 3D 棱镜首屏（开屏动画已移除） |
+| 条目库 | `build.html` | 6 张卡片，进入 6 个独立设计的条目页 |
+| 列表 | `courses.html` | 列表、播放器、进度 |
 | 资讯 | `blog.html` · `article.html` | 列表与正文 |
-| 会员中心 | `member.html` | 学习进度、权益概览 |
-| 账户设置 | `account.html` | 资料、密码、企业认证、权益预约 |
+| 账户 | `member.html` | 进度与概览 |
+| 账户设置 | `account.html` | 资料、密码、组织认证、额度与排期 |
 | 登录 / 注册 | `login.html` · `register.html` | 图形验证码、会话保持 |
-| 系统说明 | `system.html` | 架构、规模、发布链路、后台示意 |
-| 404 / 隐私 | `404.html` · `privacy.html` | 兜底与声明 |
+| 系统说明 | `system.html` | 架构、规模、发布链路、控制台示意 |
+| 404 / 声明 | `404.html` · `privacy.html` | 兜底与声明 |
 
 ---
 
@@ -80,42 +94,24 @@ python -m http.server 8099
 
 | 项 | 数量 |
 |---|---|
-| 前台页面 | 15 |
-| 前端主逻辑 | 2,278 行（`assets/js/app.js`） |
+| 页面 | 15 |
+| 前端逻辑 | 2,278 行（`assets/js/app.js`） |
 | 样式系统 | 3,536 行（`assets/css/style.css`） |
-| 业务接口（原系统） | 20 个 |
-| 后台接口（原系统） | 28 个 |
-| 数据表 | 15 张 |
-| 自动化测试脚本 | 188 个 |
-
----
-
-## 哪些是真的，哪些是假的
-
-**真的**
-
-- 全部页面结构、样式系统、交互逻辑
-- 3D 书本与棱镜首屏、开屏动画、滚动叙事
-- 会员体系前端状态机（未登录 / 普通 / 会员 / 企业认证 / 子账号）
-- 响应式布局（1440 / 1024 / 768 / 390 四档验证）
-
-**假的**
-
-- 品牌、合作方、云厂商、价格、联系方式、域名均为代号或占位
-- 用户、预约、企业、课程数据为虚构
-- `/api/*` 请求由 `assets/js/mock-api.js` 在浏览器内接管
-- 课程播放使用公开示例视频
+| 业务接口（原系统） | 20 |
+| 后台接口（原系统） | 28 |
+| 数据表 | 15 |
+| 自动化测试脚本 | 188 |
 
 ---
 
 ## 自动化检查
 
-每次 push 会跑两件事（见 `.github/workflows/check.yml`）：
+每次 push 会跑（见 `.github/workflows/check.yml`）：
 
-1. **死链检查**：扫描所有页面的 `href` / `src`，确认站内目标都存在
-2. **运行时报错检查**：用无头 Chrome 打开每个页面，收集 `console.error` 与未捕获异常
+1. **死链扫描**：所有页面的 `href` / `src`
+2. **运行时报错**：无头 Chrome 逐页打开，收集 `console.error` 与未捕获异常
 
-本地也可以跑：
+本地：
 
 ```bash
 npm install
@@ -126,4 +122,4 @@ node scripts/check.mjs
 
 ## 许可
 
-页面与代码仅作作品展示，其中的文案、图形与交互设计版权归作者所有。
+页面与代码仅作作品展示；占位文案与占位图形可自由替换。
