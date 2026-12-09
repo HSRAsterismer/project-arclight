@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本周涌现 · EMERGENCE WEEKLY | PROJECT ARCLIGHT</title>
+<meta name="description" content="每周一更：这一周真正发生的 AI 大事、潮流资讯与前沿项目。只记发生了什么，以及它改变了什么。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+<style>
+  /* =========================================================
+     NEWS 周刊：报头 / 刊头 / 大事件 / 潮流资讯 / 前沿项目
+     标题用中文衬线，正文无衬线
+     ========================================================= */
+  .mg { --serif: "Noto Serif SC", "Songti SC", Georgia, serif; }
+  .mg-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 6.95vw, 120px); }
+
+  .mast {
+    border-top: 2px solid var(--line-2); border-bottom: 1px solid var(--line-soft);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    padding: 13px 0 12px; margin-top: calc(var(--nav-h) + 18px);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--muted);
+    text-transform: uppercase; flex-wrap: wrap;
+  }
+  .mast b { color: var(--text); font-weight: 600; letter-spacing: .18em; }
+  .mast i { font-style: normal; color: var(--aqua); }
+
+  .masthead { padding: clamp(28px, 4.6vw, 60px) 0 clamp(22px, 3.2vw, 40px); border-bottom: 1px solid var(--line-soft); }
+  .masthead__t {
+    margin: 0; font-family: var(--serif); font-weight: 900; color: #fff;
+    font-size: clamp(44px, 8.2vw, 128px); line-height: 1; letter-spacing: -.02em;
+  }
+  .masthead__t em { font-style: normal; color: var(--aqua); }
+  .masthead__row {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(22px, 3.6vw, 56px);
+    align-items: start; margin-top: clamp(20px, 2.8vw, 34px);
+  }
+  .masthead__deck {
+    columns: 2; column-gap: 26px; column-rule: 1px solid var(--line-soft); margin: 0;
+    font-size: 14.5px; line-height: 1.9; font-weight: 300; color: var(--dim);
+  }
+  .masthead__meta {
+    display: grid; grid-template-columns: repeat(2, auto); gap: 9px 26px; justify-content: start;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--muted);
+  }
+  .masthead__meta span { white-space: nowrap; }
+
+  /* 栏目条 */
+  .rubric {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: clamp(30px, 4vw, 54px) 0 13px; border-bottom: 2px solid var(--line-2);
+    margin-bottom: clamp(20px, 2.6vw, 32px);
+  }
+  .rubric h2 {
+    margin: 0; font-family: var(--serif); font-weight: 700; color: #fff;
+    font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.01em;
+  }
+  .rubric h2 small {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em;
+    color: var(--aqua); margin-right: 12px; vertical-align: middle;
+  }
+  .rubric span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); }
+
+  /* 封面主文 */
+  .lead {
+    padding-bottom: clamp(26px, 3.4vw, 44px); border-bottom: 1px solid var(--line-soft);
+  }
+  .lead__k { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 15px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--cyan); }
+  .lead__k::before { content: ""; width: 26px; height: 1px; background: var(--cyan); }
+  .lead__t { margin: 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(25px, 3.1vw, 44px); line-height: 1.26; letter-spacing: -.01em; }
+  .lead__d { margin: 16px 0 0; max-width: 46ch; font-size: clamp(14px, 1vw, 16px); line-height: 1.9; font-weight: 300; color: var(--dim); }
+  .lead__d::first-letter { float: left; font-family: var(--serif); font-size: 3em; line-height: .88; padding: 3px 10px 0 0; color: var(--aqua); font-weight: 900; }
+  .src { display: block; margin-top: 16px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .13em; color: var(--muted); }
+  .lead__fig { margin: 0; }
+  .lead__fig img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border: 1px solid rgba(48,220,213,.22); border-radius: 4px; }
+  .lead__fig figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--muted); }
+
+  /* 其余大事件：三列 */
+  .ev3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(22px, 3.2vw, 52px); }
+  .ev3__row { padding: clamp(20px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--line-soft); }
+  .ev3__k { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; color: var(--aqua); margin-bottom: 10px; }
+  .ev3__t { margin: 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.42; letter-spacing: -.01em; }
+  .ev3__d { margin: 10px 0 0; font-size: 13.5px; line-height: 1.8; font-weight: 300; color: var(--dim); }
+
+  /* 潮流资讯：两列列表 */
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(26px, 4vw, 64px); }
+  .flow__row {
+    display: grid; grid-template-columns: 62px 1fr; gap: 16px; align-items: start;
+    padding: 18px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .flow__meta { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--muted); padding-top: 3px; }
+  .flow__meta b { display: block; color: var(--aqua); font-weight: 500; margin-bottom: 5px; }
+  .flow__t { margin: 0; font-size: clamp(15px, 1.15vw, 17px); font-weight: 700; line-height: 1.5; color: var(--text); letter-spacing: -.005em; }
+  .flow__d { margin: 7px 0 0; font-size: 13px; line-height: 1.75; font-weight: 300; color: var(--dim); }
+
+  /* 前沿项目：两列卡片 */
+  .proj { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+  .proj__c {
+    display: block; padding: clamp(18px, 2vw, 26px);
+    border: 1px solid rgba(48,220,213,.18); border-radius: 8px; background: rgba(0,44,48,.2);
+    transition: border-color .3s, transform .3s, background .3s;
+  }
+  .proj__c:hover { border-color: rgba(48,220,213,.5); transform: translateY(-3px); background: rgba(0,44,48,.32); }
+  .proj__k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+  .proj__t { margin: 10px 0 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.01em; }
+  .proj__d { margin: 10px 0 0; font-size: 13.5px; line-height: 1.8; font-weight: 300; color: var(--dim); }
+  .proj__src { display: block; margin-top: 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; color: var(--muted); }
+  a.proj__c { text-decoration: none; color: inherit; }
+
+  .colophon {
+    margin-top: clamp(40px, 6vw, 80px); padding: clamp(30px, 4vw, 52px) 0 0;
+    border-top: 2px solid var(--line-2); text-align: center;
+  }
+  .colophon h2 { margin: 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(24px, 3vw, 42px); line-height: 1.3; }
+  .colophon p { margin: 16px auto 28px; max-width: 40ch; color: var(--dim); font-size: 14.5px; line-height: 1.8; font-weight: 300; }
+  .colophon .acts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .lead__t a, .ev3__t a, .flow__t a { color: inherit; text-decoration: none; transition: color .25s; display: inline-block; padding: 5px 0; }
+  .lead__t a:hover, .ev3__t a:hover, .flow__t a:hover { color: var(--aqua); }
+
+  @media (max-width: 980px) {
+    .masthead__row, .lead { grid-template-columns: 1fr; }
+    .masthead__deck { columns: 1; }
+    .ev3, .flow, .proj { grid-template-columns: 1fr; }
+    .lead__fig { order: -1; }
+  }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="本周涌现 · EMERGENCE WEEKLY">
+<meta property="og:description" content="每周一更：这一周真正发生的 AI 大事、潮流资讯与前沿项目。只记发生了什么。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/blog.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/blog.html">
+</head>
+<body data-page="blog">
+<header id="nav"></header>
+
+<main class="mg">
+  <div class="mg-wrap">
+
+    <div class="mast">
+      <span><b>PROJECT ARCLIGHT</b> ARCLIGHT</span>
+      <span>NEWS <i>/</i> 本周涌现</span>
+      <span id="issue-no">NO.47 <i>/</i> 2026.11.19</span>
+    </div>
+
+    <div class="masthead">
+      <h1 class="masthead__t">本周<em>涌现</em></h1>
+      <div class="masthead__row">
+        <p class="masthead__deck">每周一更。这一周真正发生的事：大事件、潮流资讯、前沿项目。我们只记发生了什么，以及它改变了谁的判断——不做预测，不做转发。</p>
+        <div class="masthead__meta">
+          <span id="meta-week">第 47 周</span><span id="meta-range">2026.11.16 — 11.22</span>
+          <span id="meta-updated">更新至 2026-11-19</span><span>来源随条目标注</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 大事件 -->
+    <div class="rubric">
+      <h2><small>01</small>大事件</h2>
+      <span>THE WEEK</span>
+    </div>
+    <article class="lead" id="lead"></article>
+    <div class="ev3" id="ev3"></div>
+
+    <!-- 02 潮流资讯 -->
+    <div class="rubric">
+      <h2><small>02</small>潮流资讯</h2>
+      <span>TRENDING</span>
+    </div>
+    <div class="flow" id="flow"></div>
+
+    <!-- 03 前沿项目 -->
+    <div class="rubric">
+      <h2><small>03</small>前沿项目</h2>
+      <span>PROJECTS</span>
+    </div>
+    <div class="proj" id="proj"></div>
+
+    <div class="colophon">
+      <h2>这些事，会改变<br>你的经营判断吗？</h2>
+      <p>我们每周花时间读它，是因为它迟早会出现在企业的流程里。如果你想知道它落进你的业务要多少钱，先做一次诊断。</p>
+      <div class="acts">
+        <a class="btn btn--accent btn--lg" href="arclight.html" data-book-cta>预约一次进场</a>
+        <a class="btn btn--lg" href="arclight.html">了解ARC CORE</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+<script>
+(async function () {
+  /* 数据源：优先读 news.json（自动抓取器写入），失败则退回 site.js 里的静态数据 */
+  var B = null;
+  try {
+    var res = await fetch('assets/data/news.json', { cache: 'no-store' });
+    if (res.ok) B = await res.json();
+  } catch (e) { /* file:// 或 404 时走兜底 */ }
+  if (!B) {
+    var ROOT = window.ARCLIGHT || window.DATA || {};
+    B = ROOT.blog || {};
+  }
+  var events = B.events || [], trending = B.trending || [], projects = B.projects || [];
+  var API = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=landscape_4_3&prompt=';
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function img(p) { return window.feCover ? window.feCover(API + encodeURIComponent(p || "dark tech visual, near black, cyan glow, minimal, grain, no text")) : API + encodeURIComponent(p || "dark tech visual, near black, cyan glow, minimal, grain, no text"); }
+  /* 有原文链接就外链，没有就纯文本 */
+  function linked(url, text) {
+    if (!url) return esc(text);
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>';
+  }
+
+  /* 期号与周次 */
+  if (B.week) {
+    var w = B.week;
+    document.getElementById('issue-no').innerHTML = 'NO.' + (w.no || '') + ' <i>/</i> ' + (w.updated || '').replace(/-/g, '.');
+    document.getElementById('meta-week').textContent = '第 ' + (w.no || '') + ' 周';
+    document.getElementById('meta-range').textContent = w.range || '';
+    document.getElementById('meta-updated').textContent = '更新至 ' + (w.updated || '');
+  }
+
+  /* 文章在新标签页打开：用户看完直接关掉，不需要"返回"这个动作 */
+  var href = function (o) { return 'article.html?id=' + encodeURIComponent(o.id); };
+  var EX = ' target="_blank" rel="noopener"';
+
+  function meta(o) {
+    var parts = [];
+    if (o.source) parts.push(esc(o.source));
+    if (o.date) parts.push(esc(o.date));
+    return '<span class="src">' + parts.join(' · ') + '</span>';
+  }
+
+  /* 有原图用原图，没有就排版封面（不用 AI 图） */
+  function cover(o, cls) {
+    if (o.image) {
+      return '<figure class="' + (cls || '') + '"><img src="' + esc(o.image) + '" alt="" loading="lazy" decoding="async">' +
+        '</figure>';
+    }
+    return '<div class="cover-fb"><b>' + esc(o.tag || '本周涌现') + '</b><span>' + esc(o.article.title) + '</span></div>';
+  }
+
+  /* 头条：左文右图，与原版一致 */
+  var lead = events[0];
+  if (lead) {
+    document.getElementById('lead').innerHTML =
+      '<a class="lead__link" href="' + href(lead) + '"' + EX + '>' +
+        '<div>' +
+          '<span class="lead__k">' + esc(lead.tag) + '</span>' +
+          '<h2 class="lead__t">' + esc(lead.article.title) + '</h2>' +
+          '<p class="lead__d">' + esc(lead.brief) + '</p>' +
+          meta(lead) +
+        '</div>' +
+        cover(lead, 'lead__fig') +
+      '</a>';
+  }
+
+  /* 其余大事件 */
+  document.getElementById('ev3').innerHTML = events.slice(1).map(function (e) {
+    return '<a class="ev3__row" href="' + href(e) + '"' + EX + '>' +
+      '<span class="ev3__k">' + esc(e.tag) + ' · ' + esc(e.date.slice(5)) + '</span>' +
+      '<h3 class="ev3__t">' + esc(e.article.title) + '</h3>' +
+      '<p class="ev3__d">' + esc(e.brief) + '</p>' +
+      meta(e) +
+    '</a>';
+  }).join('');
+
+  /* 潮流资讯 */
+  document.getElementById('flow').innerHTML = trending.map(function (t) {
+    return '<a class="flow__row" href="' + href(t) + '"' + EX + '>' +
+      '<div class="flow__meta"><b>' + esc(t.tag) + '</b>' + esc(t.date.slice(5).replace('-', '.')) + '</div>' +
+      '<div>' +
+        '<h3 class="flow__t">' + esc(t.article.title) + '</h3>' +
+        '<p class="flow__d">' + esc(t.brief) + '</p>' +
+        meta(t) +
+      '</div>' +
+    '</a>';
+  }).join('');
+
+  /* 前沿项目 */
+  document.getElementById('proj').innerHTML = projects.map(function (p) {
+    return '<a class="proj__c" href="' + href(p) + '"' + EX + '>' +
+      '<span class="proj__k">' + esc(p.tag) + '</span>' +
+      '<h3 class="proj__t">' + esc(p.name) + '</h3>' +
+      '<p class="proj__d">' + esc(p.brief) + '</p>' +
+      meta(p) +
+    '</a>';
+  }).join('');
+
+})();
+</script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

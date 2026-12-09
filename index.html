@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT ARCLIGHT — 让每一项决策都经得起检验</title>
+<meta name="description" content="PROJECT ARCLIGHT：把分散的经营事实接成一份，把经营结构建起来，让领导者的判断快一步、准一步。我们不替企业做事，也不替代任何岗位。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
+<style>
+  :root{
+    --bg:#000407; --fg:#E3F4F4;
+    --accent:#30DCD5; --accent-2:#02C0BF;
+    --ink:#04191B; --dim:#9CB3B5;
+    --line:rgba(48,220,213,.22); --line-2:rgba(48,220,213,.34);
+    --pad-x: clamp(20px, 6.95vw, 120px);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+    font-family:'Poppins','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+
+  /* ================= 滚动容器：文件夹层叠 ================= */
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  .deck{position:relative;height:100vh;height:100svh;height:100dvh;overflow-y:auto;overflow-x:hidden;
+    scroll-behavior:smooth;overscroll-behavior-y:contain;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .deck::-webkit-scrollbar{display:none}
+  /* 每屏 sticky 层叠：下一屏像文件夹一样从下方叠压上来，上一屏缩小、变暗后固定在下层
+     --cover 由脚本逐帧写入（0→1 = 被覆盖进度） */
+  .screen{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;min-height:520px;
+    overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+    padding:0 var(--pad-x);background:var(--bg);
+    transform-origin:50% 15%;will-change:transform;
+    transform:scale(calc(1 - var(--cover,0) * .06));
+    border-radius:calc(var(--cover,0) * 26px);
+    box-shadow:0 -22px 54px rgba(0,0,0,.55)}
+  /* 被下层覆盖时：压暗 + 青色细边，形成文件夹的层次感 */
+  .screen::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:var(--bg);opacity:calc(var(--cover,0) * .55)}
+  .screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    border:1.5px solid rgba(48,220,213,.18);border-radius:inherit;opacity:calc(var(--cover,0) * .9)}
+
+  /* ================= 固定 UI 层（导航 + 分页指示器） ================= */
+  .ui{position:fixed;inset:0;z-index:6;pointer-events:none}
+  .ui a,.ui button{pointer-events:auto}
+
+  .nav{position:absolute;top:clamp(24px,4.7vh,40px);left:var(--pad-x);right:var(--pad-x);
+    display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:15px;letter-spacing:-.01em}
+  .logo-mark{width:24px;height:24px;background:url(assets/img/logo-mark.svg?v=20261208j) center/contain no-repeat}
+  .logo b{font-weight:700}
+  .logo span{font-weight:400}
+  .nav-links{display:flex;align-items:center;gap:clamp(20px,4.1vw,60px);list-style:none;margin:0;padding:0}
+  .nav-links li{display:flex;align-items:center}
+  .nav-links a{color:var(--fg);text-decoration:none;font-size:15px;font-weight:500;position:relative}
+  .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  /* 登录：就是一个线性用户图标，不描边、不加底色，与文字导航同一视觉高度 */
+  .nav-links .nav-login{display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;padding:0;border:0;border-radius:0;background:none;color:var(--fg);
+    transition:color .25s}
+  .nav-links .nav-login svg{width:20px;height:20px;display:block}
+  .nav-links .nav-login::after{display:none}
+  .nav-links .nav-login:hover{color:var(--accent)}
+
+  /* 分页指示器：当前屏实心圆，其余空心；同时是下滑提示 */
+  .dots{position:absolute;right:calc(var(--pad-x) - 7px);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:26px}
+  .dot{width:14px;height:14px;padding:0;border-radius:50%;cursor:pointer;
+    border:2px solid var(--accent);background:transparent;
+    transition:background .35s var(--ease),transform .35s var(--ease)}
+  .dot:hover{transform:scale(1.2)}
+  .dot.active{background:var(--accent);transform:scale(1.12)}
+
+  /* ================= 第 1 屏 · 首页 ================= */
+  .bg-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .bg-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.16) 40%,rgba(0,4,7,.68) 100%)}
+  .headline{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(8px,1.5vh,20px);text-align:center;pointer-events:none}
+  .headline__cn{margin:0;font-size:clamp(44px,17vw,268px);line-height:.85;font-weight:900;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+  .headline__en{margin:0;font-size:clamp(11px,1.45vw,26px);line-height:1;font-weight:300;letter-spacing:.34em;text-indent:.34em;color:var(--accent);white-space:nowrap}
+  .tagline{position:absolute;left:var(--pad-x);bottom:clamp(40px,7.5vh,70px);margin:0;z-index:2;
+    font-size:clamp(24px,2.65vw,44px);line-height:1.2;font-weight:300;letter-spacing:-.01em;color:#fff}
+  .tagline strong{font-weight:700;display:block}
+
+  /* 首屏视差：随下滑前景上移并淡出（--py / --po 由脚本逐帧写入，视频保持静止形成层次） */
+  .screen--hero{--py:0px;--po:1}
+  .headline{transform:translate3d(0,var(--py),0);opacity:var(--po)}
+  .tagline{transform:translate3d(0,var(--py),0);opacity:var(--po)}
+
+  /* CTA · 放大后的主按钮，水平居中贴底 */
+  .cta{position:absolute;left:50%;bottom:clamp(52px,10vh,110px);transform:translate(-50%,var(--py,0px));z-index:3;
+    padding:0 34px;height:62px;display:inline-flex;align-items:center;justify-content:center;
+    border:1.5px solid rgba(48,220,213,.85);border-radius:8px;background:rgba(0,44,48,.32);
+    color:#EAFEFC;font-size:17px;font-weight:500;letter-spacing:.08em;text-decoration:none;cursor:pointer;
+    transition:background .25s,color .25s}
+  .cta:hover{background:var(--accent);color:var(--ink)}
+
+  /* ================= 第 2-6 屏 · 通用版式 ================= */
+  /* 下滑驱动：内容随本屏升入视口的进度逐帧升起 + 淡入（--enter 由脚本写入） */
+  .wrap{width:100%;max-width:1320px;margin:0 auto;will-change:opacity,transform;
+    opacity:calc(.12 + .88 * var(--enter,1));
+    transform:translate3d(0,calc((1 - var(--enter,1)) * 26px),0)}
+
+  /* 页面切换：青色幕布擦除（首页 ⇄ 内页 ⇄ 内页 统一） */
+  .page-wipe{position:fixed;inset:0;z-index:100000;pointer-events:none;will-change:transform;
+    background:linear-gradient(100deg,#0460A6 0%,#02C0BF 44%,#30DCD5 100%);
+    box-shadow:0 0 80px rgba(48,220,213,.45);
+    transform:translateX(-101%)}
+
+  .screen__t{margin:0;font-size:clamp(32px,5vw,76px);line-height:1.06;font-weight:900;letter-spacing:-.03em;color:#fff}
+  .screen__d{margin:22px 0 0;max-width:62ch;font-size:clamp(14px,1.05vw,19px);line-height:1.85;font-weight:300;color:var(--dim)}
+  .grad{background:linear-gradient(96deg,#30DCD5 0%,#02C0BF 52%,#0460A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rule{height:1px;border:0;margin:clamp(28px,3.4vw,48px) 0 0;background:var(--line)}
+  .pill{display:inline-flex;align-items:center;height:30px;padding:0 13px;border:1px solid var(--line-2);
+    border-radius:6px;font-size:12.5px;letter-spacing:.02em;color:#EAFEFC;white-space:nowrap}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+  .cards{display:grid;gap:18px;margin-top:clamp(26px,3.2vw,44px)}
+  .cards--2{grid-template-columns:repeat(2,1fr)}
+  .cards--3{grid-template-columns:repeat(3,1fr)}
+  .cards--4{grid-template-columns:repeat(4,1fr)}
+  .card{padding:clamp(20px,2vw,28px);border:1px solid var(--line);border-radius:8px;background:rgba(0,44,48,.28)}
+  .card__no{margin-bottom:12px;font-size:12px;letter-spacing:.22em;color:var(--accent)}
+  .card__t{margin:0 0 10px;font-size:clamp(17px,1.5vw,23px);font-weight:700;color:#fff;line-height:1.3}
+  .card__d{margin:0;font-size:14px;line-height:1.8;font-weight:300;color:var(--dim)}
+  .card__d b{color:var(--accent);font-weight:600}
+
+  .steps{display:grid;gap:0;margin-top:clamp(26px,3.2vw,44px);border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .step__d{font-size:12.5px;letter-spacing:.18em;color:var(--accent);white-space:nowrap;padding-top:4px}
+  .step__t{margin:0 0 8px;font-size:clamp(16px,1.4vw,21px);font-weight:700;color:#fff}
+  .step__p{margin:0;font-size:14px;line-height:1.8;font-weight:300;color:var(--dim)}
+
+  /* ================= 第 6 屏 · 宣传语 ================= */
+  .screen--slogan{justify-content:center;text-align:center;align-items:center}
+  .screen--slogan .wrap{display:flex;flex-direction:column;align-items:center}
+  .slogan{margin:0;font-size:clamp(40px,8.4vw,132px);line-height:1.04;font-weight:900;letter-spacing:-.04em;color:#fff}
+  .slogan em{font-style:normal;display:block}
+  .acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:clamp(34px,4vw,56px)}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:6px;text-decoration:none;
+    border:1.5px solid rgba(48,220,213,.85);background:rgba(0,44,48,.28);color:#EAFEFC;font-size:14px;
+    transition:background .25s,color .25s}
+  .btn:hover{background:var(--accent);color:var(--ink)}
+  .btn--accent{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+  .btn--accent:hover{background:transparent;color:#EAFEFC}
+
+  /* ================= 加载态 ================= */
+  .loader{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;
+    font-size:12px;letter-spacing:.2em;color:var(--accent);opacity:.6;transition:opacity .6s}
+  .loader.done{opacity:0;pointer-events:none;visibility:hidden}
+
+  /* ================= 响应式 ================= */
+  @media (max-width:1100px){
+    .cards--4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px),(max-aspect-ratio:1/1){
+    :root{--pad-x:clamp(20px,6vw,60px)}
+    .nav-links{gap:18px}
+    .headline__cn{font-size:clamp(40px,19vw,180px)}
+    .tagline{bottom:clamp(150px,23vh,200px);font-size:clamp(22px,5vw,32px)}
+    .cards--3{grid-template-columns:1fr}
+    .cards--2{grid-template-columns:1fr}
+    .step{grid-template-columns:78px 1fr;gap:16px}
+  }
+  @media (max-width:640px){
+    .nav-links{gap:10px}
+    .nav-links a,.logo{font-size:12px}
+    .nav-links .nav-login{width:20px;height:20px}
+    .nav-links .nav-login svg{width:18px;height:18px}
+    .dots{gap:16px;right:14px}
+    .dot{width:10px;height:10px;border-width:1.5px}
+    .cta{bottom:clamp(40px,8vh,80px);height:54px;padding:0 26px;font-size:15px}
+    .tagline{bottom:clamp(126px,21vh,168px)}
+  }
+
+
+  /* ================= 手机：取消层叠吸附，内容完整可滚动 =================
+     100vh 固定高度 + overflow:hidden 在手机上会把长屏内容裁掉，
+     所以窄屏改成 height:auto + min-height:100%，并去掉缩放与压暗 */
+  @media (max-width:820px),(max-height:680px){
+    .screen{height:auto;min-height:100%;overflow:visible;
+      transform:none !important;border-radius:0;box-shadow:none;
+      padding:96px var(--pad-x) 64px}
+    .screen::before,.screen::after{display:none}
+    .screen--hero{overflow:hidden}
+    .dots{display:none}
+  }
+  @media (max-width:640px){
+    /* 点击区至少 44px 高，文字导航才不会点不中 */
+    .nav-links{gap:6px;flex:none}
+    .nav-links li{flex:none}
+    .nav-links a{font-size:12.5px;padding:12px 4px;white-space:nowrap;flex:none}
+    .nav-links .nav-login{width:34px;height:34px;padding:7px 0}
+    .nav-links .nav-login svg{width:20px;height:20px}
+    .logo{font-size:13px}
+    .logo-mark{width:22px;height:22px}
+    .screen__t{font-size:clamp(25px,7.4vw,33px)}
+    .step{gap:12px;padding:14px 0}
+    .step__t{font-size:16px}
+    .card{padding:18px}
+    .card__t{font-size:18px}
+    .cta{padding:12px 22px}
+  }
+
+  /* 380px 以下再收一档（必须放在所有断点之后） */
+  @media (max-width:380px){
+    .nav-links{gap:3px}
+    .nav-links a{font-size:11.5px;padding:12px 3px}
+    .logo{font-size:12px}
+    .logo-mark{width:18px;height:18px}
+  }
+
+  /* Logo：中文一行，英文在下 */
+  .logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
+  .logo-t{display:flex;flex-direction:column;line-height:1.02}
+  .logo-t b{font-weight:700;font-size:15px;letter-spacing:.01em}
+  .logo-t em{font-style:normal;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:rgba(227,244,244,.45);margin-top:3px}
+
+  /* 合并页：路径四步 + 三句承诺 */
+  .path{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,34px);margin-top:clamp(26px,3.4vw,44px)}
+  .path-i{position:relative;padding-top:18px;border-top:1px solid rgba(48,220,213,.22)}
+  .path-n{font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.2em;color:#30DCD5}
+  .path-t{margin:10px 0 8px;font-size:clamp(16px,1.6vw,22px);font-weight:800;color:#fff;line-height:1.3}
+  .path-d{margin:0;font-size:clamp(12.5px,1.05vw,14.5px);line-height:1.75;color:rgba(227,244,244,.62);font-weight:300}
+  .path-foot{
+    margin:clamp(26px,3.4vw,44px) 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.09);
+    font-size:clamp(13px,1.15vw,16px);line-height:2;color:rgba(227,244,244,.55);font-weight:300;
+  }
+  .path-foot b{color:#fff;font-weight:600}
+
+  /* 价格放进按钮 */
+  .btn-buy{display:inline-flex;align-items:center;gap:12px}
+  .btn-price{display:inline-flex;align-items:baseline;gap:6px;padding-left:12px;border-left:1px solid rgba(0,20,22,.28)}
+  .btn-price s{font-size:11px;font-weight:500;opacity:.5;text-decoration:line-through}
+  .btn-price b{font-size:16px;font-weight:900;letter-spacing:-.01em}
+  .btn-price i{font-style:normal;font-size:10px;opacity:.7}
+
+  @media (max-width:980px){ .path{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:860px){ .logo-t em{display:none} }
+
+  .price-note{margin:12px 0 0;font-family:var(--mono,monospace);font-size:11.5px;letter-spacing:.06em;color:rgba(227,244,244,.5)}
+
+/* 导航头像与下拉（首页独立样式表，单独补一份） */
+.nav-links li.nav-me-li{position:relative;display:flex;align-items:center;z-index:900}
+.nav, .nav-links{overflow:visible}
+.nav-me,.nav-me,.nav-me *{pointer-events:auto}
+.nav-me{position:relative;display:flex;align-items:center}
+.nav-me__btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);
+  text-decoration:none;transition:border-color .2s ease;
+}
+.nav-me__btn:hover{border-color:#30DCD5}
+.nav-me__btn.is-member{border-color:rgba(48,220,213,.65);box-shadow:0 0 0 2px rgba(48,220,213,.14)}
+.nav-me__img{width:100%;height:100%;object-fit:cover;display:block}
+.nav-me__txt{font-size:15px;font-weight:800;color:#eaf7f6}
+.nav-me__panel{
+  position:absolute;right:0;top:calc(100% + 10px);z-index:9999;width:268px;padding:16px;
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  background:rgba(6,26,29,.97);backdrop-filter:blur(14px);
+  box-shadow:0 18px 48px rgba(0,0,0,.42);
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;
+}
+.nav-me.is-open .nav-me__panel{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-me__head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-me__avatar{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#30DCD5,#02c6bf);font-weight:800;color:#001416;font-size:17px;
+}
+.nav-me__avatar img{width:100%;height:100%;object-fit:cover}
+.nav-me__id{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nav-me__name{font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+.nav-me__vip{
+  display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;
+  font-size:10px;font-style:normal;font-weight:800;color:#001416;
+  background:linear-gradient(135deg,#ffd66b,#f0a92b);
+}
+  /* 企业已认证：蓝色 V */
+  .nav-me__vip.is-org{
+    background:linear-gradient(135deg,#9ec7ff,#3b82f6);
+    color:#04182f;
+    box-shadow:0 0 8px rgba(59,130,246,.5);
+  }
+.nav-me__badge{font-size:10.5px;letter-spacing:.06em;color:#7f9c9a;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.nav-me__badge.is-on{color:#30DCD5;border-color:rgba(48,220,213,.5);background:rgba(48,220,213,.08)}
+.nav-me__links{display:flex;flex-direction:column;padding:8px 0}
+.nav-me__links a{padding:9px 10px;border-radius:8px;font-size:13.5px;color:#c9dedd;text-decoration:none;transition:background .16s,color .16s}
+.nav-me__links a:hover{background:rgba(48,220,213,.1);color:#30DCD5}
+.nav-me__out{
+  width:100%;margin-top:4px;padding:9px;cursor:pointer;border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;background:transparent;font-size:13px;color:#7f9c9a;transition:all .16s;
+}
+.nav-me__out:hover{border-color:rgba(255,120,120,.5);color:#ff9b9b}
+
+/* 手机端折叠菜单 */
+.nav-burger{display:none;width:44px;height:44px;border:0;background:transparent;
+  flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:0 10px;margin-right:4px}
+.nav-burger i{display:block;height:2px;background:#eaf7f6;border-radius:2px;transition:transform .22s ease,opacity .18s ease}
+body.nav-open .nav-burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.nav-open .nav-burger i:nth-child(2){opacity:0}
+body.nav-open .nav-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media (max-width:640px){
+  .nav-burger{display:flex}
+  /* 只保留头像，其余收进菜单 */
+  .nav-links li:not(.nav-me-li){display:none}
+  .nav-links li.nav-me-li{margin-left:auto}
+  body.nav-open .nav-links{
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    position:fixed;left:16px;right:16px;top:78px;z-index:80;
+    padding:10px;border-radius:16px;
+    background:rgba(6,26,29,.98);border:1px solid rgba(48,220,213,.22);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  body.nav-open .nav-links li{display:flex !important}
+  body.nav-open .nav-links li:not(.nav-me-li) a{display:block;width:100%;padding:15px 12px;font-size:16px;border-radius:10px}
+  body.nav-open .nav-links li:not(.nav-me-li) a:hover{background:rgba(48,220,213,.1)}
+  body.nav-open .nav-links li.nav-me-li{display:none !important}
+}
+
+  /* 手机端：导航字号提到 14，副标题 12 */
+  @media (max-width:640px){
+    .nav-links a{font-size:14px !important;padding:14px 6px}
+    .logo{font-size:14px}
+    .headline__en{font-size:12px !important}
+    .tagline{font-size:clamp(20px,5.6vw,26px)}
+    .cta{font-size:16px;min-height:48px}
+    body.nav-open .nav-links li:not(.nav-me-li) a{font-size:16px}
+  }
+
+
+  /* 手机端：高度跟随可视区，底部留安全区，避免被浏览器工具栏裁掉 */
+  @media (max-width:820px){
+    .deck{ height: 100dvh; scroll-padding-bottom: 24px; }
+    .screen{
+      height: auto;
+      min-height: calc(100dvh - 0px);
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+    .screen--hero{ min-height: calc(100dvh - 0px); }
+    .cta{ bottom: calc(28px + env(safe-area-inset-bottom)); }
+  }
+
+  /* 手机端：取消层叠，内容完整可见 */
+  @media (max-width:820px){
+    /* sticky 会让后一屏盖住前一屏的下半部分，手机上改成普通流 */
+    /* 用 relative 而不是 static：既不再层叠，又保留定位参照，
+       否则首屏的暗色遮罩会铺满整页 */
+    .screen{
+      position: relative !important;
+      top: auto !important;
+    }
+    .deck{ overflow: visible !important; height: auto !important; }
+    /* 让文档本身滚动，最稳 */
+    html, body{ height: auto !important; overflow-y: auto !important; }
+    body{ position: static !important; }
+  }
+
+  /* 手机端：取消滚动渐显 */
+  @media (max-width:820px){
+    /* 层叠取消后 --enter 恒为 0，内容会停在 12% 透明（看起来"变暗"） */
+    .screen .wrap,
+    .screen .headline,
+    .screen .tagline,
+    .screen .cards,
+    .screen .step {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    /* 首屏遮罩恢复成设计里的渐变，不再额外压暗 */
+    .screen--hero .bg-veil{ opacity: 1; }
+  }
+
+
+
+  /* slogan 默认隐藏（只在手机端显示） */
+  .nav-slogan{ display:none; }
+
+  /* 手机端：顶部只留 slogan（名称与 logo 只在首屏出现） */
+  @media (max-width:820px){
+    .nav{
+      position:fixed;
+      top:0; left:0; right:0;
+      height:56px;
+      padding:0 14px;
+      display:flex; align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(0,4,7,.84), rgba(0,4,7,0));
+      backdrop-filter:blur(6px);
+      z-index:30;
+    }
+    /* 顶部品牌整组隐藏 */
+    .nav .logo{ display:none !important; }
+
+    /* 居中 slogan */
+    .nav-slogan{
+      display:block;
+      position:absolute;
+      left:50%; transform:translateX(-50%);
+      font-size:12.5px;
+      font-weight:400;
+      letter-spacing:.04em;
+      color:rgba(227,244,244,.82);
+      white-space:nowrap;
+      pointer-events:none;
+    }
+
+    /* 汉堡在左，导航在右 */
+    .nav-burger{ order:0; }
+    .nav-links{ order:2; margin-left:auto; }
+
+    /* 首屏避开固定导航 */
+    .screen--hero{ padding-top:72px; }
+
+    /* 手机端首屏保留 logo */
+    .headline__logo{
+      display:block;
+      width:52px; height:52px;
+      margin:0 0 16px;
+      background:url(assets/img/logo-mark.svg) center / contain no-repeat;
+      opacity:.92;
+    }
+  }
+
+  @media (max-width:360px){
+    .nav-slogan{ font-size:11.5px; letter-spacing:.02em; }
+    .headline__logo{ width:46px; height:46px; }
+  }
+
+  /* 电脑端：去掉名字上方的大 logo */
+  @media (min-width:821px){
+    .headline__logo{ display:none !important; }
+  }
+
+  /* 手机端：右上角登录 + slogan 字体对齐 + 删左下角 slogan */
+  .nav-slogan{ font-weight:300; letter-spacing:-.01em; }
+  .nav-slogan strong{ font-weight:700; }
+
+  @media (max-width:640px){
+    /* 顶部右上角常驻登录入口（未登录时） */
+    .nav-links li.nav-login-li{
+      display:flex !important;
+      margin-left:auto;
+      order:3;
+    }
+    .nav-links li.nav-login-li a{
+      padding:10px 6px;
+      font-size:13px;
+    }
+    /* 已登录时头像由脚本插入，登录入口隐藏 */
+    body.is-logged .nav-links li.nav-login-li{ display:none !important; }
+
+    /* 顶部 slogan 用与左下角一致的排版笔触 */
+    .nav-slogan{
+      font-size:12.5px;
+      font-weight:300;
+      letter-spacing:0;
+      color:rgba(255,255,255,.86);
+    }
+
+    /* 左下角 slogan 删除（手机上由顶部承担） */
+    .screen--hero .tagline{ display:none !important; }
+  }
+
+  /* 侧栏不重复出现登录入口 */
+  @media (max-width:640px){
+    body.nav-open .nav-links li.nav-login-li{ display:none !important; }
+  }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="PROJECT ARCLIGHT — 让每一项决策都经得起检验">
+<meta property="og:description" content="给经营者的 AI 落地陪跑：一次进场看清现状，全年校准对齐口径，一套能留下的方法。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/index.html">
+</head>
+<body>
+
+<!-- 固定 UI：导航 + 右侧分页指示器 -->
+<div class="ui">
+  <header class="nav">
+    <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+    <a href="index.html" class="logo"><i class="logo-mark"></i><span class="logo-t"><b>PROJECT ARCLIGHT</b><em>Future Emergence</em></span></a>
+    <span class="nav-slogan">Make every decision <strong>stand.</strong></span>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="product.html">产品</a></li>
+      <li><a href="arclight.html">ARC CORE</a></li>
+      <li><a href="blog.html">NEWS</a></li>
+      <li><a href="contact.html">联系我们</a></li>
+      <li class="nav-login-li"><a href="login.html" class="nav-login" aria-label="登录 / 会员中心" title="登录 / 会员中心">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>
+      </a></li>
+    </ul>
+  </header>
+
+  <nav class="dots" aria-label="页面分页导航">
+    <button class="dot active" type="button" data-to="0" aria-label="首页" aria-current="true"></button>
+    <button class="dot" type="button" data-to="1" aria-label="我们怎么做事"></button>
+    <button class="dot" type="button" data-to="2" aria-label="六类能力"></button>
+    <button class="dot" type="button" data-to="3" aria-label="ARC CORE ARCLIGHT"></button>
+    <button class="dot" type="button" data-to="4" aria-label="项目案例"></button>
+    <button class="dot" type="button" data-to="5" aria-label="我们相信"></button>
+  </nav>
+</div>
+
+<main class="deck" id="deck">
+
+  <!-- ============================ 01 首页 ============================ -->
+  <section class="screen screen--hero" aria-label="首页">
+    <video class="bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4">
+    </video>
+    <div class="bg-veil" aria-hidden="true"></div>
+
+    <div class="headline">
+      <i class="logo-mark headline__logo" aria-hidden="true"></i>
+      <h1 class="headline__cn">PROJECT ARCLIGHT</h1>
+      <p class="headline__en">Future Emergence</p>
+    </div>
+
+    <p class="tagline">Make every decision<br><strong>stand.</strong></p>
+
+    <a href="product.html" class="cta">立即探索</a>
+  </section>
+
+  <!-- ============================ 02 我们怎么做事 ============================ -->
+  <section class="screen" aria-label="我们怎么做事">
+    <div class="wrap">
+      <h2 class="screen__t">PROJECT ARCLIGHT，<br><span class="grad">把 AI 变成企业自己的能力</span></h2>
+      <p class="screen__d">不做概念布道，也不把能力带走。四个动作走完，工具、方法、判断，一起留在你的组织里。</p>
+
+      <div class="path">
+        <div class="path-i">
+          <span class="path-n">01</span>
+          <h3 class="path-t">起航体检</h3>
+          <p class="path-d">访谈 60 分钟 + 会诊 30 分钟（共 90 分钟），和经营者一起看业务、数据与人，找到最该先动的那一处。</p>
+        </div>
+        <div class="path-i">
+          <span class="path-n">02</span>
+          <h3 class="path-t">场景清单</h3>
+          <p class="path-d">一份《AI 体检报告》，把能做的事按优先级排好。</p>
+        </div>
+        <div class="path-i">
+          <span class="path-n">03</span>
+          <h3 class="path-t">试点跑通</h3>
+          <p class="path-d">用最小成本跑通第一个场景，拿到可量化的结果。</p>
+        </div>
+        <div class="path-i">
+          <span class="path-n">04</span>
+          <h3 class="path-t">复制到部门</h3>
+          <p class="path-d">从一个场景扩散到全部门，能力长在你们自己身上。</p>
+        </div>
+      </div>
+
+      <p class="path-foot">
+        我们只承诺三件事：<b>每季度一次答疑</b>，一次讲透 · <b>一年一次面对面</b>，90 分钟 · <b>签约 3 个工作日内</b>，某云厂商额度到账。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 04 产品简介 ============================ -->
+  <section class="screen" aria-label="产品简介">
+    <div class="wrap">
+      <h2 class="screen__t">六类能力，<br><span class="grad">从场景到落地</span></h2>
+      <p class="screen__d">我们负责把 AI 真正搭进业务里：工作流、智能体、知识库、数据看板与标准套件，从试点到推广全程陪跑。</p>
+      <div class="cards cards--3">
+        <div class="card">
+          <div class="card__no">服务 01</div>
+          <h3 class="card__t">流程自动化</h3>
+          <p class="card__d">把重复流程拆成可编排的自动化工作流，串联业务系统与数据，无需写代码即可上线。</p>
+          <div class="pills"><span class="pill">自动化</span><span class="pill">零代码</span></div>
+        </div>
+        <div class="card">
+          <div class="card__no">服务 02</div>
+          <h3 class="card__t">业务智能体</h3>
+          <p class="card__d">围绕销售、客服、运营、HR 等角色，做出能读企业知识、能执行动作的业务智能体。</p>
+          <div class="pills"><span class="pill">Agent</span><span class="pill">角色化</span></div>
+        </div>
+        <div class="card">
+          <div class="card__no">服务 03</div>
+          <h3 class="card__t">企业知识库 + RAG</h3>
+          <p class="card__d">把散落的文档、制度、话术沉淀为可检索的企业大脑，回答准确、来源可溯。</p>
+          <div class="pills"><span class="pill">RAG</span><span class="pill">来源可溯</span></div>
+        </div>
+        <div class="card">
+          <div class="card__no">服务 04</div>
+          <h3 class="card__t">数据看板与经营洞察</h3>
+          <p class="card__d">把多源数据汇成实时看板，用 AI 生成经营分析与异常提醒。</p>
+          <div class="pills"><span class="pill">实时看板</span><span class="pill">异常提醒</span></div>
+        </div>
+        <div class="card">
+          <div class="card__no">服务 05</div>
+          <h3 class="card__t">标准套件交付</h3>
+          <p class="card__d">沉淀行业通用场景套件，快速部署、按需微调，成本可控、上线更快。</p>
+          <div class="pills"><span class="pill">可复用</span><span class="pill">快上线</span></div>
+        </div>
+        <div class="card">
+          <div class="card__no">服务 06</div>
+          <h3 class="card__t">轻开发与陪跑</h3>
+          <p class="card__d">在标准套件之上做定制开发与上线陪跑，从试点到全面推广全程护航。</p>
+          <div class="pills"><span class="pill">定制</span><span class="pill">陪跑</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 ARC CORE ARCLIGHT ============================ -->
+  <section class="screen" aria-label="ARC CORE ARCLIGHT">
+    <div class="wrap">
+      <h2 class="screen__t">ARC CORE <span class="grad">ARCLIGHT</span><br>一次到场，全年在线</h2>
+      <p class="screen__d">1 次 + 1 份 + 12 期 + 4 次 + 16 门 + 1 场 + 一批。一年 17 场在线，人工可排期、可预测。</p>
+      <div class="cards cards--3">
+        <div class="card">
+          <div class="card__no">到场 · 1 次 + 1 份</div>
+          <h3 class="card__t">AI 起航体检 + 年度决策会诊</h3>
+          <p class="card__d">全年唯一一次线下 · 共 90 分钟（访谈 60 分钟 + 会诊 30 分钟）· 不限地区；会后 5 个工作日交付《AI 体检报告》。</p>
+        </div>
+        <div class="card">
+          <div class="card__no">在线 · 12 期 + 4 次 + 1 场</div>
+          <h3 class="card__t">月度课堂、月度答疑与专属内训</h3>
+          <p class="card__d">每月 1 期线上直播课堂（可回放）+ 每季度 1 次线上答疑（问题提前提交）+ 1 场专属内训（90 分钟，可 30 人），全年 17 场。</p>
+        </div>
+        <div class="card">
+          <div class="card__no">留给团队 · 16 + 一批</div>
+          <h3 class="card__t">AI 在线课程与某云厂商额度</h3>
+          <p class="card__d">16 门在线课程（10 个学习账号 / 年）+ 某云厂商试跑额度（云资源 + 大模型代金券）。</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center">
+        <a class="btn btn--accent btn-buy" href="register.html">
+          <span>开通ARC CORE</span>
+          <span class="btn-price"><s>演示价</s><b>演示价</b><i>/年</i></span>
+        </a>
+        <a class="btn" href="arclight.html">了解ARC CORE权益</a>
+      </div>
+</div>
+  </section>
+
+  <!-- ============================ 06 精品案例展示 ============================ -->
+  <section class="screen" aria-label="精品案例展示">
+    <div class="wrap">
+      <h2 class="screen__t">先变判断，<br>再变数字。</h2>
+      <div class="cards cards--3">
+        <div class="card">
+          <div class="card__no">精密制造 · 质量成本</div>
+          <h3 class="card__t">报价单里的质量成本</h3>
+          <p class="card__d">质检结论接进经营视图。<b>报告工时 −68%</b>，出报告 <b>3 天 → 2 小时</b>（客户确认口径）。</p>
+        </div>
+        <div class="card">
+          <div class="card__no">连锁零售 · 门店经营</div>
+          <h3 class="card__t">可复制的门店参数</h3>
+          <p class="card__d">排班与要货的经验变成结构里的参数。<b>12 个经营单元</b>自主复制，督导重复答疑 <b>−52%</b>。</p>
+        </div>
+        <div class="card">
+          <div class="card__no">企业服务 · 经营协同</div>
+          <h3 class="card__t">会议结束时的责任人</h3>
+          <p class="card__d">决定、责任人、时限同一次会议落定。<b>议题关闭 +2.6 倍</b>（客户确认口径）。</p>
+        </div>
+      </div>
+      <p style="margin-top:18px;font-size:12.5px;line-height:1.75;color:var(--dim);max-width:80ch">以上为客户要求匿名的项目实践整理，不出现企业名称与可识别信息；其中数字为项目验收时由客户确认的统计口径，不含后续迭代；不同场景的基线不同，不作为效果承诺。</p>
+    </div>
+  </section>
+
+  <!-- ============================ 07 宣传语 ============================ -->
+  <section class="screen screen--slogan" aria-label="宣传语">
+    <div class="wrap">
+      <h2 class="slogan"><em>Make every decision</em><em class="grad">stand.</em></h2>
+      <p class="screen__d">让每一项决策都经得起检验。</p>
+      <div class="acts">
+        <a class="btn btn--accent" href="product.html">立即探索</a>
+        <a class="btn" href="contact.html">联系我们</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+
+<div class="loader" id="loader">加载中</div>
+<script>
+/* 首页 · 文件夹层叠（下一屏从下方叠压上来，上一屏缩小、压暗后固定在下层）
+   --cover / --enter 由脚本逐帧写入；首屏带轻微视差，右侧分页指示器随当前屏高亮 */
+(function () {
+  var deck = document.getElementById('deck');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+  var hero = document.querySelector('.screen--hero');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var video = document.querySelector('.bg-video');
+  if (video) {
+    video.muted = true;
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
+  }
+
+  var cur = 0;
+  function setActive(i) {
+    if (i < 0 || i >= screens.length || i === cur) return;
+    cur = i;
+    dots.forEach(function (d, k) {
+      d.classList.toggle('active', k === i);
+      if (k === i) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  }
+
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = deck.clientHeight || window.innerHeight;
+    var st = deck.scrollTop;
+    var center = st + vh / 2;
+    var best = 0, bestD = Infinity;
+
+    /* 每屏静态偏移按等高累加（sticky 会让 offsetTop 返回吸附后的位置，不能直接用） */
+    var acc = 0;
+    screens.forEach(function (s, k) {
+      var h = s.offsetHeight || vh;
+      var top = acc; acc += h;
+      var cover = Math.min(1, Math.max(0, (st - top) / h));
+      var enter = Math.min(1, Math.max(0, (st - (top - h)) / h));
+      if (!reduce) {
+        s.style.setProperty('--cover', cover.toFixed(3));
+        s.style.setProperty('--enter', enter.toFixed(3));
+      }
+      var d = Math.abs((top + h / 2) - center);
+      if (d < bestD) { bestD = d; best = k; }
+    });
+
+    /* 首屏视差：滚出时上移并淡出（--py / --po 供 CSS 组合，避免覆盖 CTA 的居中位移） */
+    if (hero && !reduce) {
+      var hp = Math.min(1, Math.max(0, st / vh));
+      hero.style.setProperty('--py', (-hp * 70).toFixed(1) + 'px');
+      hero.style.setProperty('--po', (1 - hp * 0.9).toFixed(3));
+    }
+
+    setActive(best);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* 圆点在 sticky 屏上不能用 scrollIntoView（元素已被吸附在顶部，浏览器算出的目标位移为 0），
+     改为按各屏累计高度直接设置滚动容器的 scrollTop */
+  function screenTop(k) {
+    var vh = deck.clientHeight || window.innerHeight;
+    var t = 0;
+    for (var i = 0; i < k; i++) t += (screens[i].offsetHeight || vh);
+    return t;
+  }
+  function goTo(k) {
+    if (k < 0 || k >= screens.length) return;
+    deck.scrollTo({ top: screenTop(k), behavior: reduce ? 'auto' : 'smooth' });
+    setActive(k);
+  }
+
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      goTo(+d.getAttribute('data-to'));
+    });
+  });
+
+  if (location.hash) {
+    var idx = screens.findIndex(function (s) { return s.id && ('#' + s.id) === location.hash; });
+    if (idx > 0) setTimeout(function () { goTo(idx); }, 60);
+  }
+
+  var loader = document.getElementById('loader');
+  function done() { if (loader) loader.classList.add('done'); }
+  if (document.readyState === 'complete') done();
+  else window.addEventListener('load', done);
+  setTimeout(done, 3000);
+})();
+
+/* 页面切换 · 青色幕布擦除（首页 ⇄ 内页 ⇄ 内页 统一） */
+(function () {
+  var KEY = 'fe-wipe';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function curtain() {
+    var el = document.querySelector('.page-wipe');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'page-wipe';
+      el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* 进入页面：若由擦除跳转而来，则把幕布揭开 */
+  if (!reduce && read(KEY) === '1') {
+    write(KEY, '0');
+    var el = curtain();
+    el.style.transition = 'none';
+    el.style.transform = 'translateX(0)';
+    void el.offsetWidth;
+    requestAnimationFrame(function () {
+      el.style.transition = 'transform .6s cubic-bezier(.72,0,.18,1)';
+      el.style.transform = 'translateX(101%)';
+    });
+  }
+
+  /* 离开页面：点击站内链接时先拉幕布，再跳转 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+    if (a.host && a.host !== location.host) return;
+    e.preventDefault();
+    if (reduce) { location.href = href; return; }
+    write(KEY, '1');
+    var el = curtain();
+    el.style.transition = 'none';
+    el.style.transform = 'translateX(-101%)';
+    void el.offsetWidth;
+    requestAnimationFrame(function () {
+      el.style.transition = 'transform .45s cubic-bezier(.72,0,.18,1)';
+      el.style.transform = 'translateX(0)';
+    });
+    setTimeout(function () { location.href = href; }, 470);
+  });
+})();
+</script>
+
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script>
+/* 首页是独立单页，不加载 app.js；这里单独同步登录态，并把登录入口换成头像下拉 */
+(function () {
+  var API = (window.ARCLIGHT && window.ARCLIGHT.apiBase) || '/api';
+
+  function esc(x) {
+    return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function render(u) {
+    window.__navStep = 'enter';
+    var slot = document.querySelector('.nav-login');
+    window.__navStep = slot ? 'slot-ok' : 'no-slot';
+    if (!slot) return;
+
+    if (!u) {
+      slot.outerHTML = '<a href="login.html" class="nav-login" aria-label="登录 / 会员中心" title="登录 / 会员中心">' +
+        slot.innerHTML + '</a>';
+      return;
+    }
+
+    var isMember = !!(u.member && (!u.memberUntil || u.memberUntil >= new Date().toISOString().slice(0, 10)));
+    var face = u.avatar
+      ? '<img class="nav-me__img" src="' + esc(u.avatar) + '" alt="">'
+      : '<span class="nav-me__txt">' + esc((u.name || 'U').slice(0, 1)) + '</span>';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'nav-me';
+    wrap.innerHTML =
+      '<a class="nav-me__btn' + (isMember ? ' is-member' : '') + '" href="member.html" aria-label="我的" title="进入个人中心">' + face + '</a>' +
+      '<div class="nav-me__panel" role="menu">' +
+        '<div class="nav-me__head">' +
+          '<span class="nav-me__avatar">' + face + '</span>' +
+          '<div class="nav-me__id">' +
+            '<b class="nav-me__name">' + esc(u.name) +
+              (isMember ? '<i class="nav-me__vip' + (u.verified ? ' is-org' : '') + '" title="' +
+                (u.verified ? '企业已认证' : 'ARC CORE') + '">V</i>' : '') + '</b>' +
+            '<span class="nav-me__badge' + (isMember ? ' is-on' : '') + '">' +
+              (u.verified ? '企业已认证' : (isMember ? 'ARC CORE' : '普通用户')) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="nav-me__links">' +
+          '<a href="member.html">我的课程</a>' +
+          '<a href="account.html">账户设置</a>' +
+          '<a href="courses.html">去上课</a>' +
+        '</div>' +
+        '<button class="nav-me__out" type="button" data-logout>退出登录</button>' +
+      '</div>';
+
+    /* 头像挂在导航的 li 上；不能把 li 塞进 li，替换外层那个 li */
+    var li = slot.closest('li');
+    var holder = li || document.createElement('div');
+    if (li) holder.className = 'nav-me-li';
+    holder.innerHTML = '';
+    holder.appendChild(wrap);
+    window.__navStep = 'built';
+    if (!li) slot.parentNode.replaceChild(holder, slot);
+
+    var me = holder.querySelector('.nav-me');
+    var btn = holder.querySelector('.nav-me__btn');
+    function setOpen(on) {
+      me.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    /* 头像本身是链接，点击进个人中心；面板由悬停展开 */
+    me.addEventListener('mouseenter', function () { setOpen(true); });
+    me.addEventListener('mouseleave', function () { setTimeout(function () { setOpen(false); }, 180); });
+    document.addEventListener('click', function (e) { if (!me.contains(e.target)) setOpen(false); });
+
+    window.__navStep = 'before-logout-bind';
+    var out = holder.querySelector('[data-logout]');
+    out.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      /* 1. 清本地，界面立刻变回未登录 */
+      try {
+        localStorage.removeItem('fe_token');
+        localStorage.removeItem('fe_user_cache');
+        localStorage.removeItem('fe_last_lesson');
+      } catch (err) {}
+
+      var slotLi = document.querySelector('.nav-me-li');
+      if (slotLi) {
+        slotLi.className = '';
+        slotLi.innerHTML = '<a href="login.html" class="nav-login" aria-label="登录 / 会员中心" title="登录 / 会员中心">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px">' +
+          '<circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.2a7.4 7.4 0 0 1 14.8 0"/></svg></a>';
+      }
+
+      /* 2. 通知服务端断开（keepalive：跳转后仍会送达），页面立即跳转 */
+      fetch(((window.ARCLIGHT && window.ARCLIGHT.apiBase) || '/api') + '/logout.php', {
+        method: 'POST', credentials: 'include', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}'
+      }).catch(function () {});
+      location.replace('index.html');
+    });
+  }
+
+  /* 启动：先用本地快照渲染，再用 /me 校正 */
+  try {
+    var cachedUser = localStorage.getItem('fe_user_cache');
+    if (cachedUser) render(JSON.parse(cachedUser));
+  } catch (e) {}
+
+  var tk0 = null;
+  try { tk0 = localStorage.getItem('fe_token'); } catch (e) {}
+
+  var h0 = { 'ngrok-skip-browser-warning': 'true' };
+  if (tk0) h0['Authorization'] = 'Bearer ' + tk0;
+
+  fetch(API + '/me.php', { credentials: 'include', headers: h0 })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var u = j && j.user ? j.user : null;
+      render(u);
+      try {
+        if (u) localStorage.setItem('fe_user_cache', JSON.stringify(u));
+        else localStorage.removeItem('fe_user_cache');
+      } catch (e) {}
+    })
+    .catch(function () {});
+
+})();
+</script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<script>
+/* 手机端菜单开合 */
+(function () {
+  var btn = document.querySelector('.nav-burger');
+  if (!btn) return;
+  window.navOpenToggle = function (on) {
+    var next = typeof on === 'boolean' ? on : !document.body.classList.contains('nav-open');
+    document.body.classList.toggle('nav-open', next);
+    btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+  };
+  btn.addEventListener('click', function (e) { e.stopPropagation(); window.navOpenToggle(); });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('nav-open')) return;
+    if (e.target.closest('.nav-links') || e.target.closest('.nav-burger')) return;
+    window.navOpenToggle(false);
+  });
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () { window.navOpenToggle(false); });
+  });
+})();
+</script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

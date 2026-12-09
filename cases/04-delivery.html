@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交付周期 · 延期卡在哪一段，第一次能算清</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="五段计时，工作与等待分开记。交付周期 −41%。">
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#0A0A0A; --ink-2:#3A3A38; --muted:#6E6E69; --dim:#9A9A93;
+  --line:#111111; --hair:rgba(10,10,10,.16);
+  --red:#D93A1E; --gray:#D8D5CE;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:clamp(18px,4.6vw,72px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.top{border-bottom:2px solid var(--line)}
+.top .in{display:flex;align-items:baseline;gap:16px;padding:14px 0 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.top .no{color:var(--red)}
+.top .nm{color:var(--ink)}
+.top .next{margin-left:auto;color:var(--ink)}
+.top .next:hover{color:var(--red)}
+
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:0;border-bottom:1px solid var(--line)}
+.hero .l{padding:clamp(30px,5vh,58px) clamp(20px,3vw,44px) clamp(24px,4vh,40px) 0;border-right:1px solid var(--line)}
+.hero .r{padding:clamp(30px,5vh,58px) 0 clamp(24px,4vh,40px) clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+h1{margin:0;font-size:clamp(32px,4.8vw,58px);line-height:1.06;letter-spacing:-.045em;font-weight:700;max-width:20ch}
+h1 em{font-style:normal;color:var(--red)}
+.lede{margin:20px 0 0;max-width:44ch;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.big{font-size:clamp(72px,11vw,150px);line-height:.8;letter-spacing:-.06em;font-weight:700;font-variant-numeric:tabular-nums}
+.big span{font-size:.34em;letter-spacing:-.02em}
+.facts{display:grid;gap:10px;margin-top:8px}
+.fact{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.fact b{color:var(--ink);font-weight:400}
+
+.section{padding:clamp(34px,5.5vh,62px) 0;border-bottom:1px solid var(--hair)}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.sh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--red);font-weight:400;text-transform:uppercase}
+.sh span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.sh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+
+.gantt{display:grid;gap:0;border-top:2px solid var(--line)}
+.grow{display:grid;grid-template-columns:66px 1fr 62px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.grow .n{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2)}
+.gbar{display:flex;height:22px;border:1px solid var(--line)}
+.gbar i{display:block;height:100%}
+.gbar .work{background:var(--ink)}
+.gbar .wait{background:repeating-linear-gradient(135deg,var(--red) 0 3px,#F3C4B9 3px 6px)}
+.grow .d{font-family:var(--mono);font-size:10.5px;text-align:right;font-variant-numeric:tabular-nums}
+.grow.hot{background:#FDF0EC}
+.grow.hot .n{color:var(--red);font-weight:700}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--dim);padding-top:6px}
+.key{display:flex;gap:18px;margin-top:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--muted)}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:16px;height:8px;display:block;border:1px solid var(--line)}
+.key i.w{background:var(--ink)}
+.key i.t{background:repeating-linear-gradient(135deg,var(--red) 0 3px,#F3C4B9 3px 6px)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px)}
+.two h2{margin:0 0 14px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.item{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--hair)}
+.item b{font-family:var(--mono);font-size:9px;color:var(--dim);font-weight:400;padding-top:2px}
+.item p{margin:0;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.item p strong{color:var(--ink);font-weight:600}
+
+.table{border-top:2px solid var(--line)}
+.tr{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tr.head{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:8px 0}
+.tr .k{font-size:13px;color:var(--ink-2)}
+.tr .v{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tr .v.red{color:var(--red)}
+.tr .n{font-family:var(--mono);font-size:10px;color:var(--dim)}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 34px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+.foot a:hover{color:var(--red)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero .l{border-right:0;border-bottom:1px solid var(--line);padding-right:0}
+  .hero .r{padding-left:0}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .grow{grid-template-columns:52px 1fr 48px;gap:10px}
+  .tr{grid-template-columns:1fr 1fr}
+  .tr .n{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <span class="no">04</span>
+    <span class="nm">交付周期 / DELIVERY</span>
+    <a class="next" href="05-archive.html">下一个案例 →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="padding-left:0;padding-right:0">
+    <div class="l">
+      <p class="kicker">Where the delay lives</p>
+      <h1>延期卡在哪一段，<br>第一次<em>能算清</em></h1>
+      <p class="lede">把交付拆成五段，分别记"在做的天数"和"在等的天数"。瓶颈第一次有了名字：不是所有部门都慢，是采购段 18 天里有 14 天在等料。</p>
+    </div>
+    <div class="r">
+      <div class="big">−41<span>%</span></div>
+      <div class="facts">
+        <div class="fact"><span>交付周期</span><b>86 → 51 天</b></div>
+        <div class="fact"><span>在制品</span><b>−28%</b></div>
+        <div class="fact"><span>准交率</span><b>71% → 92%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sh"><b>五段计时</b><span>Work vs. wait</span><em>24 个项目</em></div>
+    <div class="gantt" role="img" aria-label="五段交付链路：设计 12 天、采购 18 天、生产 9 天、装配 7 天、验收 5 天，其中采购等待占 78%">
+      <div class="grow"><span class="n">设计</span><span class="gbar"><i class="work" style="width:67%"></i><i class="wait" style="width:33%"></i></span><span class="d">12 天</span></div>
+      <div class="grow hot"><span class="n">采购</span><span class="gbar"><i class="work" style="width:22%"></i><i class="wait" style="width:78%"></i></span><span class="d">18 天</span></div>
+      <div class="grow"><span class="n">生产</span><span class="gbar"><i class="work" style="width:78%"></i><i class="wait" style="width:22%"></i></span><span class="d">9 天</span></div>
+      <div class="grow"><span class="n">装配</span><span class="gbar"><i class="work" style="width:57%"></i><i class="wait" style="width:43%"></i></span><span class="d">7 天</span></div>
+      <div class="grow"><span class="n">验收</span><span class="gbar"><i class="work" style="width:40%"></i><i class="wait" style="width:60%"></i></span><span class="d">5 天</span></div>
+    </div>
+    <div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>51 天</span></div>
+    <div class="key"><span><i class="w"></i>在做的天数</span><span><i class="t"></i>在等的天数</span></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="two">
+      <div>
+        <h2>问题 / The problem</h2>
+        <div class="item"><b>P1</b><p>只有一个总延期天数，复盘时五个部门各说各的，<strong>每个说法都对</strong>，因为没人分别记"在做"和"在等"。</p></div>
+        <div class="item"><b>P2</b><p>"等"被算进"做"，看起来每段都很忙；真正空转的时间藏在报表之间。</p></div>
+        <div class="item"><b>P3</b><p>在制品越堆越多，准交率却只有 <strong>71%</strong>，占用的场地和资金没人算。</p></div>
+      </div>
+      <div>
+        <h2>做法 / The system</h2>
+        <div class="item"><b>S1</b><p>五段各有进入与退出时间，由系统时间戳记录，不靠人填。</p></div>
+        <div class="item"><b>S2</b><p>每段等待必须选原因：等图、等料、等检、等场地，月末汇总。</p></div>
+        <div class="item"><b>S3</b><p>每周只看一个瓶颈段，改完再换下一段——<strong>不铺开</strong>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="sh"><b>结果</b><span>The numbers</span><em>2025.02—2026.08</em></div>
+    <div class="table">
+      <div class="tr head"><span>指标</span><span>改造前</span><span>改造后</span><span>变化</span></div>
+      <div class="tr"><span class="k">交付周期</span><span class="v">86 天</span><span class="v red">51 天</span><span class="n">−41%</span></div>
+      <div class="tr"><span class="k">在制品</span><span class="v">—</span><span class="v red">−28%</span><span class="n">同口径</span></div>
+      <div class="tr"><span class="k">准交率</span><span class="v">71%</span><span class="v red">92%</span><span class="n">+21 pt</span></div>
+    </div>
+  </section>
+
+  <footer class="foot wrap">
+    <span>CASE 04 — 交付周期</span>
+    <span>24 个项目 · 已脱敏</span>
+    <a href="05-archive.html">下一个：档案整理 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>

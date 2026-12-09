@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议决议 · 会开完，责任已经落到人</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="决议卡：负责人、截止日、验收标准。议题关闭提升 2.6 倍。">
+<style>
+:root{
+  --bg:#F6F7FB; --card:#FFFFFF; --ink:#111827; --ink-2:#4B5563; --muted:#6B7280; --dim:#9CA3AF;
+  --line:#E7E9EF; --line-2:#F1F3F7;
+  --indigo:#4F46E5; --indigo-soft:#EEF0FF; --green:#0E9F6E; --green-soft:#E7F7F0;
+  --amber:#B45309; --amber-soft:#FEF3E2; --red:#DC2626;
+  --sans:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:clamp(18px,4.4vw,64px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--indigo);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;height:56px}
+.logo{width:24px;height:24px;border-radius:7px;background:var(--indigo);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.top .name{font-size:13px;font-weight:600}
+.top .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);padding:2px 6px;border-radius:4px}
+.top .next{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.top .next:hover{color:var(--indigo)}
+
+.hero{padding:clamp(36px,6vh,72px) 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,4vw,56px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+h1{margin:0;font-size:clamp(30px,4.2vw,50px);line-height:1.14;letter-spacing:-.035em;font-weight:700}
+h1 em{font-style:normal;color:var(--indigo)}
+.lede{margin:18px 0 0;max-width:46ch;color:var(--muted);font-size:14.5px;line-height:1.9}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+
+/* app card */
+.appcard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px -30px rgba(17,24,39,.35);overflow:hidden}
+.appcard .hd{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line-2);font-size:11.5px;color:var(--muted)}
+.appcard .hd b{color:var(--ink);font-weight:600;font-size:12px}
+.appcard .hd .st{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--green);background:var(--green-soft);padding:2px 6px;border-radius:4px}
+.dec{padding:14px}
+.dec .ttl{display:flex;gap:10px;align-items:flex-start}
+.box{width:16px;height:16px;border:1.5px solid var(--indigo);border-radius:4px;flex:none;margin-top:2px;display:grid;place-items:center;color:#fff;background:var(--indigo);font-size:10px}
+.dec h3{margin:0;font-size:14px;line-height:1.45;font-weight:600}
+.dec .meta{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#818CF8,#4F46E5);color:#fff;display:grid;place-items:center;font-size:9.5px;font-weight:600}
+.pill{font-size:10.5px;padding:2px 7px;border-radius:5px;background:var(--indigo-soft);color:var(--indigo)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.dec .stepsline{display:flex;gap:6px;margin-top:12px}
+.dec .stepsline i{height:4px;flex:1;background:var(--indigo);border-radius:2px;opacity:.85}
+.dec .stepsline i.off{background:#E9EBF2;opacity:1}
+
+.section{margin-top:clamp(40px,6vh,66px)}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--indigo);font-weight:400;text-transform:uppercase}
+.sh span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.sh em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--dim)}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.scard .no{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+.scard h3{margin:8px 0 6px;font-size:14px;font-weight:600}
+.scard p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.scard.alert{border-color:#F3D6D6;background:#FFFBFB}
+.scard.alert .no{color:var(--red)}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step .n{width:22px;height:22px;border-radius:6px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;font-family:var(--mono);font-size:10px;margin-bottom:10px}
+.step h3{margin:0 0 5px;font-size:13px;font-weight:600}
+.step p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.step::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:12px;background:var(--bg);padding:0 2px}
+.step:last-child::after{display:none}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat b span{font-size:.42em;color:var(--muted);margin-left:2px}
+.stat i{display:block;margin-top:8px;font-style:normal;font-size:11px;color:var(--dim)}
+.stat p{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+
+.note{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+
+.foot{margin-top:clamp(40px,6vh,66px);border-top:1px solid var(--line);padding:18px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.foot a:hover{color:var(--indigo)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .cards3,.flow,.stats{grid-template-columns:1fr 1fr}
+  .step::after{display:none}
+}
+@media(max-width:560px){
+  .cards3,.flow,.stats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <span class="logo">✓</span>
+    <span class="name">会议决议</span>
+    <span class="tag">CASE 03</span>
+    <a class="next" href="04-delivery.html">下一个案例 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><i></i>Decisions, not minutes</p>
+      <h1>会开完，<br>责任<em>已经落到人</em></h1>
+      <p class="lede">纪要不写"讨论了什么"，只写"谁、做什么、何时验收"。散会的时候，任务已经在系统里，周会第一项是超期议题，不是再讨论一遍。</p>
+      <div class="chips"><span class="chip">决议卡</span><span class="chip">散会即派发</span><span class="chip">周关闭率</span></div>
+    </div>
+
+    <div class="appcard" aria-label="一张决议卡">
+      <div class="hd"><b>决议卡</b><span>#D-0428</span><span class="st">已派发</span></div>
+      <div class="dec">
+        <div class="ttl"><span class="box">✓</span><h3>发布推迟一周，先在 staging 跑通迁移脚本</h3></div>
+        <div class="meta"><span class="av">林</span><span>林知夏 · 负责人</span><span class="pill">截止 12.10</span></div>
+        <div class="meta" style="border-top:0;padding-top:6px"><span>验收：迁移报告 + 两轮日志</span></div>
+        <div class="stepsline"><i></i><i></i><i></i><i></i><i class="off"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>问题</b><span>The problem</span><em>每周 18 个议题</em></div>
+    <div class="cards3">
+      <div class="scard alert"><span class="no">01</span><h3>纪要三天后才发</h3><p>写满"会议强调""会议要求"，没有一个人名，也没有一个日期。</p></div>
+      <div class="scard alert"><span class="no">02</span><h3>决议没有主人</h3><p>散会后任务靠人记，记不起来的就不了了之，下次再讨论一遍。</p></div>
+      <div class="scard alert"><span class="no">03</span><h3>关闭率停在 38%</h3><p>议题越积越多，会议越开越长，谁也不知道上次为什么没做。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>做法</b><span>The system</span><em>四步闭环</em></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><h3>会议</h3><p>只讨论，不记录讨论过程；议题必须带预期结果。</p></div>
+      <div class="step"><span class="n">2</span><h3>决议卡</h3><p>负责人、动作、截止日、验收标准，四栏填不全不算决议。</p></div>
+      <div class="step"><span class="n">3</span><h3>派发</h3><p>散会 10 分钟内进任务系统，同步到责任人日历，不靠转抄。</p></div>
+      <div class="step"><span class="n">4</span><h3>关闭</h3><p>验收标准被确认才关闭；连续两周未动，自动升级。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>结果</b><span>The numbers</span><em>9 周</em></div>
+    <div class="stats">
+      <div class="stat"><b>+2.6<span>×</span></b><i>议题关闭</i><p>同样的人与会次，每周关闭量从 7 个到 18 个。</p></div>
+      <div class="stat"><b>−22<span>%</span></b><i>会议时长</i><p>少了一半"再讨论一下"，平均每场缩短 24 分钟。</p></div>
+      <div class="stat"><b>−35<span>%</span></b><i>重复议题</i><p>上过会的议题有决议可查，不再从零开始。</p></div>
+    </div>
+    <div class="note"><span>样本：9 周 · 每周 18 个议题 · 3 个部门</span><span>关闭 = 验收标准被确认并留痕</span></div>
+  </section>
+
+  <footer class="foot">
+    <span>CASE 03 — 会议决议</span>
+    <span>2026 · 组织效率</span>
+    <a href="04-delivery.html">下一个：延期卡在哪一段 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>

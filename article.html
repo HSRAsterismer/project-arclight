@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEWS · 阅读 | PROJECT ARCLIGHT</title>
+<meta name="description" content="PROJECT ARCLIGHT NEWS 本周涌现：本站编译的 AI 行业信息，标注来源。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="本周涌现 · 阅读">
+<meta property="og:description" content="AI 行业信息与来源标注。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/article.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/article.html">
+</head>
+<body data-page="news">
+<header id="nav"></header>
+
+<main>
+  <article class="rd">
+    <div class="wrap rd__wrap">
+      <div id="rdInner" class="rd__inner">
+        <p class="rd__loading">正在载入…</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function getId() {
+    return new URLSearchParams(location.search).get('id') || '';
+  }
+
+  /* 轻量行内格式：**加粗**、`代码`，其余保持纯文本 */
+  function inline(s) {
+    return esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  /* 正文按段落处理：支持 ## 小标题、> 引用、- 列表 */
+  function blocks(list) {
+    var out = [], bufList = [];
+    var flush = function () {
+      if (!bufList.length) return;
+      out.push('<ul class="rd__ul">' + bufList.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>');
+      bufList = [];
+    };
+    (list || []).forEach(function (raw) {
+      var p = String(raw).trim();
+      if (!p) return;
+      if (p.indexOf('## ') === 0) { flush(); out.push('<h2 class="rd__h2">' + inline(p.slice(3)) + '</h2>'); return; }
+      if (p.indexOf('> ') === 0) { flush(); out.push('<blockquote class="rd__quote">' + inline(p.slice(2)) + '</blockquote>'); return; }
+      if (p.indexOf('- ') === 0) { bufList.push(p.slice(2)); return; }
+      flush();
+      out.push('<p class="rd__p">' + inline(p) + '</p>');
+    });
+    flush();
+    return out.join('');
+  }
+
+  function readingTime(text) {
+    var n = (text || '').replace(/\s/g, '').length;
+    return Math.max(1, Math.round(n / 420));
+  }
+
+  function render(item) {
+    var a = item.article || {};
+    var title = a.title || item.title || item.name || '';
+    var lead = a.lead || item.summary || '';
+    var bodyHTML = renderFigures(blocks(a.body), a.figures);
+
+    var media = '';
+    if (item.media && item.media.url) {
+      media = item.media.type === 'video'
+        ? '<figure class="rd__fig"><video controls playsinline preload="metadata" poster="' + esc(item.media.poster || '') + '" data-src="' + esc(item.media.url) + '"></video>' +
+          (item.media.caption ? '<figcaption>' + esc(item.media.caption) + '</figcaption>' : '') + '</figure>'
+        : '<figure class="rd__fig"><img src="' + esc(item.media.url) + '" alt="" decoding="async">' +
+          (item.media.caption ? '<figcaption>' + esc(item.media.caption) + '</figcaption>' : '') + '</figure>';
+    }
+
+    var coverBlock = item.image
+      ? '<figure class="rd__cover"><img src="' + esc(item.image) + '" alt="" decoding="async">' +
+        '<figcaption>图片来源：' + esc(item.source || '原文') + '</figcaption></figure>'
+      : '<div class="cover-fb rd__fallback"><b>' + esc(item.tag || '本周涌现') + '</b>' +
+        '<span>' + esc(title) + '</span></div>';
+
+    /* 正文插图：在指定段落后插入 figure（对 HTML 字符串操作） */
+    function renderFigures(html, figures) {
+      if (!figures || !figures.length || !html) return html;
+      var parts = String(html).split('</p>');
+      if (parts.length < 2) return html;
+      figures.slice(0, 3).forEach(function (f) {
+        var idx = Math.min(parts.length - 1, Math.max(1, f.after || 1));
+        var fig = '<figure class="rd__fig rd__fig--inline"><img src="' + esc(f.src) + '" alt="" loading="lazy" decoding="async">' +
+          (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>';
+        parts[idx] = parts[idx] + fig;
+      });
+      return parts.join('</p>');
+    }
+
+    var mins = readingTime((a.body || []).join('') + lead);
+
+    var metaBits = [];
+    if (item.tag) metaBits.push('<span class="rd__tag">' + esc(item.tag) + '</span>');
+    if (item.date) metaBits.push('<span>' + esc(item.date) + '</span>');
+    metaBits.push('<span>本站编译</span>');
+    metaBits.push('<span>约 ' + mins + ' 分钟</span>');
+
+    /* 只做信息提供，不输出「我们的判断」 */
+    var take = '';
+
+    var note = (a.type === 'brief')
+      ? '<p class="rd__note">本条为快讯：正文为事实摘要。</p>'
+      : '';
+
+    var source = item.source
+      ? '<footer class="rd__foot">' +
+          '<p class="rd__foot-k">来源</p>' +
+          '<p class="rd__source">据 <b>' + esc(item.source) + '</b> 报道' +
+            (item.date ? ' · ' + esc(item.date) : '') +
+            (item.url ? ' · <a href="' + esc(item.url) + '" target="_blank" rel="noopener nofollow">查看原文</a>' : '') +
+          '</p>' +
+          '<p class="rd__disclaimer">本文为本站编译，事实来自上述来源，观点与表述为本站原创。</p>' +
+        '</footer>'
+      : '';
+
+    document.getElementById('rdInner').innerHTML =
+      '<header class="rd__head">' +
+        '<div class="rd__meta">' + metaBits.join('<i>·</i>') + '</div>' +
+        '<h1 class="rd__t">' + esc(title) + '</h1>' +
+        '<p class="rd__lead">' + inline(lead) + '</p>' +
+      '</header>' +
+      coverBlock +
+      media +
+      '<div class="rd__body">' + bodyHTML + '</div>' +
+      note +
+      take +
+      source;
+
+    document.title = title + ' | PROJECT ARCLIGHT NEWS';
+  }
+
+  fetch('assets/data/news.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+    .catch(function () {
+      /* 首次失败重试一次，避免隧道抖动导致空白页 */
+      return fetch('assets/data/news.json?r=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });
+    })
+    .then(function (B) {
+      var pool = [].concat(B.events || [], B.trending || [], B.projects || []);
+      var want = getId();
+      /* 有 id 就必须精确命中；只有没带 id 时才回退到第一篇 */
+      var hit = want
+        ? pool.filter(function (x) { return x.id === want; })[0]
+        : pool[0];
+      if (!hit) {
+        document.getElementById('rdInner').innerHTML =
+          '<div class="rd__404">' +
+            '<h1 class="rd__t" style="font-size:clamp(24px,3vw,34px)">这篇文章不存在</h1>' +
+            '<p class="rd__loading" style="margin-top:14px">可能已经调整，或者链接有误。</p>' +
+            '<p style="margin-top:24px"><a class="btn btn--accent" href="blog.html">查看本周涌现</a></p>' +
+          '</div>';
+        return;
+      }
+      render(hit);
+    })
+    .catch(function () {
+      document.getElementById('rdInner').innerHTML =
+        '<div class="rd__404"><h1 class="rd__t" style="font-size:clamp(24px,3vw,34px)">内容载入失败</h1>' +
+        '<p class="rd__loading" style="margin-top:14px">请刷新重试。</p>' +
+        '<p style="margin-top:24px"><a class="btn btn--accent" href="blog.html">返回列表</a></p></div>';
+    });
+})();
+</script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

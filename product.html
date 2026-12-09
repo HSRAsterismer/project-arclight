@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品 · 本期主题：破界 | PROJECT ARCLIGHT</title>
+<meta name="description" content="PROJECT ARCLIGHT本期主题：破界。打破边界，让PROJECT ARCLIGHT。三条路径：PLATO、ARC CORE、课程系列。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+<style>
+  /* =========================================================
+     产品页
+     首屏：本期主题 + 三本「产品书」
+     下方：三条路径详情
+     字体 / 颜色 / 导航位置沿用站点现有体系
+     ========================================================= */
+  .folio {
+    position: relative; height: 100svh; min-height: 660px;
+    display: grid; place-items: center; overflow: hidden; background: var(--bg);
+  }
+  .folio__inner {
+    position: relative; z-index: 1; width: 100%; padding: 0 5vw;
+    text-align: center; transform: translateY(-21vh); pointer-events: none;
+  }
+  .folio__k {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .28em;
+    color: var(--aqua); margin-bottom: 2.2vh; text-indent: .28em;
+  }
+  .folio__mark {
+    --fs: min(25vh, 21vw);
+    margin: 0; font-family: var(--font-display); font-weight: 900;
+    font-size: var(--fs); line-height: .92; letter-spacing: -.05em; color: #fff;
+  }
+  .folio__slogan {
+    margin: 2.4vh 0 0;
+    font-size: clamp(17px, 1.55vw, 26px);
+    font-weight: 500; letter-spacing: .2em; text-indent: .2em; color: #fff; opacity: .94;
+  }
+  .folio__rule {
+    width: clamp(40px, 4vw, 64px); height: 1px; margin: 2.2vh auto 0;
+    background: linear-gradient(90deg, transparent, var(--aqua), transparent); opacity: .7;
+  }
+
+  /* 标题跟随 3D 书一起进场；破界用"从中间向两边展开"呼应主题 */
+  .folio__k, .folio__slogan {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  /* 破界：字距由极紧展开到正常，视觉上是从中间往两边撑开 */
+  .folio__mark {
+    letter-spacing: -.34em;
+    opacity: 0;
+    transition: letter-spacing 1.15s cubic-bezier(.16,.84,.24,1), opacity .45s ease;
+    will-change: letter-spacing, opacity;
+  }
+  /* 分隔线同步从中心向两边拉开 */
+  .folio__rule {
+    width: 0; opacity: 0;
+    transition: width .95s cubic-bezier(.16,.84,.24,1) .32s, opacity .4s ease .32s;
+  }
+
+  .folio__inner.is-in .folio__mark { letter-spacing: -.05em; opacity: 1; }
+  .folio__inner.is-in .folio__k { opacity: 1; transform: none; transition-delay: .02s; }
+  .folio__inner.is-in .folio__slogan { opacity: 1; transform: none; transition-delay: .62s; }
+  .folio__inner.is-in .folio__rule { width: clamp(40px, 4vw, 64px); opacity: .7; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .folio__k, .folio__slogan, .folio__mark, .folio__rule {
+      transition: none; opacity: 1; transform: none; letter-spacing: inherit; width: clamp(40px, 4vw, 64px);
+    }
+  }
+
+  .folio__stage { position: absolute; inset: 0; z-index: 2; }
+  .folio__stage canvas { display: block; width: 100%; height: 100%; }
+  .folio__hint {
+    position: absolute; left: 5vw; bottom: 3.2vh;
+    z-index: 3; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .22em;
+    color: var(--muted); opacity: .8; transition: opacity .6s var(--ease);
+    pointer-events: none; white-space: nowrap;
+  }
+  .folio__hint.is-off { opacity: 0; }
+
+  /* 3D 不可用时（或 WebGL 被禁）才显示的入口 */
+
+  .folio__fallback { display: none; }
+  body.no-3d .folio__fallback {
+    display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+    position: absolute; left: 0; right: 0; bottom: 7vh; z-index: 4;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em;
+  }
+  body.no-3d .folio__fallback a {
+    color: var(--text); text-decoration: none; padding: 8px 2px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  body.no-3d .folio__fallback a:hover { color: var(--aqua); border-bottom-color: var(--aqua); }
+
+  /* 无障碍：给键盘和读屏用的入口，视觉隐藏 */
+  .folio__links {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .pfoot {
+    padding: clamp(34px, 5vw, 62px) 0 clamp(48px, 7vw, 90px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .pfoot p { margin: 0; color: var(--dim); font-size: 14.5px; line-height: 1.7; max-width: 40ch; }
+
+  @media (max-width: 760px) {
+    .folio__inner { transform: translateY(-13vh); }
+    .folio__mark { --fs: 26vw; }
+    .folio__slogan { font-size: 14px; letter-spacing: .12em; text-indent: .12em; }
+    .folio__hint { font-size: 10.5px; letter-spacing: .12em; }
+  }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="产品 · 本期主题：破界">
+<meta property="og:description" content="PROJECT ARCLIGHT的产品与服务。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/product.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/product.html">
+</head>
+<body data-page="product">
+<header id="nav"></header>
+
+<main>
+  <section class="folio" id="folio" aria-label="本期主题">
+    <div class="folio__inner">
+      <div class="folio__k">本期主题 · ISSUE 01</div>
+      <h1 class="folio__mark">破界</h1>
+      <p class="folio__slogan">打破边界，让PROJECT ARCLIGHT。</p>
+      <div class="folio__rule"></div>
+    </div>
+
+<script>
+(function () {
+  var inner = document.querySelector(".folio__inner");
+  if (!inner) return;
+  window.__revealFolio = function () {
+    if (inner.classList.contains("is-in")) return;
+    inner.classList.add("is-in");
+  };
+  /* 兜底：3D 迟迟不来也不能让首屏一直空着 */
+  setTimeout(window.__revealFolio, 2200);
+})();
+</script>
+
+    <div class="folio__stage" id="folioStage" aria-hidden="true"></div>
+
+
+    <div class="folio__fallback">
+      <a href="build.html">PLATO</a>
+      <a href="arclight.html">ARC CORE</a>
+      <a href="courses.html">课程系列</a>
+    </div>
+
+    <nav class="folio__links" aria-label="产品入口">
+      <a href="build.html">PLATO</a>
+      <a href="arclight.html">ARC CORE</a>
+      <a href="courses.html">课程系列</a>
+    </nav>
+  </section>
+
+</main>
+
+<footer id="foot"></footer>
+
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/book-face.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+
+<script>
+/* 长任务采集：用于量化首屏卡顿（测试读取 window.__longTasks） */
+window.__longTasks = [];
+try {
+  new PerformanceObserver(function (l) {
+    var es = l.getEntries();
+    for (var i = 0; i < es.length; i++) window.__longTasks.push(Math.round(es[i].duration));
+  }).observe({ type: 'longtask', buffered: true });
+} catch (e) {}
+</script>
+<link rel="modulepreload" href="./assets/vendor/three.slim.js">
+<link rel="preload" as="image" href="assets/img/pattern.jpg">
+
+<script type="module">
+/* 实测：jsdelivr 的 135KB 在国内要 3.5s（TLS + 路由），本地 671KB 约 1s。
+   CDN 反而更慢，改为本地压缩版优先，完整版兜底。 */
+const THREE_SOURCES = [
+  './assets/vendor/three.slim.js',
+  './assets/vendor/three.module.min.js'
+];
+let THREE = null;
+let threeSource = '';
+for (const src of THREE_SOURCES) {
+  try { THREE = await import(src); threeSource = src; break; } catch (e) { /* 试下一个 */ }
+}
+window.__threeSource = threeSource;
+if (!THREE) throw new Error('three.js 加载失败');
+
+const host = document.getElementById('folioStage');
+const hint = document.getElementById('folioHint');
+
+/* 三本书 = 三个产品 */
+const PRODUCTS = [
+  { no: '01', cn: 'PLATO', en: 'PLATO', line: '进场，搭起来，交出去。', href: 'build.html', spine: '#0f4a4e', glow: '#30dcd5', cover: 'assets/img/covers/plato.jpg' },
+  { no: '02', cn: 'ARC CORE', en: 'ARCLIGHT', line: '一年，AI 赋能，协同共进。', href: 'arclight.html', spine: '#123f52', glow: '#7fe6ff', cover: 'assets/img/covers/arclight.jpg' },
+  { no: '03', cn: '课程系列', en: 'CURRICULUM', line: '听懂，做一遍，留给团队。', href: 'courses.html', spine: '#0d3a3d', glow: '#a8f0e8', cover: 'assets/img/covers/curriculum.jpg' }
+];
+
+if (host) {
+  try { build(host); }
+  catch (err) {
+    console.warn('[folio] 3D 初始化失败，保留文字与链接层', err);
+    document.body.classList.add('no-3d');
+    if (window.__revealFolio) window.__revealFolio();
+    if (hint) hint.remove();
+  }
+}
+
+function build(host) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 渲染器 ---------------- */
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = makeEnv(renderer);
+
+  const key = new THREE.DirectionalLight(0xeafcff, 2.4); key.position.set(-4, 6, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x30dcd5, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+
+  /* 程序化环境贴图：替代 RoomEnvironment，省掉一个模块依赖 */
+  function makeEnv(renderer) {
+    const s = new THREE.Scene();
+    const plane = (color, x, y, z, size) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(size, size),
+        new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide })
+      );
+      m.position.set(x, y, z);
+      m.lookAt(0, 0, 0);
+      s.add(m);
+    };
+    plane(0xffffff, 0, 7, 0, 14);
+    plane(0x30dcd5, -6, 2, 4, 9);
+    plane(0x7fe6ff, 6, 1, -5, 9);
+    plane(0x0a1a1d, 0, -7, 0, 16);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const tex = pmrem.fromScene(s, 0.04).texture;
+    pmrem.dispose();
+    return tex;
+  }
+
+  const camera = new THREE.PerspectiveCamera(19.5, 1, 0.1, 100);
+  camera.position.set(3.6, 2.15, 7.4);
+  camera.lookAt(-1.4, -0.35, -0.6);
+
+  /* ---------------- 纸张 ---------------- */
+  function paper(vertical) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#eef3f2'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 128; i++) {
+      g.strokeStyle = `rgba(120,110,95,${(0.05 + Math.random() * 0.12).toFixed(3)})`;
+      g.lineWidth = 1; g.beginPath();
+      if (vertical) { const x = i * 2 + 0.5; g.moveTo(x, 0); g.lineTo(x, 256); }
+      else { const y = i * 2 + 0.5; g.moveTo(0, y); g.lineTo(256, y); }
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  }
+  const pageH = paper(false), pageV = paper(true);
+
+  /* ---------------- 封面：一张底图 + 文字设计 ---------------- */
+  const CW = 640, CH = 960;
+  const drawCover = window.feBookFace || function () { throw new Error('book-face.js 未加载'); };
+
+  /* ---------------- 场景内容 ---------------- */
+  const loader = new THREE.TextureLoader();
+  const geo = new THREE.BoxGeometry(0.85, 1.28, 0.2);
+  const books = [];
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2(-2, -2);
+
+  let patternImg = null;
+  let patternTex = null;
+
+  loader.load('assets/img/pattern.jpg', (tex) => {
+    patternImg = tex.image;
+    patternTex = tex;
+    build();
+  }, undefined, () => build());
+
+  function build() {
+    Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(() => {
+      PRODUCTS.forEach((p, i) => {
+        /* 封面：优先用设计稿封面图，加载失败再退回动态封面 */
+        let face;
+        if (p.cover) {
+          const ph = document.createElement('canvas');
+          ph.width = 1024; ph.height = 1536;
+          const px = ph.getContext('2d');
+          px.fillStyle = '#061a1c'; px.fillRect(0, 0, ph.width, ph.height);
+          face = new THREE.CanvasTexture(ph);
+          loader.load(p.cover, (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            coverMat.map = tex;
+            coverMat.needsUpdate = true;
+          });
+        } else {
+          face = new THREE.CanvasTexture(drawCover(p, patternImg));
+        }
+        face.colorSpace = THREE.SRGBColorSpace;
+        face.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+        const spineDark = new THREE.Color(p.spine).multiplyScalar(0.62);
+        const spineMat = new THREE.MeshPhysicalMaterial({ color: spineDark, roughness: 0.55, clearcoat: 0.3, envMapIntensity: 0.55 });
+        const coverMat = new THREE.MeshPhysicalMaterial({ map: face, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.35, envMapIntensity: 0.5 });
+        const backMat = new THREE.MeshPhysicalMaterial({ color: spineDark, roughness: 0.6, envMapIntensity: 0.55 });
+        const foreMat = new THREE.MeshStandardMaterial({ map: pageH, roughness: 0.9, envMapIntensity: 0.4 });
+        const topMat = new THREE.MeshStandardMaterial({ map: pageV, roughness: 0.9, envMapIntensity: 0.4 });
+
+        const mesh = new THREE.Mesh(geo, [foreMat, spineMat, topMat, foreMat, coverMat, backMat]);
+        mesh.position.y = -0.5;
+
+        const group = new THREE.Group();
+        group.position.set(0.40 - i * 0.98, -0.58, 0.98 - i * 0.11);
+        group.rotation.y = 0.42;
+        group.add(mesh);
+        scene.add(group);
+
+        mesh.userData.href = p.href;
+        mesh.userData.index = i;
+        books.push({ i, mesh, group, y: -0.5, v: 0, z: 0, vz: 0, lift: 0 });
+      });
+      start();
+
+      /* 书本开始升起的同一刻，标题跟着进场 */
+      setTimeout(function () { if (window.__revealFolio) window.__revealFolio(); }, 120);
+
+      /* 占位书封不在这里撤：等 3D 书真正升到可见位置再交接，避免中间空场 */
+    });
+  }
+
+  /* ---------------- 尺寸 ---------------- */
+  function resize() {
+    const w = host.clientWidth || window.innerWidth;
+    const h = host.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = w < h ? 40 : 19.5;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ---------------- 指针 / 点击 ---------------- */
+  let hovered = -1;
+
+  function setNDC(e) {
+    const r = host.getBoundingClientRect();
+    pointerNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointerNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  }
+
+  function pick(e) {
+    setNDC(e);
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hit = raycaster.intersectObjects(books.map((b) => b.mesh), false)[0];
+    return hit ? hit.object.userData.index : -1;
+  }
+
+  host.addEventListener('pointermove', (e) => {
+    hovered = pick(e);
+    host.style.cursor = hovered >= 0 ? 'pointer' : 'default';
+    if (hovered >= 0 && hint) hint.classList.add('is-off');
+  }, { passive: true });
+
+  host.addEventListener('pointerleave', () => { hovered = -1; host.style.cursor = 'default'; });
+
+  host.addEventListener('click', (e) => {
+    const i = pick(e);
+    if (i >= 0) window.location.href = books[i].mesh.userData.href;
+  });
+
+  /* ---------------- 循环 ---------------- */
+  const K = 70, C = 12.5, SUBS = 4;
+  const clock = new THREE.Clock();
+  let startT = null;
+
+  function tick() {
+    requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const now = performance.now();
+    if (startT === null) startT = now;
+    const t = (now - startT) / 1000;
+
+    for (const bk of books) {
+      /* 悬停的书抬起，其余保持轻微呼吸 */
+      let target = hovered === bk.i ? 0.5 : 0;
+      if (hovered >= 0 && hovered !== bk.i) target = -0.05;
+
+      const delay = 0.25 + (PRODUCTS.length - bk.i) * 0.06;
+      if (!reduce && t < delay) target = -2.2;
+
+      bk.lift = target;
+      const sub = dt / SUBS;
+      for (let k = 0; k < SUBS; k++) {
+        bk.v += ((bk.lift - bk.y) * K - bk.v * C) * sub;
+        bk.y += bk.v * sub;
+        bk.vz += ((target * 0.35 - bk.z) * K - bk.vz * C) * sub;
+        bk.z += bk.vz * sub;
+      }
+      bk.mesh.position.y = bk.y;
+      bk.mesh.position.z = bk.z;
+      bk.mesh.rotation.x = -bk.v * 0.012;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+
+  function start() {
+    if (reduce) {
+      books.forEach((bk) => { bk.y = 0; bk.v = 0; bk.mesh.position.y = 0; });
+      renderer.render(scene, camera);
+      if (hint) hint.classList.add('is-off');
+      return;
+    }
+    tick();
+  }
+}
+</script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

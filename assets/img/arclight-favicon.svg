@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ARC CORE">
+  <rect width="64" height="64" rx="14" fill="#000407"/>
+  <g fill="none" stroke-linecap="round" stroke-width="3.8">
+    <path d="M40 28 62 15" stroke="#F22A36"/>
+    <path d="M40 28 62 20.4" stroke="#FF791F"/>
+    <path d="M40 28 62 25.8" stroke="#FFF50A"/>
+    <path d="M40 28 62 31.2" stroke="#27AC43"/>
+    <path d="M40 28 62 36.6" stroke="#0CA1C8"/>
+    <path d="M40 28 62 42" stroke="#67578A"/>
+  </g>
+  <path d="M1 28h17" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M30 10 50 45 10 45Z" fill="#E8E8E8" fill-opacity=".06" stroke="#8C8C8C" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

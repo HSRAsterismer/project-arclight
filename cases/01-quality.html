@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>质量成本 · 第一次能算进报价</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="四类质量成本科目、一条报价公式，报告工时 −68%。">
+<style>
+:root{
+  --bg:#0B0D10; --panel:#11151A; --panel-2:#161B21;
+  --ink:#E7EAF0; --ink-2:#AEB5C0; --dim:#79808A; --line:rgba(255,255,255,.11); --line-soft:rgba(255,255,255,.06);
+  --signal:#FF5A1F; --signal-dim:rgba(255,90,31,.14); --cool:#5BC8FF;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --pad:clamp(18px,4.4vw,64px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),
+    radial-gradient(1200px 600px at 80% -10%,rgba(255,90,31,.10),transparent 60%);
+  background-size:64px 64px,64px 64px,100% 100%;
+}
+::selection{background:var(--signal);color:#0B0D10}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* top */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;height:52px}
+.top .case{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--signal);text-transform:uppercase}
+.top .mid{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.top .next{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.top .next:hover{color:var(--signal)}
+
+/* hero */
+.hero{padding:clamp(40px,7vh,88px) 0 clamp(20px,3vh,34px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:end}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--signal)}
+h1{margin:0;font-weight:600;font-size:clamp(30px,4.2vw,52px);line-height:1.16;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--signal)}
+.sub{margin:18px 0 0;max-width:46ch;color:var(--ink-2);font-size:14px;line-height:1.9}
+.metric{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,90,31,.06),transparent);padding:18px 20px}
+.metric .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.metric b{display:block;margin:8px 0 0;font-family:var(--mono);font-size:clamp(54px,6.4vw,84px);line-height:.9;letter-spacing:-.05em;color:var(--signal);font-variant-numeric:tabular-nums}
+.metric i{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-2)}
+
+/* panel */
+.panel{margin-top:clamp(26px,4vh,44px);border:1px solid var(--line);background:var(--panel)}
+.panel-h{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.panel-h b{color:var(--cool);font-weight:400}
+.panel-h span:last-child{margin-left:auto}
+.rows{padding:8px 16px 14px}
+.row{display:grid;grid-template-columns:78px 1fr 64px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.row:last-child{border-bottom:0}
+.row .n{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2)}
+.track{height:10px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:var(--ink-2)}
+.track i.sig{background:var(--signal)}
+.track i.cool{background:var(--cool)}
+.row .v{font-family:var(--mono);font-size:10.5px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--dim);padding:0 16px 14px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;display:block}
+
+/* blocks */
+.block{margin-top:clamp(40px,6vh,72px)}
+.bh{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:10px;margin-bottom:20px}
+.bh b{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--signal);font-weight:400;text-transform:uppercase}
+.bh span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.bh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prob{border-left:1px solid var(--line);padding-left:14px}
+.prob b{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--signal);font-weight:400}
+.prob h3{margin:8px 0 6px;font-size:14px;font-weight:500}
+.prob p{margin:0;font-size:12.5px;line-height:1.8;color:var(--dim)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{counter-increment:s;border:1px solid var(--line);padding:14px;background:var(--panel-2)}
+.step::before{content:"STEP 0" counter(s);display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--cool);margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:14px;font-weight:500}
+.step p{margin:0;font-size:12px;line-height:1.75;color:var(--dim)}
+.formula{margin-top:14px;border:1px dashed var(--line);padding:12px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap}
+.formula b{color:var(--signal);font-weight:400}
+
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.res{border-top:1px solid var(--line);padding-top:12px}
+.res b{display:block;font-family:var(--mono);font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.res b span{font-size:.42em;color:var(--dim);margin-left:2px}
+.res i{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.res p{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+
+.note{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim)}
+.note b{color:var(--ink-2);font-weight:400}
+
+.foot{margin-top:clamp(44px,7vh,80px);border-top:1px solid var(--line);padding:20px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim)}
+.foot a{color:var(--ink-2)}
+.foot a:hover{color:var(--signal)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .probs,.steps,.results{grid-template-columns:1fr}
+  .metric{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap in">
+    <span class="case">CASE 01</span>
+    <span class="mid">质量成本 / 制造业</span>
+    <a class="next" href="02-params.html">下一个案例 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Quality cost · 2025</p>
+      <h1>质量成本，<br>第一次<em>能算进报价</em></h1>
+      <p class="sub">报价里的质量系数，过去是老师傅的 3%。现在它由四类成本科目算出来，每一笔返工都能追到工序——报告从"事后解释"变成"报价依据"。</p>
+    </div>
+    <div class="metric">
+      <span class="k">REPORTING HOURS / 每月</span>
+      <b>−68%</b>
+      <i>40h → 12.8h</i>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><b>●</b><span>成本结构 / cost structure</span><span>2025.01—2025.12 · 3 工厂</span></div>
+    <div class="rows">
+      <div class="row"><span class="n">预防</span><span class="track"><i style="--w:18%;background:#9AA3AF"></i></span><span class="v">18%</span></div>
+      <div class="row"><span class="n">鉴定</span><span class="track"><i style="--w:12%;background:#7A8492"></i></span><span class="v">12%</span></div>
+      <div class="row"><span class="n">内部失败</span><span class="track"><i style="--w:34%;background:#E7EAF0"></i></span><span class="v">34%</span></div>
+      <div class="row"><span class="n">外部失败</span><span class="track"><i class="sig" style="--w:36%"></i></span><span class="v">36%</span></div>
+    </div>
+    <div class="legend"><span><i style="background:#9AA3AF"></i>预防</span><span><i style="background:#7A8492"></i>鉴定</span><span><i style="background:#E7EAF0"></i>内部失败</span><span><i style="background:#FF5A1F"></i>外部失败</span></div>
+  </section>
+
+  <section class="block">
+    <div class="bh"><b>问题</b><span>The problem</span><em>三套表，一个人</em></div>
+    <div class="probs">
+      <div class="prob"><b>P-01</b><h3>科目不一致</h3><p>质检、车间、财务三套表各有一套定义，返工算成本还是算损耗，每个厂说法不同。</p></div>
+      <div class="prob"><b>P-02</b><h3>外部失败缺席</h3><p>客诉、赔付、召回从来没有进过报价模型，真实成本被系统性低估。</p></div>
+      <div class="prob"><b>P-03</b><h3>报告滞后 25 天</h3><p>等报告出来，报价已经发出去了；只能事后解释，不能事前定价。</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="bh"><b>做法</b><span>The system</span><em>四类科目 + 一个系数</em></div>
+    <div class="steps">
+      <div class="step"><h3>统一科目</h3><p>四类成本、十四个子目，每个子目写清归集规则与责任部门。</p></div>
+      <div class="step"><h3>挂到工序</h3><p>返工单、报废单、赔付单与工单、工序、批次绑定，成本随工序走。</p></div>
+      <div class="step"><h3>进报价模型</h3><p>按产品线上季度实际质量成本率，乘风险系数，自动带入报价。</p></div>
+    </div>
+    <div class="formula"><span>报价 =</span><span>材料</span><span>+</span><span>工时</span><span>+</span><b>质量成本率 × 风险系数</b></div>
+  </section>
+
+  <section class="block">
+    <div class="bh"><b>结果</b><span>The numbers</span><em>240 个订单</em></div>
+    <div class="results">
+      <div class="res"><b>40 → 12.8<span>h</span></b><i>报告工时 / 每月</i><p>省下的是财务拼表的时间，不是分析的时间。</p></div>
+      <div class="res"><b>±9 → ±3<span>%</span></b><i>报价偏差</i><p>偏差 = 报价 vs 结算，覆盖 240 个订单。</p></div>
+      <div class="res"><b>18<span>条</span></b><i>产线可见</i><p>质量成本率按产品线、工序可见，异常自动标红。</p></div>
+    </div>
+    <div class="note"><span><b>样本</b> 3 个工厂 · 18 条产线 · 240 个订单</span><span><b>周期</b> 2025.01—2025.12</span><span><b>口径</b> 财务月报，工时含归集、核对、出表</span></div>
+  </section>
+
+  <footer class="foot">
+    <span>CASE 01 — 质量成本</span>
+    <a href="02-params.html">下一个：一家店的经验 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>

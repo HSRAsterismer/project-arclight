@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于ARC CORE ARCLIGHT · 给经营者的年度校准 | PROJECT ARCLIGHT</title>
+<meta name="description" content="ARC CORE ARCLIGHT 是PROJECT ARCLIGHT的旗舰会员产品：全年一次线下体检与决策会诊，交一份体检报告；之后每季度一堂月度课堂、一次答疑会，配 16 门在线课程与 10 个学习账号。由PROJECT ARCLIGHT与ARCADIA联合出品。">
+<link rel="icon" href="assets/img/arclight-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="assets/js/prism-hero.min.js?v=20261208j">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+<script>
+/* 开屏动画：从其他ARC CORE页跳进来才跳过，正常访问/刷新都播；减少动效偏好则跳过 */
+(function () {
+  var d = document.documentElement, skip = false;
+  var ref = document.referrer || "";
+  if (/(arclight|courses|member|login|register)\.html/.test(ref)) skip = true;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) skip = true;
+  d.classList.add(skip ? "no-splash" : "is-splashing");
+})();
+</script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="ARC CORE ARCLIGHT · 给经营者的年度校准">
+<meta property="og:description" content="一次进场，全年校准。把一年的判断放进一个节奏。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/arclight.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/arclight.html">
+</head>
+<body data-page="arclight">
+<!-- 开屏动画：原片压缩版（含静态封面，秒出首帧；开场即播，播完或点击后淡出） -->
+<div class="splash" id="splash" role="presentation">
+  <video class="splash__video" id="splashVideo"
+         src="assets/media/arclight-splash.mp4"
+         poster="assets/media/arclight-splash-poster.jpg"
+         autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+  <span class="splash__skip">点击任意处跳过</span>
+</div>
+
+<header id="nav"></header>
+<div id="subnav"></div>
+
+<main>
+  <!-- ======================= HERO · 玻璃棱镜 ======================= -->
+  <section class="prism-hero" data-prism>
+    <div class="prism-stage" aria-hidden="true">
+      <canvas id="gl"></canvas>
+      <canvas id="fx"></canvas>
+    </div>
+
+    <div class="prism-copy">
+      <div class="prism-eyebrow prism-rise">旗舰会员产品 · 年度护航</div>
+      <h1 class="prism-mark prism-rise">ARC CORE</h1>
+      <p class="prism-lede prism-rise">
+        <span>一次进场，和经营者看清现状。</span>
+        <span>全年 · 持续校准经营判断</span>
+      </p>
+
+      <div class="prism-tabs prism-rise" role="tablist" aria-label="ARC CORE内容">
+        <button class="prism-tab" role="tab" aria-selected="true" data-line="全年只有一次线下，共 90 分钟；之后每月一堂课、每季度一次答疑，一场专属内训。">会员权益</button>
+        <span class="prism-dot" aria-hidden="true">·</span>
+        <button class="prism-tab" role="tab" aria-selected="false" data-line="当前系列：效能变革，共 16 节。前 9 节搭能力，后 7 节做落地。">课程</button>
+        <span class="prism-dot" aria-hidden="true">·</span>
+        <button class="prism-tab" role="tab" aria-selected="false" data-line="十个人看同一份事实，口径一次对齐。">团队</button>
+        <span class="prism-dot" aria-hidden="true">·</span>
+        <button class="prism-tab" role="tab" aria-selected="false" data-line="谁学到哪一节、哪个判断偏了，主账号随时看得见。">进度</button>
+      </div>
+
+      <div class="prism-line prism-rise">
+        <span class="prism-line__t" id="prismLine">全年只有一次线下，共 90 分钟；之后每月一堂课、每季度一次答疑，一场专属内训。</span>
+      </div>
+
+      <div class="prism-cta prism-rise">
+        <a class="btn btn--accent btn--lg btn-buy" href="register.html">
+          <span>加入ARC CORE</span>
+          <span class="btn-price"><s>演示价</s><b>演示价</b><i>/年</i></span>
+        </a>
+        <a class="btn btn--lg" href="courses.html">查看课程系列</a>
+</div>
+    </div>
+
+    <div class="prism-cue" aria-hidden="true">SCROLL <i></i></div>
+  </section>
+
+  <!-- ============================ 01 会员是什么 ============================ -->
+  <section class="section section--line">
+    <div class="wrap rail">
+      <aside class="rail__side">
+        <span class="rail__no">01</span>
+        <span class="rail__label">什么是ARC CORE</span>
+        <p class="rail__note">一年 · AI 赋能 · 协同共进</p>
+      </aside>
+      <div class="rail__main">
+        <h2 class="h-xl reveal">会员是什么</h2>
+        <p class="lead reveal" style="margin-top:20px">ARC CORE是一年。<b class="acc">一次进场看清，每月一课、每季一会，一套能留下的方法</b>。PROJECT ARCLIGHT与ARCADIA联合出品。</p>
+        <div data-render="benefits" class="reveal" style="margin-top:clamp(30px,3.6vw,52px)"></div>
+        <div data-render="quotaBrief" class="reveal" style="margin-top:clamp(28px,3.4vw,44px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 02 课程系列 ============================ -->
+  <section class="section section--line">
+    <div class="wrap rail">
+      <aside class="rail__side">
+        <span class="rail__no">02</span>
+        <span class="rail__label">课程系列</span>
+      </aside>
+      <div class="rail__main">
+        <h2 class="h-xl reveal">AI+ 旗舰课程</h2>
+        <p class="lead reveal" style="margin-top:20px">当前系列是<b>效能变革</b>：把 AI 从「会聊」变成「能干」。共 16 节，前 9 节搭能力，后 7 节做落地。</p>
+        <div data-render="series" class="reveal" style="margin-top:clamp(28px,3.4vw,46px)"></div>
+        <div class="reveal" style="margin-top:26px">
+          <a class="tlink" href="courses.html">进入课程系列
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 03 团队 ============================ -->
+  <section class="section section--line">
+    <div class="wrap rail">
+      <aside class="rail__side">
+        <span class="rail__no">03</span>
+        <span class="rail__label">团队</span>
+        <p class="rail__note">同一年里，管理层看同一份事实。</p>
+      </aside>
+      <div class="rail__main">
+        <div class="eyebrow reveal">团队 · 同一套判断</div>
+        <h2 class="h-xl reveal" style="margin-top:14px">一个人进场，<br><span class="grad">整个管理层用同一套判断</span></h2>
+        <p class="lead reveal" style="margin-top:20px">十个人，同一份事实，同一套口径。谁离开，判断不跟着走。</p>
+        <div data-render="enterpriseRights" class="reveal" style="margin-top:clamp(28px,3.4vw,46px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 04 边界与条款 ============================ -->
+  <section class="section section--line">
+    <div class="wrap rail">
+      <aside class="rail__side">
+        <span class="rail__no">04</span>
+        <span class="rail__label">一次合作</span>
+        <p class="rail__note">先说清楚，再开始。</p>
+      </aside>
+      <div class="rail__main">
+        <h2 class="h-xl reveal">我们把话<span class="grad">先说清楚</span></h2>
+        <p class="lead reveal" style="margin-top:20px">到场几次、答疑怎么安排、额度怎么用。</p>
+        <div data-render="boundaries" class="reveal" style="margin-top:clamp(30px,3.6vw,50px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 FAQ ============================ -->
+  <section class="section section--line">
+    <div class="wrap rail">
+      <aside class="rail__side">
+        <span class="rail__no">05</span>
+        <span class="rail__label">常见问题</span>
+        <p class="rail__note">进场、校准、团队、条款。</p>
+      </aside>
+      <div class="rail__main">
+        <h2 class="h-xl reveal">常见问题</h2>
+        <div data-render="faq" class="reveal" style="margin-top:clamp(26px,3.2vw,42px)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="card reveal" style="text-align:center;padding:clamp(46px,6.6vw,86px) 24px;border-color:var(--line);background:linear-gradient(180deg,rgba(48,220,213,.1),transparent 74%)">
+        <span class="bars" style="justify-content:center;display:inline-flex" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="h-xl" style="margin:20px auto 26px;max-width:20ch">把一年的判断<br><span class="grad">放进一个节奏</span></h2>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn--accent btn--lg" href="register.html">加入ARC CORE</a>
+<a class="btn btn--lg" href="contact.html">咨询我们</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+<script src="assets/js/specular.js?v=20261208j"></script>
+<script>
+/* prism-hero 自带整套 three.js（861KB），下载和初始化都会占用主线程。
+   推迟到页面 load 之后的空闲时段再执行，避免阻塞首屏渲染造成卡顿。 */
+(function () {
+  var SRC = 'assets/js/prism-hero.min.js?v=20261208j';
+  function boot() {
+    var s = document.createElement('script');
+    s.src = SRC;
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function schedule() {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(boot, { timeout: 1200 });
+    } else {
+      setTimeout(boot, 200);
+    }
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+<script>
+/* 开屏动画控制：动画播完 / 点击 / 兜底超时 后淡出并移除 */
+(function () {
+  var sp = document.getElementById("splash");
+  if (!sp) return;
+  if (document.documentElement.classList.contains("no-splash")) {
+    try { sp.parentNode.removeChild(sp); } catch (e) {}
+    return;
+  }
+  var v = sp.querySelector(".splash__video");
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    sp.classList.add("is-done");
+    document.documentElement.classList.remove("is-splashing");
+    setTimeout(function () {
+      try { sp.parentNode.removeChild(sp); } catch (e) {}
+    }, 780);
+  }
+  /* 点击任意位置（含空白处）跳过；键盘 Esc / 空格 也跳过 */
+  function onSkip(e) {
+    if (e && e.type === 'keydown' && e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter') return;
+    finish();
+  }
+  sp.addEventListener('click', onSkip);
+  sp.addEventListener('touchstart', onSkip, { passive: true });
+  document.addEventListener('keydown', onSkip);
+  if (v) {
+    /* 首帧到位后做一次极轻的收束，避免视频"砸"进画面 */
+    v.addEventListener("playing", function () { sp.classList.add("is-playing"); }, { once: true });
+    v.addEventListener("ended", finish);
+    v.addEventListener("error", finish);
+
+    /* 提前 0.45s 开始淡出，和片尾黑场重叠，收得更干净 */
+    var fading = false;
+    v.addEventListener("timeupdate", function () {
+      if (fading || !v.duration || !isFinite(v.duration)) return;
+      if (v.duration - v.currentTime <= 0.45) { fading = true; finish(); }
+    });
+
+    v.addEventListener("loadedmetadata", function () {
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {
+        /* 自动播放被拦：保留封面 1.4s 再退场，不直接黑屏闪一下 */
+        sp.classList.add("is-playing");
+        setTimeout(finish, 1400);
+      });
+    });
+
+    /* 5 秒还没进入播放状态就放行（别挡着用户操作） */
+    setTimeout(function () { if (v.readyState < 3) finish(); }, 3200);
+  }
+  setTimeout(finish, 6000);
+})();
+</script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

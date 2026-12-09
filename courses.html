@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI+ 旗舰课程：效能变革（16 节） | ARC CORE ARCLIGHT</title>
+<meta name="description" content="AI+ 旗舰课程：效能变革，用 AI 重做你的工作流。共 16 节，四个模块——判断、方法、动手搭、组织。前 3 节免费试看。">
+<link rel="icon" href="assets/img/arclight-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+<style>
+  /* =========================================================
+     课程页：做成一份课程目录（syllabus），不是视频站首页
+     ========================================================= */
+  .cw { --serif: "Noto Serif SC", "Songti SC", Georgia, serif; }
+  .cw-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 6.95vw, 120px); }
+
+  .cmast {
+    border-top: 2px solid var(--line-2); border-bottom: 1px solid var(--line-soft);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 13px 0 12px; margin-top: 22px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase;
+  }
+  .cmast b { color: var(--text); font-weight: 600; letter-spacing: .18em; }
+  .cmast i { font-style: normal; color: var(--aqua); }
+
+  /* 页头：交给 courseHead 渲染，这里只改观感 */
+  .chead { padding: clamp(28px, 4.4vw, 58px) 0 clamp(22px, 3vw, 36px); border-bottom: 1px solid var(--line-soft); }
+  .chead .crumb { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted); }
+  .chead .crumb a { display: inline-block; padding: 8px 0; }
+  .chead .crumb span { padding: 0 4px; }
+  .chead .h-xl {
+    margin: 18px 0 0; font-family: var(--serif); font-weight: 900; color: #fff;
+    font-size: clamp(32px, 5.2vw, 78px); line-height: 1.06; letter-spacing: -.02em;
+  }
+  .chead .lead { margin: 16px 0 0; max-width: 52ch; font-size: clamp(14px, 1vw, 16.5px); line-height: 1.85; font-weight: 300; color: var(--dim); }
+  .chead .crow__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chead .tag {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em;
+    padding: 5px 10px; border: 1px solid var(--line-soft); border-radius: 4px; color: var(--muted);
+  }
+
+  /* 播放器 + 目录 */
+  .cgrid {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 46px); align-items: start;
+    padding: clamp(26px, 3.4vw, 44px) 0 clamp(30px, 4vw, 56px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cgrid .player { border-radius: 8px; overflow: hidden; border: 1px solid rgba(48,220,213,.2); }
+  .cnote { margin: 12px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+
+  /* 目录标题 */
+  .toc-h {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--line-2); margin-bottom: 4px;
+    font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(18px, 1.6vw, 22px);
+  }
+  .toc-h span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; color: var(--muted); font-weight: 400; }
+
+  /* 目录条目：书目录样式 */
+  .cw .lesson-list { margin-top: 2px; }
+  .cw .lesson-item {
+    display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px;
+    padding: 13px 0; border-bottom: 1px solid var(--line-soft);
+    text-decoration: none; color: var(--text); transition: color .25s, padding-left .25s;
+  }
+  .cw .lesson-item:hover { color: var(--aqua); padding-left: 4px; }
+  .cw .lesson-item__i { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--aqua); }
+  .cw .lesson-item__t { font-size: 14px; line-height: 1.5; }
+  .cw .lesson-item .crow__cap { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+  .cw .lesson-item .check { width: 14px; color: var(--aqua); }
+  .cw .lesson-item.is-on { background: rgba(48,220,213,.06); }
+  .cw .lesson-item.is-on .lesson-item__t { color: #fff; font-weight: 600; }
+  .cw .lesson-item.is-done .lesson-item__i { color: var(--muted); }
+
+  /* 进度条卡片压扁 */
+  .cw .card { margin-top: 18px; padding: 16px 18px; }
+  .cw .card__no { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; }
+  .cw .card__t { font-size: 15px; margin-top: 8px; }
+
+  /* 四个模块 */
+  .mods { padding: clamp(26px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line-soft); }
+  .mods__h {
+    font-family: var(--serif); font-weight: 700; color: #fff;
+    font-size: clamp(20px, 2.1vw, 30px); margin: 0 0 clamp(18px, 2.4vw, 28px);
+  }
+  .mods__h span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); margin-left: 14px; }
+  .mrow2 {
+    display: grid; grid-template-columns: 44px 1fr 1.2fr; gap: clamp(14px, 2vw, 30px);
+    align-items: baseline; padding: clamp(16px, 2vw, 24px) 0; border-top: 1px solid var(--line-soft);
+  }
+  .mrow2__n { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--aqua); }
+  .mrow2__t { margin: 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(17px, 1.5vw, 22px); }
+  .mrow2__d { margin: 0; font-size: 13.5px; line-height: 1.75; font-weight: 300; color: var(--dim); }
+
+  /* 结尾 */
+  .cend {
+    padding: clamp(34px, 4.6vw, 62px) 0 clamp(50px, 7vw, 90px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  }
+  .cend h2 { margin: 0; font-family: var(--serif); font-weight: 700; color: #fff; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.3; }
+  .cend p { margin: 12px 0 0; max-width: 38ch; color: var(--dim); font-size: 14px; line-height: 1.75; font-weight: 300; }
+  .cend .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 980px) {
+    /* minmax(0,1fr)：否则 1fr 的 min-content 会把整列撑破视口 */
+    .cgrid { grid-template-columns: minmax(0, 1fr); }
+    /* aspect-ratio + min-height 会把 16:9 反推成 462px 宽，必须解除 */
+    .cgrid .player { min-height: 0; }
+    .mrow2 { grid-template-columns: 34px 1fr; }
+    .mrow2__d { grid-column: 2; margin-top: 6px; }
+  }
+  @media (max-width: 640px) {
+    .cw .player video { width: 100%; display: block; }
+    .cw .lesson-item { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 9px; }
+    .cw .lesson-item__t { font-size: 13.5px; }
+    .cw .card__no { font-size: 11px; }
+    .cnote { font-size: 10.5px; }
+    .cend .acts { width: 100%; }
+    .cend .acts .btn { flex: 1; text-align: center; }
+  }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="课程系列 · 效能变革（16 节）">
+<meta property="og:description" content="把 AI 从「会聊」变成「能干」：提示词、Agent、工作流、知识库、VibeCoding，再到真实业务落地。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/courses.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/courses.html">
+</head>
+<body data-page="courses">
+<header id="nav"></header>
+<div id="subnav"></div>
+
+<main class="cw">
+  <div class="cw-wrap">
+
+    <div class="cmast">
+      <span><b>ARC CORE</b> ARCLIGHT</span>
+      <span>CURRICULUM <i>/</i> 课程系列</span>
+      <span>16 LESSONS <i>/</i> 4 MODULES</span>
+    </div>
+
+    <div class="chead" data-render="courseHead"></div>
+
+    <div class="cgrid">
+      <div>
+        <div class="player" data-render="player"></div>
+        <p class="cnote">第 1 节免费 · 其余可试看 3 分钟</p>
+        <div data-render="progressBar"></div>
+      </div>
+
+      <aside>
+        <div class="toc-h">目录<span>CONTENTS</span><button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false">展开全部</button></div>
+        <div data-render="lessonList"></div>
+      </aside>
+    </div>
+
+    <section class="mods">
+      <h2 class="mods__h">四个模块<span>ORDER MATTERS</span></h2>
+      <div class="mrow2">
+        <span class="mrow2__n">01</span>
+        <h3 class="mrow2__t">判断</h3>
+        <p class="mrow2__d">识别场景，估算错误代价，排掉算不出收益的。</p>
+      </div>
+      <div class="mrow2">
+        <span class="mrow2__n">02</span>
+        <h3 class="mrow2__t">方法</h3>
+        <p class="mrow2__d">写结构化输出，组织知识库，跑评测。</p>
+      </div>
+      <div class="mrow2">
+        <span class="mrow2__n">03</span>
+        <h3 class="mrow2__t">动手搭</h3>
+        <p class="mrow2__d">从一份事实出发，搭出第一条可验收的推演。</p>
+      </div>
+      <div class="mrow2">
+        <span class="mrow2__n">04</span>
+        <h3 class="mrow2__t">组织</h3>
+        <p class="mrow2__d">分工，写 SOP，持续迭代。</p>
+      </div>
+    </section>
+
+    <div class="cend">
+      <div>
+        <h2>16 节，为经营者准备。</h2>
+        <p>企业会员可与团队共享同一套课程与进度。</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn--accent btn--lg" href="register.html">加入ARC CORE</a>
+        <a class="btn btn--lg" href="arclight.html">查看会员权益</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+<script src="assets/js/specular.js?v=20261208j"></script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+
+<script>
+(function () {
+  var LIST_SEL = '.lesson-list';
+  var COLLAPSED_MAX = 372;   /* 约 6 行 */
+
+  function setup() {
+    var list = document.querySelector(LIST_SEL);
+    var btn = document.getElementById('tocToggle');
+    if (!list || !btn) return false;
+    if (btn.dataset.bound === '1') return true;
+
+    if (list.scrollHeight <= COLLAPSED_MAX + 40) { btn.style.display = 'none'; return true; }
+
+    list.classList.add('is-collapsed');
+    btn.dataset.bound = '1';
+
+    btn.addEventListener('click', function () {
+      var collapsed = list.classList.toggle('is-collapsed');
+      btn.textContent = collapsed ? '展开全部' : '收起';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    });
+    return true;
+  }
+
+  var tries = 0;
+  var t = setInterval(function () {
+    if (setup() || ++tries > 40) clearInterval(t);
+  }, 250);
+})();
+</script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

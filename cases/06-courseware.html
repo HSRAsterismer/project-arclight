@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课件产出 · 产出翻倍，质检规则不再出错</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="模板、素材库、18 项质检规则，让课件月产出从 12 节到 50 节。">
+<style>
+:root{
+  --bg:#FFF7E8; --card:#FFFFFF; --ink:#221C14; --ink-2:#4A4034; --muted:#7C7161; --dim:#A99E8C;
+  --line:#EFE3CC; --blue:#1F3FD8; --blue-soft:#E8ECFF; --coral:#FF6B3D; --coral-soft:#FFE9E1;
+  --yellow:#FFD84D; --green:#0E9F6E; --green-soft:#E4F6EE;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:clamp(18px,4.4vw,64px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(255,247,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;height:58px}
+.mark{width:26px;height:26px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.top .name{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.top .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:999px}
+.top .next{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600}
+.top .next:hover{color:var(--blue)}
+
+.hero{padding:clamp(34px,6vh,70px) 0 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4vw,54px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px;margin-bottom:18px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+h1{margin:0;font-size:clamp(30px,4.4vw,50px);line-height:1.12;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{margin:18px 0 0;max-width:46ch;color:var(--muted);font-size:14.5px;line-height:1.9}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+
+/* big badge */
+.badge{position:relative;background:var(--blue);border-radius:28px;padding:clamp(22px,3.4vw,34px);color:#fff;box-shadow:0 24px 60px -34px rgba(31,63,216,.6);overflow:hidden}
+.badge::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.10)}
+.badge .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.badge b{display:block;font-size:clamp(64px,9vw,104px);line-height:.9;letter-spacing:-.05em;font-weight:800;margin:8px 0 6px}
+.badge b span{font-size:.42em;margin-left:4px;color:var(--yellow)}
+.badge i{font-style:normal;font-size:12.5px;opacity:.82}
+.badge .row{display:flex;gap:18px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:11.5px;opacity:.9}
+.badge .row span{display:flex;flex-direction:column;gap:2px}
+.badge .row b{font-size:16px;letter-spacing:0;margin:0}
+
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mini span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.mini b{display:block;font-size:22px;letter-spacing:-.03em;margin-top:4px}
+.mini b small{font-size:11px;color:var(--muted);font-weight:400}
+
+.section{margin-top:clamp(38px,5.5vh,64px)}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sh b{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--blue);font-weight:700;text-transform:uppercase}
+.sh span{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.sh em{margin-left:auto;font-style:normal;font-size:11px;color:var(--dim)}
+
+.line{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lstep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
+.lstep .num{width:24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;margin-bottom:10px}
+.lstep h3{margin:0 0 4px;font-size:13px;font-weight:700}
+.lstep p{margin:0;font-size:11px;line-height:1.65;color:var(--muted)}
+.lstep::after{content:"";position:absolute;right:-8px;top:26px;width:6px;height:2px;background:var(--dim)}
+.lstep:last-child::after{display:none}
+.lstep.final{border-color:var(--coral);background:var(--coral-soft)}
+.lstep.final .num{background:#fff;color:var(--coral)}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin-top:8px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:170px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars i{width:100%;max-width:74px;border-radius:10px 10px 4px 4px;background:var(--line);height:var(--h)}
+.bars div:nth-child(2) i{background:var(--blue)}
+.bars b{font-size:12px;font-weight:700}
+.bars span{font-size:9px;color:var(--dim);font-family:var(--mono)}
+
+.issues{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.issue{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.issue:last-child{border-bottom:0}
+.issue i{width:16px;height:16px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:9px;font-style:normal;flex:none;margin-top:2px}
+
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.rc b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.rc b span{font-size:.45em;color:var(--muted);margin-left:2px}
+.rc i{display:block;margin-top:8px;font-style:normal;font-size:10.5px;color:var(--dim);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.rc p{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+
+.foot{margin-top:clamp(38px,6vh,64px);border-top:1px solid var(--line);padding:18px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.foot a:hover{color:var(--blue)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .line{grid-template-columns:1fr 1fr}
+  .lstep::after{display:none}
+  .compare{grid-template-columns:1fr}
+  .results{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .line{grid-template-columns:1fr}
+  .count{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <span class="mark">B</span>
+    <span class="name">课件工场</span>
+    <span class="tag">CASE 06</span>
+    <a class="next" href="01-quality.html">回到第一个案例 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><i></i>Courseware production</span>
+      <h1>课件产出翻倍，<br>质检规则<em>不再出错</em></h1>
+      <p class="lede">模板、素材库、自动质检（结构、术语、时长、字幕）让同一个人一周做出过去一个月的量。发布前拦截，而不是发布后返工。</p>
+      <div class="pills"><span class="pill">模板</span><span class="pill">素材库</span><span class="pill">18 项规则</span><span class="pill">版本管理</span></div>
+    </div>
+
+    <div class="badge" aria-label="课件产出 4.2 倍">
+      <span class="k">Monthly output</span>
+      <b>4.2<span>×</span></b>
+      <i>从 12 节到 50 节，同一个人</i>
+      <div class="row">
+        <span>返工率 <b>23% → 7%</b></span>
+        <span>质检覆盖 <b>20% → 100%</b></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="count">
+    <div class="mini"><span>讲师</span><b>6<small> 人</small></b></div>
+    <div class="mini"><span>在产课程</span><b>14<small> 门</small></b></div>
+    <div class="mini"><span>规则</span><b>4<small> 类 18 项</small></b></div>
+  </div>
+
+  <section class="section">
+    <div class="sh"><b>产线</b><span>The line</span><em>发布前拦截</em></div>
+    <div class="line">
+      <div class="lstep"><span class="num">1</span><h3>选题</h3><p>按知识点排期，先确认有没有可复用的素材。</p></div>
+      <div class="lstep"><span class="num">2</span><h3>脚本</h3><p>模板给结构：目标、例子、练习、小结，四段固定。</p></div>
+      <div class="lstep"><span class="num">3</span><h3>制作</h3><p>素材库按知识点取用，同一素材多门课共享。</p></div>
+      <div class="lstep"><span class="num">4</span><h3>质检</h3><p>18 项规则自动检查，不合格不发布。</p></div>
+      <div class="lstep final"><span class="num">5</span><h3>发布</h3><p>版本锁定，修订留记录，字幕与术语一致。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>对比</b><span>Before / after</span><em>每月节数</em></div>
+    <div class="compare">
+      <div class="bars" role="img" aria-label="月产出从 12 节提升到 50 节">
+        <div><b>12</b><i style="--h:24%"></i><span>改造前</span></div>
+        <div><b>50</b><i style="--h:100%"></i><span>改造后</span></div>
+      </div>
+      <div class="issues">
+        <div class="issue"><i>✓</i>结构完整：目标、例子、练习、小结，缺一不过</div>
+        <div class="issue"><i>✓</i>术语一致：与术语表比对，拼写与译法统一</div>
+        <div class="issue"><i>✓</i>时长达标：单节 8–12 分钟，超时提示拆分</div>
+        <div class="issue"><i>✓</i>字幕齐全：时间轴对齐，缺句、错行自动标出</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>结果</b><span>The numbers</span><em>2025.06—2026.10</em></div>
+    <div class="results">
+      <div class="rc"><b>12 → 50<span>节</span></b><i>月产出</i><p>同一个人，产出不再是瓶颈。</p></div>
+      <div class="rc"><b>23 → 7<span>%</span></b><i>返工率</i><p>发布后 30 天内的修订，主要来自内容更新。</p></div>
+      <div class="rc"><b>20 → 100<span>%</span></b><i>质检覆盖</i><p>从抽查到全检，规则替代了人的记忆。</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>CASE 06 — 课件产出</span>
+    <span>6 位讲师 · 14 门在产课程</span>
+    <a href="01-quality.html">回到第一个案例 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>

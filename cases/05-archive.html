@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>档案整理 · 从人工汇总改为系统走出</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="收件、识别、组卷、编目四步交给规则。整理工时 −61%。">
+<style>
+:root{
+  --paper:#EDE4D2; --paper-2:#E4D9C3; --ink:#23301F; --ink-2:#4A5443; --muted:#7C7768; --dim:#A39C8B;
+  --line:#C9BDA6; --seal:#9C3B2A; --seal-soft:#D9BFB4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","SimSun",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:clamp(18px,4.6vw,72px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--seal);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.top{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.top .in{display:flex;align-items:center;gap:14px;padding:10px 0;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top .tab{background:var(--paper);border:1px solid var(--line);border-bottom:0;padding:6px 12px;color:var(--ink);position:relative;top:1px}
+.top .no{color:var(--seal)}
+.top .next{margin-left:auto;color:var(--ink-2)}
+.top .next:hover{color:var(--seal)}
+
+.hero{padding:clamp(36px,6vh,72px) 0 clamp(20px,3vh,34px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:start}
+.kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);margin:0 0 16px}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,56px);line-height:1.16;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--seal)}
+.lede{margin:20px 0 0;max-width:46ch;color:var(--ink-2);font-size:14.5px;line-height:1.95}
+
+.stampbox{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.stamp{width:150px;height:150px;border:3px double var(--seal);border-radius:50%;display:grid;place-items:center;text-align:center;
+  color:var(--seal);transform:rotate(-8deg);font-family:var(--serif);font-size:15px;line-height:1.3;letter-spacing:.18em;
+  background:rgba(156,59,42,.04);box-shadow:inset 0 0 0 6px rgba(156,59,42,.05)}
+.stamp b{display:block;font-size:11px;letter-spacing:.3em;margin-top:4px;opacity:.75}
+.metric{text-align:right}
+.metric b{display:block;font-family:var(--serif);font-size:clamp(64px,8vw,104px);line-height:.85;letter-spacing:-.04em;color:var(--ink)}
+.metric b span{font-size:.4em;color:var(--muted)}
+.metric i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+
+.section{margin-top:clamp(34px,5vh,58px)}
+.sh{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:18px}
+.sh b{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--seal);font-weight:400;text-transform:uppercase}
+.sh span{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.sh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim)}
+
+.filecards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fc{background:var(--paper);border:1px solid var(--line);padding:14px 14px 16px;position:relative;box-shadow:2px 2px 0 rgba(35,48,31,.06)}
+.fc::before{content:"";position:absolute;left:-1px;top:-9px;width:44px;height:9px;border:1px solid var(--line);border-bottom:0;background:var(--paper-2)}
+.fc .n{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--dim)}
+.fc h3{margin:8px 0 6px;font-family:var(--serif);font-size:18px;font-weight:400}
+.fc p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted);font-family:var(--sans)}
+.fc .line{margin-top:10px;height:1px;background:var(--line)}
+
+.ledger{border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:120px 1fr 140px;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lrow .k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.lrow .v{font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.lrow .v b{color:var(--ink);font-weight:500}
+.lrow .n{text-align:right;font-family:var(--mono);font-size:10px;color:var(--seal)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:14px}
+.block{padding:14px 0}
+.block h2{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:22px}
+.block p{margin:0 0 10px;font-size:13.5px;line-height:1.95;color:var(--ink-2)}
+.block p:first-of-type::first-letter{float:left;font-family:var(--serif);font-size:3.2em;line-height:.8;padding:8px 8px 0 0;color:var(--seal)}
+
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{border-top:2px solid var(--ink);padding-top:12px}
+.rc b{display:block;font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1;letter-spacing:-.02em}
+.rc i{display:block;font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+.rc p{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--muted);font-family:var(--sans)}
+
+.foot{margin-top:clamp(38px,6vh,66px);border-top:1px solid var(--line);padding:18px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim)}
+.foot a:hover{color:var(--seal)}
+
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .stampbox{flex-direction:row;align-items:center;justify-content:space-between}
+  .metric{text-align:left}
+  .filecards{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr}
+  .lrow{grid-template-columns:90px 1fr;gap:10px}
+  .lrow .n{grid-column:2;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap in">
+    <span class="tab">卷宗 05 / 档案整理</span>
+    <span class="no">CASE 05</span>
+    <a class="next" href="06-courseware.html">下一个案例 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Archive · 12,400 件 / 月</p>
+      <h1>档案整理，<br>从人工汇总<em>改为系统走出</em></h1>
+      <p class="lede">收件、识别、组卷、编目四步交给规则，人只处理例外。找一份三年前的验收单，从问对人变成搜一个编号。</p>
+    </div>
+    <div class="stampbox">
+      <div class="stamp">已归档<b>FILED · 2026</b></div>
+      <div class="metric"><b>−61<span>%</span></b><i>整理工时 / 每月</i></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>流水线</b><span>The pipeline</span><em>人工只处理 8% 例外</em></div>
+    <div class="filecards">
+      <div class="fc"><span class="n">01 / 收件</span><h3>命名即规则</h3><p>年份-类型-编号-版本，不符合的进例外队列。</p><div class="line"></div></div>
+      <div class="fc"><span class="n">02 / 识别</span><h3>OCR 出元数据</h3><p>日期、金额、相对方自动提取，挂到合同号。</p><div class="line"></div></div>
+      <div class="fc"><span class="n">03 / 组卷</span><h3>按规则成卷</h3><p>同一合同、同一项目自动归卷，不靠人分。</p><div class="line"></div></div>
+      <div class="fc"><span class="n">04 / 编目</span><h3>索引与留痕</h3><p>生成目录与检索索引，每次调阅留痕到卷。</p><div class="line"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>账本</b><span>The ledger</span><em>改造前 → 改造后</em></div>
+    <div class="ledger">
+      <div class="lrow"><span class="k">整理工时</span><span class="v">两个人按经验分卷、手打目录，每月 <b>210 小时</b></span><span class="n">210h → 82h</span></div>
+      <div class="lrow"><span class="k">检索时间</span><span class="v">找一份旧验收单，平均 <b>15 分钟</b>，还得问对人</span><span class="n">15 分 → 40 秒</span></div>
+      <div class="lrow"><span class="k">缺件率</span><span class="v">平时看不出来，审计前一翻，缺 <b>6.4%</b></span><span class="n">6.4% → 1.1%</span></div>
+      <div class="lrow"><span class="k">例外处理</span><span class="v">低置信度文件进人工队列，占比 <b>8%</b></span><span class="n">覆盖 100%</span></div>
+    </div>
+  </section>
+
+  <section class="section duo">
+    <div class="block">
+      <h2>问题</h2>
+      <p>纸质与扫描件混放，同一份文件三种叫法。目录在 Excel 里，和实体卷、扫描件对不上；找东西靠记忆，缺件靠审计暴露。</p>
+      <p>两个人一年做出四万卷，看起来效率不低，但其中一半时间在"找"和"对"，不是"归"。</p>
+    </div>
+    <div class="block">
+      <h2>做法</h2>
+      <p>先把命名、组卷、编目的规则写成系统能执行的条件；跑不通的才落到人工。每一条规则都有版本，改规则留记录。</p>
+      <p>系统按月生成缺件清单，审计前不再突击；调阅留痕，权限到卷，谁看过什么一清二楚。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sh"><b>结果</b><span>The numbers</span><em>2025.04—2026.09</em></div>
+    <div class="res">
+      <div class="rc"><b>210 → 82<span style="font-size:.4em;color:var(--muted)">h</span></b><i>整理工时 / 每月</i><p>−61%。两个编制里，一个人转去做合规抽查。</p></div>
+      <div class="rc"><b>15 → 0.7<span style="font-size:.4em;color:var(--muted)">分</span></b><i>检索时间</i><p>按合同号、日期、相对方都能直接搜到卷。</p></div>
+      <div class="rc"><b>6.4 → 1.1<span style="font-size:.4em;color:var(--muted)">%</span></b><i>缺件率</i><p>按月生成缺件清单，审计前不再突击。</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>CASE 05 — 档案整理</span>
+    <span>12 个门类 · 已脱敏</span>
+    <a href="06-courseware.html">下一个：课件产出 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>

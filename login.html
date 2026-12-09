@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · ARC CORE | PROJECT ARCLIGHT</title>
+<meta name="description" content="登录PROJECT ARCLIGHT：手机号登录，查看 16 节旗舰课程、月度校准与答疑。">
+<link rel="icon" href="assets/img/arclight-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208j">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PROJECT ARCLIGHT">
+<meta property="og:title" content="登录 · ARC CORE">
+<meta property="og:description" content="手机号登录。">
+<meta property="og:image" content="http://demo.example.com/assets/img/og-cover.jpg">
+<meta property="og:url" content="http://demo.example.com/login.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="http://demo.example.com/login.html">
+</head>
+<body data-page="login">
+<header id="nav"></header>
+
+<main class="auth">
+  <div class="auth__card">
+    <a class="auth__logo" href="index.html"><i class="logo-mark" aria-hidden="true"></i><b>PROJECT ARCLIGHT</b></a>
+    <div class="eyebrow">会员登录</div>
+    <h1 class="auth__t" style="margin-top:16px">登录ARC CORE</h1>
+    <p class="auth__s">一次进场，之后每月一课、每季一会。登录后可看 16 门在线课程、月度课堂与答疑，另有一场专属内训。</p>
+
+    <form id="authForm" novalidate>
+      <div class="field">
+        <label for="f-phone">手机号</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-pass">密码</label>
+        <input id="f-pass" name="pass" type="password" placeholder="至少 8 位" autocomplete="current-password">
+      </div>
+      <div class="field field--row">
+        <span class="mono muted" style="font-size:12px">手机号即账号 · 忘记密码请联系我们</span>
+        <a href="arclight.html">了解ARC CORE权益</a>
+      </div>
+      <div class="field">
+        <label for="f-captcha">验证码</label>
+        <div class="cap-row">
+          <input class="input" id="f-captcha" name="captcha" type="text" maxlength="4"
+                 autocomplete="off" placeholder="4 位字符">
+          <img id="capImg" class="cap-img" alt="验证码" title="点击刷新" width="132" height="44" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        </div>
+      </div>
+      <button class="btn btn--accent btn--block btn--lg" type="submit" style="margin-top:12px">登录</button>
+    </form><p class="auth__tip" style="margin-top:14px;font-size:12.5px;color:#7f9c9a">
+        演示账号：13800000000 / demo12345（也可直接注册新号，数据只存在你本地浏览器）
+      </p>
+
+    <p class="auth__foot">还没有账号？<a href="register.html">加入ARC CORE</a></p>
+  </div>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/data/covers.js?v=20261208j"></script>
+<script src="assets/js/mock-api.js"></script>
+<script src="assets/data/site.js?v=20261208j"></script>
+<script src="assets/js/app.js?v=20261208j"></script>
+<script src="assets/js/specular.js?v=20261208j"></script>
+<script src="assets/js/track.js?v=20261208j" defer></script>
+<div class="demo-flag" aria-hidden="true">作品集演示 · 数据为虚构 · 代号 PROJECT ARCLIGHT</div></body>
+</html>

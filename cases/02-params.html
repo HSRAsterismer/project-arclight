@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经营参数 · 一家店的经验，成了十二个部门能算的参数</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="27 个参数、12 个经营单元：把店长的经验写成所有人能调用的口径。">
+<style>
+:root{
+  --paper:#F6EFE3; --paper-2:#EFE5D5; --ink:#2E2117; --ink-2:#544435; --muted:#8A7A66; --line:#D9CBB6;
+  --accent:#B8422A; --accent-soft:#EBD9CF;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC","SimSun",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  --pad:clamp(18px,4.6vw,72px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.top{border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:baseline;gap:16px;padding:16px 0 12px}
+.top .case{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.top .mid{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.top .next{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-2)}
+.top .next:hover{color:var(--accent)}
+
+.hero{padding:clamp(36px,6vh,72px) 0 clamp(18px,3vh,30px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,64px);align-items:end}
+.kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.8vw,58px);line-height:1.14;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{margin:20px 0 0;max-width:48ch;color:var(--ink-2);font-size:14.5px;line-height:1.95}
+.big{text-align:right}
+.big b{display:block;font-family:var(--serif);font-size:clamp(96px,14vw,180px);line-height:.78;letter-spacing:-.05em;color:var(--accent)}
+.big span{display:block;margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.big i{display:block;font-style:normal;font-family:var(--serif);font-size:16px;color:var(--ink-2);margin-top:6px}
+
+.card{margin-top:clamp(24px,4vh,40px);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card div{border-left:1px solid var(--line);padding-left:14px}
+.card div:first-child{border-left:0;padding-left:0}
+.card b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;font-weight:400}
+.card span{font-family:var(--serif);font-size:17px;line-height:1.4}
+
+.grid12{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:clamp(20px,3vh,32px)}
+.unit{border:1px solid var(--line);aspect-ratio:1.1;display:flex;flex-direction:column;justify-content:space-between;padding:10px;transition:.2s;background:var(--paper)}
+.unit:hover{border-color:var(--ink);background:var(--paper-2)}
+.unit.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.unit .n{font-family:var(--mono);font-size:9px;letter-spacing:.1em;opacity:.7}
+.unit .t{font-family:var(--serif);font-size:15px;line-height:1.25}
+.unit .v{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;opacity:.65}
+.unit.on .t{color:var(--paper)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);margin-top:clamp(34px,5vh,54px)}
+.cols h2{margin:0 0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.cols p{margin:0 0 12px;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.cols p:first-of-type::first-letter{float:left;font-family:var(--serif);font-size:3.4em;line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+ul.plain{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+ul.plain li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;gap:10px}
+ul.plain li::before{content:"·";color:var(--accent);font-weight:700}
+
+.receipt{margin-top:clamp(34px,5vh,54px);border-top:2px solid var(--ink);padding-top:18px}
+.receipt h2{margin:0 0 12px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.rc{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.rc b{color:var(--ink);font-weight:500}
+.rc .lead{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.rc .final{font-family:var(--serif);font-size:17px;color:var(--accent)}
+
+.foot{margin-top:clamp(40px,6vh,70px);border-top:1px solid var(--line);padding:18px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .big{text-align:left}
+  .card{grid-template-columns:1fr 1fr}
+  .grid12{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <span class="case">CASE 02</span>
+    <span class="mid">经营参数 / 连锁零售</span>
+    <a class="next" href="03-meeting.html">下一个案例 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Retail parameters · 27 个参数</p>
+      <h1>一家店的经验，<br>成了十二个部门<em>能算</em>的参数</h1>
+      <p class="lede">那家店连续四年坪效第一，但总部只能复制"结果"。我们跟着店长跟班两周，把排班、订货、损耗的判断拆成 27 个参数，写进口径卡——从此十二个经营单元每月用同一套算法对照。</p>
+    </div>
+    <div class="big">
+      <b>12</b>
+      <span>Operating units</span>
+      <i>个经营单元</i>
+    </div>
+  </section>
+
+  <section class="card" aria-label="参数口径卡">
+    <div><b>参数</b><span>订货系数</span></div>
+    <div><b>定义</b><span>日均销量 × 补货周期</span></div>
+    <div><b>取数</b><span>POS / 库存系统</span></div>
+    <div><b>责任</b><span>单元店长</span></div>
+  </section>
+
+  <div class="grid12" role="img" aria-label="十二个经营单元，其中三个试点标深">
+    <div class="unit on"><span class="n">UNIT 01</span><span class="t">北岸店</span><span class="v">试点 · 27 参数</span></div>
+    <div class="unit"><span class="n">UNIT 02</span><span class="t">老城店</span><span class="v">损耗 3.2%</span></div>
+    <div class="unit on"><span class="n">UNIT 03</span><span class="t">大学城</span><span class="v">试点 · 27 参数</span></div>
+    <div class="unit"><span class="n">UNIT 04</span><span class="t">江滨店</span><span class="v">损耗 2.9%</span></div>
+    <div class="unit"><span class="n">UNIT 05</span><span class="t">南站店</span><span class="v">损耗 3.6%</span></div>
+    <div class="unit on"><span class="n">UNIT 06</span><span class="t">新城店</span><span class="v">试点 · 27 参数</span></div>
+    <div class="unit"><span class="n">UNIT 07</span><span class="t">码头店</span><span class="v">爬坡第 4 月</span></div>
+    <div class="unit"><span class="n">UNIT 08</span><span class="t">西岸店</span><span class="v">损耗 2.7%</span></div>
+    <div class="unit"><span class="n">UNIT 09</span><span class="t">东湖店</span><span class="v">爬坡第 2 月</span></div>
+    <div class="unit"><span class="n">UNIT 10</span><span class="t">高新店</span><span class="v">损耗 3.1%</span></div>
+    <div class="unit"><span class="n">UNIT 11</span><span class="t">机场店</span><span class="v">损耗 4.0%</span></div>
+    <div class="unit"><span class="n">UNIT 12</span><span class="t">文创店</span><span class="v">爬坡第 6 月</span></div>
+  </div>
+
+  <section class="cols">
+    <div>
+      <h2>问题 / The problem</h2>
+      <p>同一个"损耗率"，十二个单元能算出四种数。开会先花半小时对口径，对完已经没时间讨论怎么改。经验只在店长脑子里，他休假，订货就靠猜。</p>
+      <p>新店长靠师傅带，带出来的人水平参差；总部看得到结果，看不到是哪个参数出了问题。</p>
+      <ul class="plain">
+        <li>十二套表格，四套算法</li>
+        <li>新店平均 9 个月才到盈亏平衡</li>
+        <li>报损靠月底盘点，发现问题已经晚了</li>
+      </ul>
+    </div>
+    <div>
+      <h2>做法 / The system</h2>
+      <p>先把"感觉"拆成动作与阈值：雨天少订多少、周末多加几个人、什么情况下打折清货。再给每个参数写一张口径卡——定义、公式、取数、责任人，四件缺一不上线。</p>
+      <p>系统每月按口径自动算出十二个单元的值，偏离阈值自动标红。店长看到的不是"结果不好"，而是"订货系数偏了 0.3"。</p>
+      <ul class="plain">
+        <li>27 个参数，首批 9 个先行</li>
+        <li>口径卡 + 月度自动下发</li>
+        <li>异常标红，进周会第一项</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="receipt">
+    <h2>结果 / The numbers</h2>
+    <div class="rc"><span>新店爬坡</span><span class="lead"></span><b>9 个月</b><span>→</span><span class="final">6 个月</span></div>
+    <div class="rc"><span>损耗率</span><span class="lead"></span><b>4.1%</b><span>→</span><span class="final">2.8%</span></div>
+    <div class="rc"><span>同口径单元</span><span class="lead"></span><b>0</b><span>→</span><span class="final">12 个</span></div>
+  </section>
+
+  <footer class="foot">
+    <span>CASE 02 — 经营参数</span>
+    <span>样本 12 单元 · 2025.03—2026.06</span>
+    <a href="03-meeting.html">下一个：会开完，责任已经落到人 →</a>
+  </footer>
+</main>
+
+<a class="fe-back" href="../build.html" aria-label="返回PLATO项目库">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>返回PLATO</span>
+</a>
+<style>
+  .fe-back{
+    position:fixed; left:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index:2147483000;
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 16px 10px 13px; border-radius:999px;
+    background:rgba(12,16,18,.82); color:#F2F7F7;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    text-decoration:none; letter-spacing:.02em;
+    transition:transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .fe-back:hover{ background:rgba(16,24,26,.92); border-color:rgba(48,220,213,.55); transform:translateY(-1px); }
+  .fe-back:active{ transform:translateY(0); }
+  .fe-back svg{ flex:none; opacity:.85; }
+  @media (max-width:520px){
+    .fe-back{ left:14px; padding:9px 14px 9px 11px; font-size:13px; }
+  }
+  @media print{ .fe-back{ display:none; } }
+</style>
+</body>
+</html>
