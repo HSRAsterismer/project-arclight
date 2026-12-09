@@ -84,7 +84,15 @@ async function checkRuntime() {
     return [];
   }
 
-  const browser = await puppeteer.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const browser = await puppeteer.launch({
+    executablePath: exe,
+    args: [
+      '--no-sandbox', '--disable-dev-shm-usage',
+      /* CI 里没有 GPU：用 SwiftShader 软件渲染，Three.js 才能建 WebGL 上下文 */
+      '--use-gl=swiftshader', '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader', '--disable-gpu-sandbox',
+    ],
+  });
   const errors = [];
   const targets = ['/index.html', '/product.html', '/arclight.html', '/build.html', '/courses.html',
                    '/blog.html', '/member.html', '/account.html', '/login.html', '/register.html',
@@ -99,6 +107,8 @@ async function checkRuntime() {
       const text = m.text();
       /* 外链字体/示例视频在 CI 常被墙，不算我们的问题 */
       if (/fonts\.googleapis|fonts\.gstatic|ERR_(NAME_NOT_RESOLVED|BLOCKED_BY_CLIENT|INTERNET_DISCONNECTED|CONNECTION)|Failed to load resource/i.test(text)) return;
+      /* 无 GPU 环境下的 WebGL 报错与业务无关，跳过 */
+      if (/WebGL context could not be created|THREE\.WebGLRenderer|SwiftShader|GL_VENDOR\s*=\s*Disabled/i.test(text)) return;
       bag.push(text);
     });
     page.on('pageerror', (e) => bag.push('pageerror: ' + (e && e.message ? e.message : String(e))));
